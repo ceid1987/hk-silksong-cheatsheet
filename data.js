@@ -217,15 +217,15 @@ my-missing-courier|1|wish|My Missing Courier|Frey in Bellhart: rescue Tipp. Unlo
 do-tipp|1|todo|Find Tipp in lower Shellwood|The missing courier. Talk to him, then go back to Bellhart.
 spool-fragment-5-first-courier|1|spool|Spool Fragment 5: First Courier|Frey's shop, once My Missing Courier is done.
 multibinder|1|tool-b|Multibinder|Frey's shop after My Missing Courier, 880 rosaries.
-my-missing-brother|1|wish|My Missing Brother|Tipp in Bellhart, after My Missing Courier and once you have met the Caretaker in the Citadel.
-do-pill|2|todo|Find Pill in lower Greymoor|The other courier.
-pilgrims-rest-supplies|1|wish|Pilgrim's Rest Supplies|Courier delivery. Half a Silk and Soul point.||m:Gone in Act 3.
 silver-bells|1|wish|Silver Bells|Bellhart board, after Widow: collect 8 Silver Bells. Counts toward Silk and Soul.
+do-scrounge|1|todo|Sell relics to Scrounge|Relic buyer in Bellhart.
 restoration-of-bellhart|1|wish|Restoration of Bellhart|Bellhart board, after Plinney sharpens your needle and you sell a relic: 250 rosaries.
 bellharts-glory|1|wish|Bellhart's Glory|Bellhart board, after the Restoration: 400 rosaries. Needed for the Bellhome and Silk and Soul.
 do-bellhome|2|todo|Claim your Bellhome|Talk to Pavo after Bellhart's Glory.
-do-scrounge|1|todo|Sell relics to Scrounge|Relic buyer in Bellhart.
 @ Come back later
+my-missing-brother|2|wish|My Missing Brother|Tipp in Bellhart, after My Missing Courier and once you have met the Caretaker in the Citadel.
+do-pill|2|todo|Find Pill in lower Greymoor|The other courier.
+pilgrims-rest-supplies|2|wish|Pilgrim's Rest Supplies|Courier delivery. Half a Silk and Soul point.||m:Gone in Act 3.
 bone-bottom-supplies|2|wish|Bone Bottom Supplies|Tipp and Pill: deliver to Flick in Bone Bottom.||m:Replaced by the Survivor's Camp delivery in Act 3.
 queens-egg|2|wish|Queen's Egg|Tipp and Pill: deliver to Styx in Sinner's Road.
 songclave-supplies|2|wish|Songclave Supplies|Tipp and Pill: deliver to the Caretaker in Songclave.
@@ -364,12 +364,12 @@ fine-pins|2|wish|Fine Pins|Songclave board, after the First Shrine bell: 12 pins
 cloaks-of-the-choir|2|wish|Cloaks of the Choir|Songclave board, after Building Up and Fine Pins: 16 Choir Cloaks. Silk and Soul point.
 @ Come back later
 spool-fragment-12-balm-for-the-wounded|2|spool|Spool Fragment 12: Balm for the Wounded|Sherma's wish in Songclave, after Building Up and one more wish. Mandatory for Silk and Soul.
+strengthening-songclave|2|wish|Strengthening Songclave|Songclave board, after Building Up and three more wishes: 500 rosaries. Mandatory for Silk and Soul.
+garmond-duel|2|boss|Garmond and Zaza (friendly duel)|On the surface, east of the Choral Chambers.
 spool-fragment-10-jubilana|2|spool|Spool Fragment 10: Jubilana|Songclave shop, 500 rosaries, after The Lost Merchant.
 choral-commandment-songclave|2|pick|Choral Commandment: Jubilana|Songclave shop, 180 rosaries, after The Lost Merchant.
 spider-strings|2|tool-y|Spider Strings|Jubilana, 320 rosaries, after The Lost Merchant.
 craftmetal-7-jubilana|2|metal|Craftmetal 7: Jubilana|Songclave shop, after The Lost Merchant.
-strengthening-songclave|2|wish|Strengthening Songclave|Songclave board, after Building Up and three more wishes: 500 rosaries. Mandatory for Silk and Soul.
-garmond-duel|2|boss|Garmond and Zaza (friendly duel)|On the surface, east of the Choral Chambers.
 # Whiteward
 map-whiteward|2|map|Map: Whiteward|Right of the lift shaft, 70 rosaries.
 choral-commandment-whiteward|2|pick|Choral Commandment|West of the lift shaft, at the end of a narrow path.
@@ -429,9 +429,9 @@ secret-halls-psalm|2|secret|Wall in the grapple section|In the part of High Hall
 cogfly|2|tool-r|Cogfly|Workbench beside the updraft section, 1 Craftmetal.|DC
 map-high-halls|2|map|Map: High Halls|At the far end, near the shortcut, 70 rosaries.
 ventrica-high-halls|2|stop|Ventrica: High Halls|Right side, next to the bench, 80 rosaries.|CL
-rosary-cannon|2|tool-r|Rosary Cannon|Locked room before the arena.|KEY
 conductors-melody|2|key|Conductor's Melody|Clear the big arena, then play for Conductor Ballador.|ND
 @ Come back later
+rosary-cannon|2|tool-r|Rosary Cannon|Locked room before the arena.|KEY
 second-sentinel|2|boss|Second Sentinel|Final Audience wish. The duel is above the High Halls bench.
 reserve-bind|2|tool-b|Reserve Bind|Final Audience wish: finish it by beating the Second Sentinel.
 @ Small pickups (spots are on the map)

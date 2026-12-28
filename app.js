@@ -1,5 +1,5 @@
 {
-const {DATA,ACH,RENAMED={},IMG,IMG_BASE,INFO,ICON,ICON_G,MAP,CAP={}}=window;
+const {DATA,ACH,RENAMED={},IMG,IMG_BASE,INFO,ICON,ICON_G,MAP,LEGS,CAP={}}=window;
 const $=i=>document.getElementById(i), esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
 const slug=s=>s.toLowerCase().replace(/'/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 // category: label, glyph, colour class
@@ -52,13 +52,13 @@ const tags=i=>(PCT.has(i.cat)&&i.cat!='mask'&&i.cat!='spool'?'<span class="tag p
 function row(i){const c=CAT[i.cat]||['','cup','y'],[does,steps]=INFO[i.id],more=i.cat=='ach'||PLAIN.has(i.cat)?steps[0]:does;
  return `<li data-id="${i.id}" class="${i.dlc?'s':c[2]}"><label><input type="checkbox" id="c-${i.id}">${iconOf(i)}<span class="t"><b>${esc(i.name)}</b><p>${esc(i.how)}</p><p class="x">${esc(more)}</p>${i.miss?`<p class="m">${esc(i.miss)}</p>`:''}${tags(i)}</span></label><button class="mag" data-open="${i.id}" aria-label="More about ${esc(i.name)}${IMG[i.id]?', with a picture':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 .01 0M15.500 15.500 20.500 20.500"/></svg></button></li>`}
 function groups(){if(view=='route')return areas.map(a=>[a,items.filter(i=>i.area==a)]);if(view=='types')return TYPES.map(([n,c])=>[n,items.filter(i=>c.includes(i.cat))]);return[...new Set(ach.map(i=>i.area))].map(a=>[a,ach.filter(i=>i.area==a)])}
-let G0=[],mapSync=()=>{};
+let G0=[],mapSync=()=>{},routeSync=()=>{},here='';
 function draw(){const help=view=='help';$('help').hidden=!help;$('tools').hidden=$('list').hidden=help;if(help){$('none').hidden=true;return sync()}
  G0=groups();$('act').hidden=$('chips').hidden=view=='achievements';
  $('list').innerHTML=G0.map(([n,l])=>{const k=slug(n);return`<section id="sec-${k}" class="${/Sea of Sorrow/.test(n)?'sea':''}"><div class="shw${MAP.box[k]&&view=='route'?' hm':''}"><button class="sh" aria-expanded="${!shut[k]}" data-k="${k}"><h2>${esc(n)}</h2><span class="n"></span><span class="chev"></span><span class="pb"><i></i></span></button>${MAP.box[k]&&view=='route'?`<button class="rm" data-map="${k}" aria-label="Map of ${esc(n)}">${icon('map')}</button>`:''}</div><ul ${shut[k]?'hidden':''}>${l.map((i,x)=>(view=='route'&&i.sub&&i.sub!=l[x-1]?.sub?`<li class="sub"><h3>${esc(i.sub)}</h3></li>`:'')+row(i)).join('')}</ul></section>`}).join('');
  $('jump').innerHTML='<option value="">Jump to section</option>'+G0.map(([n])=>`<option value="${slug(n)}">${esc(n)}</option>`).join('');sync()}
 const reach=i=>(i.act!='3'||i.id=='silk-soar'||has('silk-soar'))&&i.needs.every(n=>n=='KEY'||has(slug(AB[n])));
-function show(i){if(!live(i))return false;const q=$('q').value.trim().toLowerCase();
+function show(i){if(!live(i))return false;if(i.id==here&&view=='route')return true;const q=$('q').value.trim().toLowerCase();
  if(q&&!(i.name+' '+i.how+' '+INFO[i.id][0]+' '+INFO[i.id][1].join(' ')+' '+i.area+' '+(i.sub||'')+' '+(CAT[i.cat]?.[0]||'')).toLowerCase().includes(q))return false;
  if(view=='achievements')return true;
  return!(F.done&&has(i.id)||F.pct&&!PCT.has(i.cat)||F.reach&&!reach(i)||F.miss&&!i.miss||F.sec&&i.cat!='secret'||F.dlc&&!i.dlc||F.act&&i.act!=F.act)}
@@ -68,11 +68,11 @@ function sync(){const all=G0.flatMap(g=>g[1]);let any=0;
  const searching=$('q').value.trim();
  if(view!='help')for(const [n,l] of G0){const s=$('sec-'+slug(n));if(!s)continue;let v=0,d=0,t=0;for(const i of l){const li=s.querySelector(`[data-id="${i.id}"]`),on=has(i.id),vis=show(i);li.hidden=!vis;li.querySelector('input').checked=on;for(const x of li.querySelectorAll('.need'))x.classList.toggle('no',x.dataset.n!='KEY'&&!has(slug(AB[x.dataset.n])));v+=vis;if(live(i)){t++;d+=on}}
   for(const h of s.querySelectorAll('.sub')){let n=h.nextElementSibling,y=0;while(n&&!n.classList.contains('sub')){y|=!n.hidden;n=n.nextElementSibling}h.hidden=!y}
-  s.hidden=!v;any+=v;s.classList.toggle('full',t&&t==d);s.querySelector('.n').textContent=d+' / '+t;s.querySelector('.sh .pb').style.setProperty('--p',(t?d/t*100:0)+'%');const open=searching?true:!shut[slug(n)];s.querySelector('ul').hidden=!open;s.querySelector('.sh').setAttribute('aria-expanded',open)}
+  s.hidden=!v;any+=v;s.classList.toggle('full',t&&t==d);s.querySelector('.n').textContent=d+' / '+t;s.querySelector('.sh .pb').style.setProperty('--p',(t?d/t*100:0)+'%');const open=searching||!shut[slug(n)];s.querySelector('ul').hidden=!open;s.querySelector('.sh').setAttribute('aria-expanded',open)}
  $('none').hidden=view=='help'||any>0;
  const p=points(i=>has(i.id)),max=points(()=>true);$('pc').textContent=p+'%';$('pcs').textContent='of '+max+'%';document.querySelector('#bar i').style.width=p/max*100+'%';$('bar').setAttribute('aria-valuenow',p);$('bar').setAttribute('aria-valuemax',max);
  document.querySelectorAll('#bells button').forEach((b,k)=>{const l=items.filter(i=>GROUPS[k][1].includes(i.cat)&&live(i)),d=l.filter(i=>has(i.id)).length;b.querySelector('.pb').style.setProperty('--p',d/l.length*100+'%');b.querySelector('small').textContent=d+' / '+l.length});
- document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',!!F[b.dataset.f]));$('act').value=F.act||'';$('slot').value=slot;$('dlcT').textContent=dlcOn?'Hide Sea of Sorrow (target 100%)':'Include Sea of Sorrow (target 107%)';document.querySelector('[data-f=dlc]').hidden=!dlcOn;mapSync()}
+ document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',!!F[b.dataset.f]));$('act').value=F.act||'';$('slot').value=slot;$('dlcT').textContent=dlcOn?'Hide Sea of Sorrow (target 100%)':'Include Sea of Sorrow (target 107%)';document.querySelector('[data-f=dlc]').hidden=!dlcOn;mapSync();routeSync()}
 $('sum').innerHTML=[['Tools',51],['Spools',9],['Kits and pouches',8],['Abilities',8],['Crests',6],['Silk Skills',6],['Masks',5],['Needle',4],['Silk Hearts',3],['Sea of Sorrow',7,1]].map(([n,v,d])=>`<span>${n}</span><i class="${d?'d':''}" style="width:${v/51*100}%"></i><b>${v}%</b>`).join('');
 
 function go(){const h=location.hash.slice(1);view=['route','types','achievements','help'].includes(h)?h:'route';document.querySelectorAll('.tabs a').forEach(a=>a.hash=='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));draw()}
@@ -100,7 +100,7 @@ $('dlcT').onclick=()=>{dlcOn=!dlcOn;if(!dlcOn)F.dlc=false;store.set('dlcOn',dlcO
 $('exp').onclick=async()=>{const c='silk1:'+[...sets[slot]].join(',');$('io').hidden=false;$('ok').hidden=true;$('iot').textContent='Backup code for this slot:';$('code').value=c;try{await navigator.clipboard.writeText(c);say('Copied. Paste it under Restore on the other device.')}catch{$('code').select();say('Select and copy the code above.')}};
 $('imp').onclick=()=>{$('io').hidden=false;$('ok').hidden=false;$('iot').textContent='Paste a backup code. It replaces this slot.';$('code').value='';$('code').focus();say('')};
 $('ok').onclick=()=>{const c=$('code').value.trim();if(!c.startsWith('silk1:'))return say('That is not a backup code from this checklist.');replace(c.slice(6).split(','));$('io').hidden=true;say('Restored '+sets[slot].size+' ticks.')};
-let arm=0;$('rst').onclick=e=>{if(!arm){arm=1;e.target.textContent='Tap again to erase this slot';setTimeout(()=>{arm=0;$('rst').textContent='Reset this slot'},4000);return}arm=0;$('rst').textContent='Reset this slot';replace([]);say('Slot cleared.')};
+let arm=0;$('rst').onclick=e=>{if(!arm){arm=1;e.target.textContent='Tap again to erase this slot';setTimeout(()=>{arm=0;$('rst').textContent='Reset this slot'},4000);return}arm=0;$('rst').textContent='Reset this slot';store.set('rt'+slot,null);replace([]);say('Slot cleared.')};
 // ---- details popup: screenshot (pan, pinch, wheel, double tap) plus notes. Opening adds a history entry so Back closes it
 {const V=$('view'),S=$('stage'),im=$('vi');let x=0,y=0,z=1,fit=1,ok=false,pts=new Map(),last=null,tap=0,moved=0,from=null,cur=null;
 const paint=()=>{const w=im.naturalWidth*z,h=im.naturalHeight*z,W=S.clientWidth,H=S.clientHeight,m=50;
@@ -222,6 +222,22 @@ let tap=0;const up=e=>{if(!pts.delete(e.pointerId))return;if(pts.size){last=mid(
 S.addEventListener('pointerup',up);S.addEventListener('pointercancel',up);
 S.addEventListener('keydown',e=>{if(e.target!=S)return;const s={ArrowLeft:[80,0],ArrowRight:[-80,0],ArrowUp:[0,80],ArrowDown:[0,-80]}[e.key];if(s){x+=s[0];y+=s[1];paint()}else if(e.key=='+'||e.key=='=')zoom(1.4);else if(e.key=='-')zoom(1/1.4);else if(e.key=='0')focus();else return;e.preventDefault()});
 }
+// ---- progression route: the same list, walked in the order the checks can be done. The place is saved per slot
+{const STEPS=[],been=new Set();for(const [note,all] of LEGS){const ids=all.filter(id=>byId[id]);if(!ids.length)continue;const a=byId[ids[0]].area,back=been.has(a);been.add(a);const t=a.replace(/ \(.*/,'');for(const id of ids)STEPS.push({i:byId[id],why:(/^Act 3/.test(a)&&byId[id].sub?'Act 3 · '+byId[id].sub:back?'Back to '+t:t)+(note?' · '+note:'')})}
+let on=store.get('rtOn',false);const A=$('rbar'),[why,name,pos]=$('rt').children;
+const steps=()=>STEPS.filter(s=>live(s.i)),next=(l,n)=>{for(n++;n<l.length;n++)if(!has(l[n].i.id))return n;return-1};
+// saved check, or the first one after it that still shows; a new route starts at the first unticked check
+const at=l=>{const id=current(store.get('rt'+slot,'')||''),k=STEPS.findIndex(s=>s.i.id==id);if(k<0)return Math.max(0,next(l,-1));const n=l.findIndex(s=>STEPS.indexOf(s)>=k);return n<0?l.length-1:n};
+const put=(l,n)=>{store.set('rt'+slot,l[n].i.id);sync();goTo()};
+const goTo=()=>{if(view!='route'){history.replaceState(null,'','#route');go()}const k=slug(byId[here].area);if(shut[k]){delete shut[k];store.set('shut',shut);sync()}document.querySelector('#list li.here')?.scrollIntoView({block:'center',behavior:'instant'})};
+routeSync=()=>{document.body.classList.toggle('rt',on);A.hidden=!on;const l=on?steps():[],n=on?at(l):0,id=on?l[n].i.id:'';if(id!=here){here=id;return sync()}
+ for(const e of document.querySelectorAll('#list li[data-id]'))e.classList.toggle('here',view=='route'&&e.dataset.id==id);if(!on)return;
+ why.textContent=l[n].why;name.textContent=l[n].i.name;pos.textContent=`${has(id)?'Done · ':''}${n+1} of ${l.length}`;A.style.setProperty('--p',n/(l.length-1)*100+'%');$('rp').disabled=n==0;$('rn').disabled=next(l,n)<0};
+const set=o=>{on=o;if(o){const l=steps();store.set('rt'+slot,l[at(l)].i.id)}store.set('rtOn',o);sync();if(o)goTo()};
+const step=d=>{const l=steps(),n=at(l),m=d>0?next(l,n):n-1;if(m>=0)put(l,m)};
+$('rgo').onclick=()=>{set(true);$('rn').focus({preventScroll:true})};$('rx').onclick=()=>{set(false);$('rgo').focus({preventScroll:true})};$('rp').onclick=()=>step(-1);$('rn').onclick=()=>step(1);$('rt').onclick=goTo;
+addEventListener('keydown',e=>{if(!on||e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]')||e.target.matches?.('input:not([type=checkbox]),select,textarea'))return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();step(d)}});
+if(on&&(!location.hash||location.hash=='#route'))addEventListener('load',()=>setTimeout(goTo,60))}
 const top=$('top');addEventListener('scroll',()=>{top.hidden=scrollY<innerHeight*1.5},{passive:true});
 top.onclick=()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('theme').focus({preventScroll:true})};
 go();
