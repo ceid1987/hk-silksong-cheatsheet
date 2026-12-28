@@ -1,5 +1,5 @@
 {
-const {DATA,ACH,RENAMED={},IMG,IMG_BASE,INFO,ICON,ICON_G,MAP,LEGS,CAP={}}=window;
+const {DATA,ACH,RENAMED={},IMG,IMG_BASE,INFO,ICON,ICON_G,MAP,LEGS,ARROW={},GO={},CAP={}}=window;
 const $=i=>document.getElementById(i), esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
 const slug=s=>s.toLowerCase().replace(/'/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 // category: label, glyph, colour class
@@ -49,25 +49,34 @@ function link(i){if(i.cat=='todo')return WIKI+'Special:Search?search='+enc(i.nam
  return WIKI+'Special:Search?go=Go&search='+enc(n)}
 const PLAIN=new Set('mask spool flea locket metal heart'.split(' '));
 const tags=i=>(PCT.has(i.cat)&&i.cat!='mask'&&i.cat!='spool'?'<span class="tag p">1%</span>':'')+(CAT[i.cat]?`<span class="tag">${CAT[i.cat][0]}</span>`:'')+(i.act?`<span class="tag">Act ${i.act}</span>`:'')+i.needs.map(n=>`<span class="tag need" data-n="${n}">Needs ${AB[n]}</span>`).join('');
-function row(i){const c=CAT[i.cat]||['','cup','y'],[does,steps]=INFO[i.id],more=i.cat=='ach'||PLAIN.has(i.cat)?steps[0]:does;
- return `<li data-id="${i.id}" class="${i.dlc?'s':c[2]}"><label><input type="checkbox" id="c-${i.id}">${iconOf(i)}<span class="t"><b>${esc(i.name)}</b><p>${esc(i.how)}</p><p class="x">${esc(more)}</p>${i.miss?`<p class="m">${esc(i.miss)}</p>`:''}${tags(i)}</span></label><button class="mag" data-open="${i.id}" aria-label="More about ${esc(i.name)}${IMG[i.id]?', with a picture':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 .01 0M15.500 15.500 20.500 20.500"/></svg></button></li>`}
-function groups(){if(view=='route')return areas.map(a=>[a,items.filter(i=>i.area==a)]);if(view=='types')return TYPES.map(([n,c])=>[n,items.filter(i=>c.includes(i.cat))]);return[...new Set(ach.map(i=>i.area))].map(a=>[a,ach.filter(i=>i.area==a)])}
+function row(i,route){const c=CAT[i.cat]||['','cup','y'],[does,steps]=INFO[i.id],more=i.cat=='ach'||PLAIN.has(i.cat)?steps[0]:does;
+ return `<li data-id="${i.id}" class="${i.dlc?'s':c[2]}"><label><input type="checkbox" id="c-${i.id}">${iconOf(i)}<span class="t"><b>${esc(i.name)}</b><p class="${route?'go':''}">${route&&ARROW[i.id]?`<span class="dir" style="rotate:${ARROW[i.id][0]}deg">${DIR}</span>`:''}${esc(route?goText(i):i.how)}</p><p class="x">${esc(more)}</p>${i.miss?`<p class="m">${esc(i.miss)}</p>`:''}${tags(i)}</span></label><button class="mag" data-open="${i.id}" aria-label="More about ${esc(i.name)}${IMG[i.id]?', with a picture':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 .01 0M15.500 15.500 20.500 20.500"/></svg></button></li>`}
+function groups(){if(view=='route')return areas.map(a=>[a,VISITS.filter(v=>v.area==a).flatMap(v=>v.ids.map(id=>byId[id]))]);if(view=='types')return TYPES.map(([n,c])=>[n,items.filter(i=>c.includes(i.cat))]);return[...new Set(ach.map(i=>i.area))].map(a=>[a,ach.filter(i=>i.area==a)])}
+// visits: one per trip to a region, in play order. In the route view each region lists its visits
+const VISITS=[],RT={on:false,id:'',ids:[]};{const n={};for(const [note,way,place,all] of LEGS){const ids=all.map(id=>{while(RENAMED[id])id=RENAMED[id];return id}).filter(id=>byId[id]);if(!ids.length)continue;const area=byId[ids[0]].area,t=area.replace(/ \(.*/,''),k=n[area]=(n[area]||0)+1;
+ const v={note,way,area,ids,k,name:place||t,why:(place?'Act 3 · '+place:k>1?'Back to '+t:t)+(note?' · '+note:'')};v.n=VISITS.push(v)-1;for(const id of ids){byId[id].v=v;byId[id].sub=''}}
+ // a check the route does not know yet still shows, at the end of its region
+ for(const i of items)if(!i.v){const v=VISITS.filter(v=>v.area==i.area).pop();if(v){v.ids.push(i.id);i.v=v}}
+ for(const v of VISITS)v.head=v.area.startsWith('Act 3')&&v.name!=v.area?v.name:n[v.area]>1||v.note?(v.k>1?'Back again':'First visit')+(v.note?', '+v.note:''):'Getting there'}
+const DIR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+const goText=i=>GO[i.id]||(ARROW[i.id]?.[1]?ARROW[i.id][1]+' ':'')+i.how;
+const following=v=>{for(let n=v.n+1;n<VISITS.length;n++)if(VISITS[n].ids.some(id=>live(byId[id])))return VISITS[n]};
 let G0=[],mapSync=()=>{},routeSync=()=>{},here='';
 function draw(){const help=view=='help';$('help').hidden=!help;$('tools').hidden=$('list').hidden=help;if(help){$('none').hidden=true;return sync()}
  G0=groups();$('act').hidden=$('chips').hidden=view=='achievements';
- $('list').innerHTML=G0.map(([n,l])=>{const k=slug(n);return`<section id="sec-${k}" class="${/Sea of Sorrow/.test(n)?'sea':''}"><div class="shw${MAP.box[k]&&view=='route'?' hm':''}"><button class="sh" aria-expanded="${!shut[k]}" data-k="${k}"><h2>${esc(n)}</h2><span class="n"></span><span class="chev"></span><span class="pb"><i></i></span></button>${MAP.box[k]&&view=='route'?`<button class="rm" data-map="${k}" aria-label="Map of ${esc(n)}">${icon('map')}</button>`:''}</div><ul ${shut[k]?'hidden':''}>${l.map((i,x)=>(view=='route'&&i.sub&&i.sub!=l[x-1]?.sub?`<li class="sub"><h3>${esc(i.sub)}</h3></li>`:'')+row(i)).join('')}</ul></section>`}).join('');
+ $('list').innerHTML=G0.map(([n,l])=>{const k=slug(n);return`<section id="sec-${k}" class="${/Sea of Sorrow/.test(n)?'sea':''}"><div class="shw${MAP.box[k]&&view=='route'?' hm':''}"><button class="sh" aria-expanded="${!shut[k]}" data-k="${k}"><h2>${esc(n)}</h2><span class="n"></span><span class="chev"></span><span class="pb"><i></i></span></button>${MAP.box[k]&&view=='route'?`<button class="rm" data-map="${k}" aria-label="Map of ${esc(n)}">${icon('map')}</button>`:''}</div><ul ${shut[k]?'hidden':''}>${view=='route'?l.map((i,x)=>(i.v!=l[x-1]?.v?`<li class="sub" id="v-${i.v.n}"><h3>${esc(i.v.head)}</h3><p>${esc(i.v.way)}</p></li>`:'')+row(i,1)+(i.v!=l[x+1]?.v?`<li class="nx"><button data-next="${i.v.n}"></button></li>`:'')).join(''):l.map(i=>row(i)).join('')}</ul></section>`}).join('');
  $('jump').innerHTML='<option value="">Jump to section</option>'+G0.map(([n])=>`<option value="${slug(n)}">${esc(n)}</option>`).join('');sync()}
 const reach=i=>(i.act!='3'||i.id=='silk-soar'||has('silk-soar'))&&i.needs.every(n=>n=='KEY'||has(slug(AB[n])));
 function show(i){if(!live(i))return false;if(i.id==here&&view=='route')return true;const q=$('q').value.trim().toLowerCase();
- if(q&&!(i.name+' '+i.how+' '+INFO[i.id][0]+' '+INFO[i.id][1].join(' ')+' '+i.area+' '+(i.sub||'')+' '+(CAT[i.cat]?.[0]||'')).toLowerCase().includes(q))return false;
+ if(q&&!(i.name+' '+i.how+' '+INFO[i.id][0]+' '+INFO[i.id][1].join(' ')+' '+i.area+' '+(GO[i.id]||'')+' '+(CAT[i.cat]?.[0]||'')).toLowerCase().includes(q))return false;
  if(view=='achievements')return true;
  return!(F.done&&has(i.id)||F.pct&&!PCT.has(i.cat)||F.reach&&!reach(i)||F.miss&&!i.miss||F.sec&&i.cat!='secret'||F.dlc&&!i.dlc||F.act&&i.act!=F.act)}
 function points(test){let p=0;for(const [,c,,d] of GROUPS){if(d===0)continue;const n=items.filter(i=>c.includes(i.cat)&&live(i)&&test(i)).length;p+=Math.floor(n/(d||1))}return p}
 $('bells').innerHTML=GROUPS.map(([n,,g],i)=>`<button data-b="${i}">${chip(ICON_G[i],g,g=='crest')}<span>${n}</span><span class="pb"><i></i></span><small></small></button>`).join('');
 function sync(){const all=G0.flatMap(g=>g[1]);let any=0;
- const searching=$('q').value.trim();
+ const searching=$('q').value.trim(),narrowed=searching||['pct','reach','miss','sec','dlc','act'].some(k=>F[k]);
  if(view!='help')for(const [n,l] of G0){const s=$('sec-'+slug(n));if(!s)continue;let v=0,d=0,t=0;for(const i of l){const li=s.querySelector(`[data-id="${i.id}"]`),on=has(i.id),vis=show(i);li.hidden=!vis;li.querySelector('input').checked=on;for(const x of li.querySelectorAll('.need'))x.classList.toggle('no',x.dataset.n!='KEY'&&!has(slug(AB[x.dataset.n])));v+=vis;if(live(i)){t++;d+=on}}
-  for(const h of s.querySelectorAll('.sub')){let n=h.nextElementSibling,y=0;while(n&&!n.classList.contains('sub')){y|=!n.hidden;n=n.nextElementSibling}h.hidden=!y}
+  for(const h of s.querySelectorAll('.sub')){let n=h.nextElementSibling,y=0;while(n&&!n.classList.contains('sub')){if(n.dataset.id)y|=!n.hidden;else{const b=n.firstElementChild,f=following(VISITS[b.dataset.next]);n.hidden=!y||!f||narrowed;if(f)b.innerHTML=`<span><small>Next</small><b>${esc(f.name)}</b>${f.k>1&&!/^Act 3/.test(f.area)?` <i>${esc(f.note||'again')}</i>`:''}</span>${DIR}`}n=n.nextElementSibling}h.hidden=!y}
   s.hidden=!v;any+=v;s.classList.toggle('full',t&&t==d);s.querySelector('.n').textContent=d+' / '+t;s.querySelector('.sh .pb').style.setProperty('--p',(t?d/t*100:0)+'%');const open=searching||!shut[slug(n)];s.querySelector('ul').hidden=!open;s.querySelector('.sh').setAttribute('aria-expanded',open)}
  $('none').hidden=view=='help'||any>0;
  const p=points(i=>has(i.id)),max=points(()=>true);$('pc').textContent=p+'%';$('pcs').textContent='of '+max+'%';document.querySelector('#bar i').style.width=p/max*100+'%';$('bar').setAttribute('aria-valuenow',p);$('bar').setAttribute('aria-valuemax',max);
@@ -85,6 +94,8 @@ const prog=o=>{$('bells').hidden=!o;$('ptog').setAttribute('aria-expanded',o);st
 $('chips').addEventListener('click',e=>{const f=e.target.dataset.f;if(f){F[f]=!F[f];store.set('filters',F);sync()}});
 $('act').addEventListener('change',e=>{F.act=e.target.value;store.set('filters',F);sync()});
 $('q').addEventListener('input',sync);
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-next]');if(b){const f=following(VISITS[b.dataset.next]);RT.go?.(f)||toVisit(f)}});
+function toVisit(v){const k=slug(v.area);if(shut[k]){delete shut[k];store.set('shut',shut);sync()}const h=$('v-'+v.n);(h.hidden?$('sec-'+k):h).scrollIntoView({block:'start',behavior:'instant'})}
 function jump(k){if(shut[k]){delete shut[k];store.set('shut',shut);sync()}const s=$('sec-'+k);if(s.hidden){F={};store.set('filters',F);$('q').value='';sync()}s.scrollIntoView()}
 $('jump').addEventListener('change',e=>{if(e.target.value)jump(e.target.value);e.target.value=''});
 $('bells').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=GROUPS[b.dataset.b][1][0],k=slug(TYPES.find(t=>t[1].includes(c))[0]);if(view!='types'){history.replaceState(null,'','#types');go()}jump(k)});
@@ -116,8 +127,8 @@ const state=()=>{const on=has(cur.id);$('vd').textContent=on?'Mark as not done':
 const show=id=>{const i=cur=byId[id],[does,steps,rel]=INFO[id],pic=IMG[id];ok=false;pts.clear();big(false);V.classList.toggle('noimg',!pic);$('vn').hidden=!CAP[id];$('vn').textContent=CAP[id]?CAP[id]+'. The text says where this one is.':'';$('vg').hidden=i.cat=='ach';
  $('vt').textContent=i.name;$('vw').href=link(i);
  const c=CAT[i.cat]||['','cup','y'],set={mask:4,spool:2}[i.cat];
- $('vinfo').innerHTML=`<div class="vh ${i.dlc?'s':c[2]}">${iconOf(i)}<div><b>${esc(i.cat=='ach'?i.how:does)}</b><p>${esc(i.area+(i.sub?' · '+i.sub:''))}</p></div></div>
- ${i.cat=='ach'?'':`<h3>Where</h3><p>${esc(i.how)}</p>`}<h3>${i.cat=='secret'?'How to open it':i.cat=='boss'?'Fight notes':i.cat=='ach'?'Notes':'How to get it'}</h3><ul>${steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+ $('vinfo').innerHTML=`<div class="vh ${i.dlc?'s':c[2]}">${iconOf(i)}<div><b>${esc(i.cat=='ach'?i.how:does)}</b><p>${esc(i.v?i.v.why:i.area)}</p></div></div>
+ ${i.cat=='ach'?'':`<h3>Where</h3><p>${esc(i.how)}</p>${GO[id]||ARROW[id]?.[1]?`<h3>From the check before</h3><p>${esc(GO[id]||ARROW[id][1])}</p>`:i.v?.ids[0]==id&&i.v.way?`<h3>Getting there</h3><p>${esc(i.v.way)}</p>`:''}`}<h3>${i.cat=='secret'?'How to open it':i.cat=='boss'?'Fight notes':i.cat=='ach'?'Notes':'How to get it'}</h3><ul>${steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
  ${i.miss?`<h3>Missable</h3><p class="m">${esc(i.miss)}</p>`:''}${rel?.length?`<h3>Related</h3><div class="rel">${rel.map(k=>`<button data-rel="${k}">${iconOf(byId[k])}${esc(byId[k].name)}</button>`).join('')}</div>`:''}
  <h3>Counts for</h3><p>${set?`1% for every ${set} collected`:PCT.has(i.cat)?'1% completion':i.cat=='ach'?'A trophy':'No % by itself'}</p><div>${tags(i)}</div>`;
  $('vinfo').scrollTop=0;state();if(!V.open)V.showModal();im.removeAttribute('src');im.style.visibility='hidden';$('vm').textContent=pic?'Loading picture':'';if(pic){im.alt=(CAP[id]?'Example for ':'Screenshot of the spot for ')+i.name;im.src=IMG_BASE+'thumb/'+pic+'/960px-'+pic.split('/').pop()}};
@@ -160,7 +171,8 @@ const unknown=k=>items.filter(i=>secOf[i.id]==k&&!MAP.pin[i.id]&&inSet(i));
 function pins(){drawn=z;const tiny=z<.12,gap=tiny?17:20;P.classList.toggle('tiny',tiny);groups=[];asks=[];
  if(!off.has(ASK))for(const k in MAP.ask){const l=unknown(k);if(!l.length)continue;const[ax,ay]=MAP.ask[k],sx=ax*z,sy=ay*z,g=asks.find(g=>Math.hypot(g.sx-sx,g.sy-sy)<30);g?(g.k.push(k),g.n+=l.length):asks.push({sx,sy,x:ax,y:ay,k:[k],n:l.length})}
  for(const s of spots()){const sx=s.x*z,sy=s.y*z,g=groups.find(g=>Math.abs(g.sx-sx)<gap&&Math.abs(g.sy-sy)<gap);g?g.l.push(s):groups.push({sx,sy,l:[s]})}
- P.innerHTML=asks.map((g,n)=>`<button class="ask ${g.k.some(k=>unknown(k).some(i=>open.includes(i)))?'sel':''}" data-a="${n}" style="left:${g.sx}px;top:${g.sy}px" aria-label="${g.n} checks without an exact spot${g.k.length>1?'':' in '+esc(areas.find(a=>slug(a)==g.k[0]))}">?<i>${g.n}</i></button>`).join('')+groups.map((g,n)=>{const l=[...new Set(g.l.map(s=>s.i))],d=l.filter(i=>has(i.id)).length,i=l[0],c=CAT[i.cat];
+ const line=RT.ids.filter(id=>MAP.pin[id]&&live(byId[id])).map(id=>MAP.pin[id].slice(0,2).map(v=>Math.round(v*z)).join(' '));
+ P.innerHTML=(line.length>1?`<svg class="trail" aria-hidden="true"><path d="M${line.join('L')}"/></svg>`:'')+asks.map((g,n)=>`<button class="ask ${g.k.some(k=>unknown(k).some(i=>open.includes(i)))?'sel':''}" data-a="${n}" style="left:${g.sx}px;top:${g.sy}px" aria-label="${g.n} checks without an exact spot${g.k.length>1?'':' in '+esc(areas.find(a=>slug(a)==g.k[0]))}">?<i>${g.n}</i></button>`).join('')+groups.map((g,n)=>{const l=[...new Set(g.l.map(s=>s.i))],d=l.filter(i=>has(i.id)).length,i=l[0],c=CAT[i.cat];
   return`<button class="pin ${d==l.length?'done':''} ${l.length>1?'many':i.dlc?'s':c[2]} ${l.some(i=>open.includes(i))?'sel':''}" data-g="${n}" style="left:${g.sx}px;top:${g.sy}px" aria-label="${esc(l.length>1?l.length+' checks here, '+d+' done':i.name+(d?', done':''))}">${l.length>1?`<b>${l.length}</b>`:iconOf(i)}</button>`}).join('')}
 const zoom=(k,cx=S.clientWidth/2,cy=S.clientHeight/2)=>{const n=Math.min(MAX,Math.max(min,z*k));x=cx-(cx-x)*n/z;y=cy-(cy-y)*n/z;z=n;paint();sharp()};
 // swap in the full size image once zoomed far enough, where the device can take it
@@ -185,7 +197,7 @@ const here=()=>{if(view!='route')return'';let k='';for(const s of document.query
 const launch=(k,b)=>{fromB=b;try{history.pushState({map:1},'')}catch{}show(k)};
 const shutMap=()=>{if(D.open)D.close();sheet([]);fromB?.focus({preventScroll:true})};
 const back=()=>history.state?.map?history.back():shutMap();
-$('fmap').onclick=e=>launch(here(),e.currentTarget);
+$('fmap').onclick=e=>{const r=RT.on&&view=='route';launch(r?secOf[RT.id]:here(),e.currentTarget);if(r)locate(RT.id)};
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(b)launch(b.dataset.map,b)});
 addEventListener('popstate',e=>{if(!e.state?.map)D.open&&shutMap()});
 $('mx').onclick=back;D.addEventListener('cancel',e=>{e.preventDefault();if(open.length)sheet([]);else back()});D.addEventListener('close',()=>{if(history.state?.map&&!history.state.item)history.back()});
@@ -223,14 +235,16 @@ S.addEventListener('pointerup',up);S.addEventListener('pointercancel',up);
 S.addEventListener('keydown',e=>{if(e.target!=S)return;const s={ArrowLeft:[80,0],ArrowRight:[-80,0],ArrowUp:[0,80],ArrowDown:[0,-80]}[e.key];if(s){x+=s[0];y+=s[1];paint()}else if(e.key=='+'||e.key=='=')zoom(1.4);else if(e.key=='-')zoom(1/1.4);else if(e.key=='0')focus();else return;e.preventDefault()});
 }
 // ---- progression route: the same list, walked in the order the checks can be done. The place is saved per slot
-{const STEPS=[],been=new Set();for(const [note,all] of LEGS){const ids=all.filter(id=>byId[id]);if(!ids.length)continue;const a=byId[ids[0]].area,back=been.has(a);been.add(a);const t=a.replace(/ \(.*/,'');for(const id of ids)STEPS.push({i:byId[id],why:(/^Act 3/.test(a)&&byId[id].sub?'Act 3 · '+byId[id].sub:back?'Back to '+t:t)+(note?' · '+note:'')})}
+{const STEPS=VISITS.flatMap(v=>v.ids.map(id=>({i:byId[id],v,why:v.why})));
 let on=store.get('rtOn',false);const A=$('rbar'),[why,name,pos]=$('rt').children;
 const steps=()=>STEPS.filter(s=>live(s.i)),next=(l,n)=>{for(n++;n<l.length;n++)if(!has(l[n].i.id))return n;return-1};
 // saved check, or the first one after it that still shows; a new route starts at the first unticked check
 const at=l=>{const id=current(store.get('rt'+slot,'')||''),k=STEPS.findIndex(s=>s.i.id==id);if(k<0)return Math.max(0,next(l,-1));const n=l.findIndex(s=>STEPS.indexOf(s)>=k);return n<0?l.length-1:n};
 const put=(l,n)=>{store.set('rt'+slot,l[n].i.id);sync();goTo()};
-const goTo=()=>{if(view!='route'){history.replaceState(null,'','#route');go()}const k=slug(byId[here].area);if(shut[k]){delete shut[k];store.set('shut',shut);sync()}document.querySelector('#list li.here')?.scrollIntoView({block:'center',behavior:'instant'})};
-routeSync=()=>{document.body.classList.toggle('rt',on);A.hidden=!on;const l=on?steps():[],n=on?at(l):0,id=on?l[n].i.id:'';if(id!=here){here=id;return sync()}
+const goTo=()=>{if(view!='route'){history.replaceState(null,'','#route');go()}const k=slug(byId[here].area);if(shut[k]){delete shut[k];store.set('shut',shut);sync()}const v=byId[here].v;if(v.ids.find(id=>live(byId[id]))==here&&!$('v-'+v.n).hidden)toVisit(v);else document.querySelector('#list li.here')?.scrollIntoView({block:'center',behavior:'instant'})};
+// "Next" at the end of a visit also moves the route along
+RT.go=v=>{if(!on)return false;const l=steps(),a=l.findIndex(s=>s.v==v&&!has(s.i.id)),n=a<0?l.findIndex(s=>s.v==v):a;put(l,n);return true};
+routeSync=()=>{document.body.classList.toggle('rt',on);A.hidden=!on;const l=on?steps():[],n=on?at(l):0,id=on?l[n].i.id:'';RT.on=on;RT.id=id;RT.ids=on?l[n].v.ids:[];if(id!=here){here=id;return sync()}
  for(const e of document.querySelectorAll('#list li[data-id]'))e.classList.toggle('here',view=='route'&&e.dataset.id==id);if(!on)return;
  why.textContent=l[n].why;name.textContent=l[n].i.name;pos.textContent=`${has(id)?'Done · ':''}${n+1} of ${l.length}`;A.style.setProperty('--p',n/(l.length-1)*100+'%');$('rp').disabled=n==0;$('rn').disabled=next(l,n)<0};
 const set=o=>{on=o;if(o){const l=steps();store.set('rt'+slot,l[at(l)].i.id)}store.set('rtOn',o);sync();if(o)goTo()};

@@ -152,7 +152,7 @@ secret-greymoor-tunnel-3|1|secret|Tunnel wall 3: lore|Top platform near the leve
 do-garmond|1|todo|Talk to Garmond and Zaza|In the tunnels on the way to the Chapel of the Reaper.
 reaper-crest|1|crest|Reaper Crest|Chapel of the Reaper, after its arena.
 moorwing|1|boss|Moorwing|Blocks the way out toward Bellhart.
-bellshrine-greymoor|1|stop|Bellshrine: Greymoor|Past Moorwing.
+bellshrine-greymoor|1|stop|Bellshrine: Greymoor|East side, a little above Shakra and her bench.
 @ Come back later
 crafting-kit-2|1|kit|Crafting Kit 2|Crawbug Clearing wish at Halfway Home, offered after Widow: 25 Ragpelts. Mandatory for Silk and Soul.
 flea-9-kratt|1|flea|Flea 9: Kratt|End of the first doorway by the Halfway Home lift.|CG
@@ -176,7 +176,7 @@ string-shellwood|1|pick|Frayed Rosary String: Shellwood|Near the entrance from B
 longpin|1|tool-r|Longpin|Hidden behind the pink wasp nest.
 bellway-shellwood|1|stop|Bellway: Shellwood|60 rosaries.
 map-shellwood|1|map|Map: Shellwood|Shakra, near the central room with white flowers, 70 rosaries.
-flea-12-shellwood-vines|1|flea|Flea 12: Shellwood vines|Thorny vine room one screen right of Shakra, at the bottom.
+flea-12-shellwood-vines|1|flea|Flea 12: Shellwood vines|Thorny vine room next to Shakra, at the bottom.
 rite-of-the-pollip|1|wish|Rite of the Pollip (accept it)|Talk to Greyroot.
 pollip-heart-1|1|pick|Pollip Heart 1|East of Greyroot, at the top right.
 pollip-heart-2|1|pick|Pollip Heart 2|Upper Shellwood, across the bouncing flower buds.
