@@ -157,7 +157,7 @@ const paint=()=>{const w=W*z,h=H*z,cw=S.clientWidth,ch=S.clientHeight,m=Math.min
  im.style.transform=`translate(${x}px,${y}px) scale(${z})`;P.style.transform=`translate(${x}px,${y}px)`;
  if(drawn!=z)pins()};
 const unknown=k=>items.filter(i=>secOf[i.id]==k&&!MAP.pin[i.id]&&inSet(i));
-function pins(){drawn=z;const gap=20;groups=[];asks=[];
+function pins(){drawn=z;const tiny=z<.12,gap=tiny?17:20;P.classList.toggle('tiny',tiny);groups=[];asks=[];
  if(!off.has(ASK))for(const k in MAP.ask){const l=unknown(k);if(!l.length)continue;const[ax,ay]=MAP.ask[k],sx=ax*z,sy=ay*z,g=asks.find(g=>Math.hypot(g.sx-sx,g.sy-sy)<30);g?(g.k.push(k),g.n+=l.length):asks.push({sx,sy,x:ax,y:ay,k:[k],n:l.length})}
  for(const s of spots()){const sx=s.x*z,sy=s.y*z,g=groups.find(g=>Math.abs(g.sx-sx)<gap&&Math.abs(g.sy-sy)<gap);g?g.l.push(s):groups.push({sx,sy,l:[s]})}
  P.innerHTML=asks.map((g,n)=>`<button class="ask ${g.k.some(k=>unknown(k).some(i=>open.includes(i)))?'sel':''}" data-a="${n}" style="left:${g.sx}px;top:${g.sy}px" aria-label="${g.n} checks without an exact spot${g.k.length>1?'':' in '+esc(areas.find(a=>slug(a)==g.k[0]))}">?<i>${g.n}</i></button>`).join('')+groups.map((g,n)=>{const l=[...new Set(g.l.map(s=>s.i))],d=l.filter(i=>has(i.id)).length,i=l[0],c=CAT[i.cat];
