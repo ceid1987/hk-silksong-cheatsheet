@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hollow Knight: Silksong checklist</title>
-<meta name="description" content="Offline completion checklist for Hollow Knight: Silksong and Sea of Sorrow, with location maps.">
+<meta name="description" content="Offline completion checklist for Hollow Knight: Silksong and Sea of Sorrow, with an interactive map.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#a3173a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Silksong">
 <style>
 @font-face{font-family:'Marcellus';font-weight:400;font-display:swap;src:url(fonts/marcellus-latin-400-normal.woff2) format('woff2')}
@@ -109,7 +109,7 @@ footer{color:var(--soft);padding:24px 0 40px;border-top:1px solid var(--line);ma
 <li>Build the Farsight in your Bellhome. Only then does the game show your percentage.</li>
 <li>Sea of Sorrow opens midway through Act 2. Its 7 points add to the same counter, so you can cover for missing base items.</li>
 <li>Finish the game once you are at 100% or more. The Completion achievement needs both.</li></ol></div>
-<div><h2>Using the list</h2><p>Tap an item to tick it. Tap the magnifying glass for its notes and map, then close them with the X or your back gesture.</p></div>
+<div><h2>Using the list</h2><p>Tap an item to tick it. Tap the magnifying glass for its notes and a screenshot of the spot, then close them with the X or your back gesture. "Show on map" in there jumps to its pin.</p></div>
 <div><h2>Secret areas</h2><p>Breakable walls, fake floors and hidden rooms are listed under each region. They give no %, and some hold only rosaries, lore or a shortcut. The Secret areas filter shows them alone. The list is not complete: these are the ones guides describe clearly enough to find.</p></div>
 <div><h2>How counting works</h2><p>Mask Shards only count in fours and Spool Fragments in pairs, so the total here moves when a set is complete, like the game. Tool upgrades such as Druid's Eyes, Curvesickle and Claw Mirrors share their base tool's 1%. Snare Setter and Needle Phial are worth nothing.</p><p>All 8 Craftmetal have a use: Sting Shard, Magma Bell, Pimpillo, Sawtooth Circlet, Cogwork Wheel, Scuttlebrace, Cogfly and Silkshot.</p><p>Act labels show the earliest act you can normally get something, based on the abilities it needs. "Reachable now" hides anything whose movement ability you have not ticked, and Act 3 items until Silk Soar is ticked.</p></div>
 <div id="ih"><h2>Install</h2><p id="ihs">In your browser menu, choose Install app or Add to Home Screen.</p><button class="btn" id="ihb" hidden>Install app</button></div>
@@ -117,10 +117,10 @@ footer{color:var(--soft);padding:24px 0 40px;border-top:1px solid var(--line);ma
 <div><h2>Options</h2><p><label for="slot">Save slot</label></p><select id="slot"><option value="0">Slot 1</option><option value="1">Slot 2</option><option value="2">Slot 3</option></select>
 <div class="row"><button class="btn" id="dlcT"></button><button class="btn" id="exp">Copy backup code</button><button class="btn" id="imp">Restore from code</button><button class="btn w" id="rst">Reset this slot</button></div>
 <div id="io" hidden><p id="iot" style="margin-top:14px"></p><textarea id="code" rows="4" aria-label="Backup code"></textarea><div class="row"><button class="btn" id="ok">Restore</button></div></div><p id="msg" role="status" style="margin-top:12px"></p></div>
-<div><h2>Maps</h2><p>The map icon beside each region opens that region with its checks marked. The round button at the bottom right opens the whole game, starting where you are in the list. Tap a pin to tick it or read more. A number means several checks close together: tap it to zoom in.</p></div>
-<div><h2>Sources</h2><p>Every Wiki link and location image comes from the independent <a href="https://hollowknight.wiki/w/Completion_(Silksong)">Hollow Knight Wiki</a>, run by the game's community. Icons and maps load from the wiki and stay on your device after the first time. Facts were compiled on 28 December 2026 from the wiki and cross-checked with Game Checklists, hollowsilk.gg, Etalon, GAMES.GG and a Steam guide. Secret areas come mainly from the Fextralife wiki and Game Checklists.</p></div>
+<div><h2>Maps</h2><p>The map icon beside each region opens the full map centred on it. The round button at the bottom right does the same for the region you are reading. Tap a pin to tick it or read more. A number means several checks close together: tap it to zoom in. A "?" beside a region holds the checks no map marks exactly. The Legend shows or hides each type and lists every check in it.</p></div>
+<div><h2>Sources</h2><p>Every Wiki link and screenshot comes from the independent <a href="https://hollowknight.wiki/w/Completion_(Silksong)">Hollow Knight Wiki</a>, run by the game's community. Icons, screenshots and the map load from the wiki and stay on your device after the first time. Facts were compiled on 28 December 2026 from the wiki and cross-checked with Game Checklists, hollowsilk.gg, Etalon, GAMES.GG and a Steam guide. Station spots and a few pins on the map were read off <a href="https://pindrop.gg/hollow-knight-silksong/map">PinDrop</a>. Secret areas come mainly from the Fextralife wiki and Game Checklists.</p></div>
 </div>
-<footer>Unofficial fan checklist, not affiliated with Team Cherry. Game icons and maps come from the Hollow Knight Wiki; the game art belongs to Team Cherry.</footer>
+<footer>Unofficial fan checklist, not affiliated with Team Cherry. Game icons, screenshots and maps come from the Hollow Knight Wiki; the game art belongs to Team Cherry.</footer>
 </main>
 <style>
 #inst{position:fixed;z-index:9;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:520px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:14px;border-radius:14px;background:var(--ink);color:var(--bg);box-shadow:0 8px 30px #0007}
@@ -133,15 +133,12 @@ footer{color:var(--soft);padding:24px 0 40px;border-top:1px solid var(--line);ma
 #fmap{position:fixed;z-index:6;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;border:1px solid #ffffff60;background:var(--head);display:grid;place-items:center;box-shadow:0 4px 16px #0008;--c:#fff}
 html:has(#map[open]){overflow:hidden}
 #map{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#050304;color:#fff;overflow:hidden}
-#map[open]{display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr)}
+#map[open]{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr)}
 #map .vb{grid-area:auto;padding-top:calc(8px + env(safe-area-inset-top))}#mx{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:#0003;color:#fff;display:grid;place-items:center}#mx svg{width:22px}
-.mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px;background:#1c0d14}
-.mbar select,.mbar button{min-height:44px;font-size:16px;border-radius:8px;border:1px solid #ffffff40;background:#2b1620;color:#fff;padding:6px 10px}.mbar button{border-radius:22px}.mbar button[aria-pressed=true]{background:#fff;color:#24111a;border-color:#fff}.mbar button:disabled{opacity:.45}
-@media(min-width:760px){.mbar{grid-template-columns:260px 220px auto auto 1fr}}
 #mbody{position:relative;min-height:0}#mstage{position:absolute;inset:0;touch-action:none;cursor:grab;overflow:hidden;outline-offset:-4px}
 #mi{position:absolute;left:0;top:0;width:7228px;height:4096px;max-width:none;transform-origin:0 0;user-select:none;-webkit-user-drag:none}
 #miw{position:absolute;inset:0;overflow:hidden;filter:brightness(1.55) saturate(1.15)}
-#mshade{position:absolute;left:0;top:0;box-shadow:0 0 0 9999px #050304bf;border-radius:6px;pointer-events:none}#mpins{position:absolute;left:0;top:0;width:0;height:0}
+#mpins{position:absolute;left:0;top:0;width:0;height:0}
 .pin{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;padding:0;border:2px solid var(--pc,#fff);border-radius:50%;background:#24111a;color:#fff;display:grid;place-items:center;box-shadow:0 2px 6px #000c;--pc:#e9d5dc}
 .pin::after{content:"";position:absolute;inset:-4px;border-radius:50%}
 .pin.r{--pc:#ff7d98}.pin.b{--pc:#8fb6ff}.pin.y{--pc:#f0c65a}.pin.s{--pc:#5fd3dc}.pin.many{background:#fff;color:#24111a;--pc:#a3173a}.pin b{font-size:14px;font-variant-numeric:lining-nums}
@@ -149,8 +146,18 @@ html:has(#map[open]){overflow:hidden}
 .pin.done{opacity:.5;--pc:#7fc48b}.pin.done:not(.many)::before{content:"";position:absolute;z-index:1;right:-3px;bottom:-1px;width:6px;height:11px;border:solid #8fe09c;border-width:0 3px 3px 0;transform:rotate(45deg)}
 .pin.sel{outline:3px solid #fff;outline-offset:2px;opacity:1;z-index:2}
 #mm{position:absolute;inset:0;display:grid;place-content:center;margin:0;pointer-events:none;text-align:center;padding:20px}
-.mz{position:absolute;right:12px;bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:6px}.mz button,#mno{min-width:46px;height:46px;border-radius:23px;border:1px solid #ffffff59;background:#2b1620ee;color:#fff;padding:0 13px}
-#mno{position:absolute;left:12px;bottom:max(14px,env(safe-area-inset-bottom));font-size:15px}
+.mz{position:absolute;right:12px;bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:6px}.mz button,#mlb{min-width:46px;height:46px;border-radius:23px;border:1px solid #ffffff59;background:#2b1620ee;color:#fff;padding:0 13px}
+#mlb{position:absolute;left:12px;bottom:max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px}#mlb svg{width:20px}
+.ask{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;padding:0;border:2px dashed #ffffffb0;border-radius:50%;background:#050304;color:#fff;font:400 19px/1 Marcellus,serif}.ask::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.ask i{position:absolute;right:-9px;top:-8px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#f0c65a;color:#24111a;font:700 13px/18px "Alegreya Sans",sans-serif}.ask.sel{outline:3px solid #fff;outline-offset:2px}
+#mleg{position:absolute;left:0;right:0;bottom:0;height:58%;display:flex;flex-direction:column;background:#1c0d14;color:#f7e9ed;border-radius:18px 18px 0 0;box-shadow:0 -6px 30px #000a;z-index:3;--soft:#c5a4ae;--line:#3f2330;--red:#ff7d98;--blue:#8fb6ff;--yel:#f0c65a}
+.lh{display:flex;align-items:center;padding:6px 6px 0 16px}.lh b{flex:1;font:400 21px Marcellus,serif}.lh button{min-height:44px;padding:0 14px;border:0;background:none;color:var(--soft)}
+.lq{display:flex;gap:6px;padding:2px 12px 10px;border-bottom:1px solid var(--line)}.lq button{flex:auto;min-height:40px;padding:0 10px;border:1px solid #ffffff40;border-radius:20px;background:none;white-space:nowrap}.lq [aria-pressed=true]{background:#fff;color:#24111a}
+.lb{overflow-y:auto;overscroll-behavior:contain;padding:0 12px max(14px,env(safe-area-inset-bottom))}.lb h3{font-size:16px;color:var(--yel);margin:14px 0 2px}.lb ul{margin:0}.lb li{display:block}
+.lr{display:flex}.lt{flex:1;display:flex;align-items:center;gap:10px;min-height:46px;padding:0;border:0;background:none;text-align:left}.lt>span:nth-child(2){flex:1}.lt small{color:var(--soft);font-size:15px;font-variant-numeric:lining-nums tabular-nums}
+.lt .ic{width:34px;height:34px;border-radius:50%;border:2px solid #e9d5dc;color:#fff}.lt.r .ic{border-color:#ff7d98}.lt.b .ic{border-color:#8fb6ff}.lt.y .ic{border-color:#f0c65a}.lt .q{background:#050304;border:2px dashed #ffffffb0;font:19px/1 Marcellus,serif}.off .lt{opacity:.42}.off .lt>span:nth-child(2){text-decoration:line-through}
+.lx{flex:none;width:44px;border:0;background:none;display:grid;place-items:center}.ll{padding:2px 0 10px 44px}.ll button{display:flex;width:100%;gap:10px;align-items:baseline;min-height:40px;padding:6px 0;border:0;background:none;text-align:left}.ll button span{flex:1}.ll small{color:var(--soft);font-size:14px;max-width:44%;text-align:right}.ll .done span{text-decoration:line-through;opacity:.6}.ll .lo{color:var(--red)}
+@media(min-width:900px){#mleg{right:auto;top:0;height:auto;width:330px;border-radius:0;box-shadow:none;border-right:1px solid var(--line)}.leg #mstage{left:330px}.leg #mlb{display:none}.leg #msheet{left:330px}}
 #msheet{position:absolute;left:0;right:0;bottom:0;max-width:620px;margin:auto;max-height:56%;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border-radius:18px 18px 0 0;box-shadow:0 -6px 30px #000a;z-index:3}
 #msx{align-self:center;width:100%;height:44px;border:0;background:none;color:var(--soft)}#mlist{overflow-y:auto;overscroll-behavior:contain;padding:0 14px max(14px,env(safe-area-inset-bottom))}#mlist>p{margin:0 0 8px;color:var(--soft)}
 .mrow{display:flex;align-items:center;border-top:1px solid var(--line);--c:var(--soft)}.mrow label{flex:1;display:flex;gap:10px;padding:10px 0;cursor:pointer}.mrow b{display:block;line-height:1.25}.mrow .t span{color:var(--soft)}
@@ -158,11 +165,10 @@ html:has(#map[open]){overflow:hidden}
 .mrow button{flex:none;width:48px;height:52px;border:0;background:none;color:var(--red);padding:0}.mrow button svg{width:26px}
 </style>
 <button id="fmap" aria-label="Open the full map"><svg class="g" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg></button>
-<dialog id="map" aria-labelledby="mt"><div class="vb"><h2 id="mt"></h2><button id="mx" aria-label="Close map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
-<div class="mbar"><select id="mr" aria-label="Region"></select><select id="my" aria-label="Type of check"></select><button id="mo">Only this region</button><button id="mh">Hide completed</button></div>
-<div id="mbody"><div id="mstage" tabindex="0"><div id="miw"><img id="mi" alt="Map of Pharloom" draggable="false" referrerpolicy="no-referrer" style="visibility:hidden"></div><div id="mshade" hidden></div><div id="mpins"></div></div><p id="mm" role="status"></p>
-<button id="mno" hidden></button><div class="mz"><button id="mz" aria-label="Zoom out">−</button><button id="mf">Fit</button><button id="mp" aria-label="Zoom in">+</button></div>
-<div id="msheet" hidden><button id="msx">Close</button><div id="mlist"></div></div></div></dialog>
+<dialog id="map" aria-labelledby="mt"><div class="vb"><h2 id="mt">Map of Pharloom</h2><button id="mx" aria-label="Close map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<div id="mbody"><div id="mstage" tabindex="0"><div id="miw"><img id="mi" alt="Map of Pharloom" draggable="false" referrerpolicy="no-referrer" style="visibility:hidden"></div><div id="mpins"></div></div><p id="mm" role="status"></p>
+<button id="mlb" aria-controls="mleg" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 6h.01M5 12h.01M5 18h.01M10 6h10M10 12h10M10 18h10"/></svg><span>Legend</span></button><div class="mz"><button id="mz" aria-label="Zoom out">−</button><button id="mf">Whole map</button><button id="mp" aria-label="Zoom in">+</button></div>
+<div id="mleg" hidden></div><div id="msheet" hidden><button id="msx">Close</button><div id="mlist"></div></div></div></dialog>
 <style>
 #top{position:fixed;z-index:6;left:max(14px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:50px;height:50px;border-radius:50%;border:1px solid #ffffff60;background:var(--head);color:#fff;display:grid;place-items:center;box-shadow:0 4px 16px #0008}#top svg{width:24px}
 </style>
@@ -171,7 +177,7 @@ html:has(#map[open]){overflow:hidden}
 html:has(#view[open]){overflow:hidden}
 #view{width:min(560px,100% - 28px);max-width:none;height:min(720px,100dvh - 72px);max-height:none;margin:auto;padding:0;border:0;border-radius:18px;background:var(--bg);color:var(--ink);overflow:hidden;box-shadow:0 18px 60px #000a}
 #view::backdrop{background:#0a0608b8}
-#view[open]{display:grid;grid-template:"t" auto "s" minmax(0,40%) "i" minmax(0,1fr) "f" auto/minmax(0,1fr);animation:pop .16s ease-out}
+#view[open]{display:grid;grid-template:"t" auto "s" min(40%,56.25vw) "i" minmax(0,1fr) "f" auto/minmax(0,1fr);animation:pop .16s ease-out}
 @keyframes pop{from{opacity:0;transform:scale(.96)}}
 #view.noimg[open]{height:fit-content;max-height:min(720px,100dvh - 72px);display:flex;flex-direction:column}#view.noimg #vinfo{flex:0 1 auto;min-height:0}#view.noimg .vb,#view.noimg .vf{flex:none}#view.noimg #sbox{display:none}
 #view.big[open]{width:calc(100% - 16px);height:calc(100dvh - 16px);grid-template:"t" auto "s" minmax(0,1fr)/minmax(0,1fr)}#view.big #vinfo,#view.big .vf{display:none}
@@ -179,7 +185,7 @@ html:has(#view[open]){overflow:hidden}
 .vb h2{flex:1;font-size:21px}#vx{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:#0003;color:#fff;display:grid;place-items:center}#vx svg{width:22px}
 #sbox{grid-area:s;position:relative;background:#0a0608;color:#fff}
 #stage{position:absolute;inset:0;touch-action:none;cursor:grab;overflow:hidden;outline-offset:-4px}#stage.drag{cursor:grabbing}
-#stage img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none}
+#stage img{filter:brightness(1.35);position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none}
 #vm{position:absolute;inset:0;display:grid;place-content:center;margin:0;pointer-events:none}
 .zb{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}.zb button{min-width:44px;height:44px;border-radius:22px;border:1px solid #ffffff59;background:#2b1620e6;color:#fff;padding:0 12px}
 #vinfo{grid-area:i;overflow-y:auto;padding:16px;overscroll-behavior:contain}#vinfo>*{max-width:68ch}
@@ -192,13 +198,13 @@ li.sub{display:block;column-span:all;border-bottom:1px solid var(--line);padding
 #vn{margin:0;padding:8px 16px;font-size:15px;background:var(--panel)}
 .vf{grid-area:f;display:grid}.vf>div{display:flex;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}
 #vd{flex:1;min-height:48px;border-radius:24px;border:1px solid transparent;background:var(--head);color:#fff;font-weight:700}#vd.on{background:none;border-color:var(--line);color:var(--ink)}
-.vf a{padding:12px}
+.vf a{padding:12px 8px}#vg{flex:1;min-height:48px;border-radius:24px;border:1px solid var(--red);background:none;color:var(--red);font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;white-space:nowrap}#vg .g{width:20px;height:20px;color:inherit}#vd{padding:0 8px}
 @media(min-width:900px){#view:not(.noimg)[open]{width:min(1020px,100% - 80px)}#view:not(.noimg)[open]{grid-template:"t t" auto "s i" minmax(0,1fr) "s f" auto/minmax(0,1fr) 400px}#view.big:not(.noimg)[open]{width:calc(100% - 32px);grid-template:"t" auto "s" minmax(0,1fr)/minmax(0,1fr)}}
 </style>
 <dialog id="view" aria-labelledby="vt"><div class="vb"><h2 id="vt"></h2><button id="vx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
 <div id="sbox"><div id="stage" tabindex="0"><img id="vi" alt="" draggable="false" referrerpolicy="no-referrer"></div><p id="vm" role="status"></p>
-<div class="zb"><button id="vo" aria-label="Zoom out">−</button><button id="vf">Fit</button><button id="vp" aria-label="Zoom in">+</button><button id="ve">Full map</button></div></div>
+<div class="zb"><button id="vo" aria-label="Zoom out">−</button><button id="vf">Fit</button><button id="vp" aria-label="Zoom in">+</button><button id="ve">Bigger</button></div></div>
 <div id="vinfo"></div>
-<div class="vf"><p id="vn" hidden></p><div><button id="vd"></button><a id="vw" target="_blank" rel="noopener">Open wiki page</a></div></div></dialog>
+<div class="vf"><p id="vn" hidden></p><div><button id="vd"></button><button id="vg"><svg class="g" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>Show on map</button><a id="vw" target="_blank" rel="noopener" aria-label="Wiki page">Wiki</a></div></div></dialog>
 <script src="data.js"></script><script src="images.js"></script><script src="map.js"></script><script src="icons.js"></script><script src="info.js"></script><script src="app.js"></script>
 </body></html>

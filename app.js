@@ -1,5 +1,5 @@
 {
-const {DATA,ACH,RENAMED={},IMG,IMG_BASE,INFO,ICON,ICON_G,MAP}=window;
+const {DATA,ACH,RENAMED={},IMG,IMG_BASE,INFO,ICON,ICON_G,MAP,CAP={}}=window;
 const $=i=>document.getElementById(i), esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
 const slug=s=>s.toLowerCase().replace(/'/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 // category: label, glyph, colour class
@@ -10,7 +10,9 @@ const icon=k=>`<svg class="g" viewBox="0 0 24 24" fill="none" stroke="currentCol
 const chip=(path,glyph,wide)=>`<span class="ic${wide?' wide':''}">${icon(glyph)}${path?`<img src="${IMG_BASE+path}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}</span>`;
 const iconOf=i=>chip(ICON[i.id],(CAT[i.cat]||['','cup'])[1],i.cat=='crest');
 document.addEventListener('load',e=>{if(e.target.matches?.('.ic img'))e.target.parentNode.classList.add('ok')},true);
-document.addEventListener('error',e=>{if(e.target.matches?.('.ic img'))e.target.remove()},true);
+// a failed picture may have been kept by the service worker: drop it so the next try is fresh
+const forget=(c,u)=>window.caches?.open(c).then(k=>k.delete(u)).catch(()=>{});
+document.addEventListener('error',e=>{if(e.target.matches?.('.ic img')){forget('silk-icons-v1',e.target.src);e.target.remove()}},true);
 const AB={SS:'Swift Step',DC:"Drifter's Cloak",CG:'Cling Grip',ND:'Needolin',CL:'Clawline',FC:'Faydown Cloak',SO:'Silk Soar',KEY:'Simple Key'};
 const PCT=new Set('tool-r tool-b tool-y crest skill abil needle kit heart mask spool'.split(' '));
 const areas=[],items=[];let cur,sub='';
@@ -23,7 +25,7 @@ const GROUPS=[['Tools',['tool-r','tool-b','tool-y'],'pin'],['Masks',['mask'],'ma
 const TYPES=[['Red tools',['tool-r']],['Blue tools',['tool-b']],['Yellow tools',['tool-y']],['Mask Shards',['mask']],['Spool Fragments',['spool']],['Crests',['crest']],['Silk Skills',['skill']],['Abilities',['abil','move']],['Needle upgrades',['needle']],['Kits and pouches',['kit']],['Silk Hearts',['heart']],['Lost fleas',['flea']],['Memory Lockets',['locket']],['Craftmetal',['metal']],['Keys and key items',['key','gate']],['Bosses',['boss']],['Wishes',['wish']],['Secret areas',['secret']],['Relics and pickups',['pick']],['Maps',['map']],['Stations and bellshrines',['stop']],['To do',['todo']]];
 
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('silk.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('silk.'+k,JSON.stringify(v))}catch{}}};
-let openItem;
+let openItem,showOnMap;
 let slot=store.get('slot',0),dlcOn=store.get('dlcOn',true),F=store.get('filters',{}),shut=store.get('shut',{}),view='route';
 // Saved ticks: a list of item ids per slot. Unknown ids are kept, never dropped, so no update can erase progress.
 const current=id=>{for(let n=0;RENAMED[id]&&n<20;n++)id=RENAMED[id];return id};
@@ -39,7 +41,7 @@ addEventListener('storage',e=>{if(e.key===null||/^silk\.s\d$/.test(e.key)){sets=
 const enc=encodeURIComponent;
 const WIKI='https://hollowknight.wiki/w/',PAGE={mask:'Mask_Shard_(Silksong)',spool:'Spool_Fragment',locket:'Memory_Locket',metal:'Craftmetal',flea:'Flea#Locations'};
 const TITLE={'twin-isles-binoculars':'Twin Isles','clambite-cove-binoculars':'Clambite Cove','sharpshoal-chime-puzzle':'Sharpshoal Reef','fort-binoculars':"Scourer's Fort",'the-threefold-song':'Threefold Melody','ensnare-grand-mother-silk':'Grand Mother Silk','flea-30-vog':'Vog','simple-key-squill':'Simple Key (Silksong)'};
-function link(i){if(i.cat=='todo')return WIKI+'Special:Search?search='+enc(i.name.replace(/^(Talk to|Meet|Find|Free|Visit|Cross|Open|Wake|Claim|Read|Check|Stop at|Pay your way into|Sell relics to) (the |your )?/,'').replace(/ (and|for|in|to) .*/,''));if(i.cat=='stop'||/^(moss|pollip-h)/.test(i.id)&&i.cat=='pick')return WIKI+(i.id.startsWith('bellway')?'Fast_Travel_(Silksong)':i.cat=='stop'?'Bellshrine':i.name.replace(/ \d$/,'').replace(' ','_'));if(i.cat=='ach')return WIKI+'Achievements_(Silksong)';if(PAGE[i.cat])return WIKI+PAGE[i.cat];
+function link(i){if(i.cat=='todo')return WIKI+'Special:Search?search='+enc(i.name.replace(/^(Talk to|Meet|Find|Free|Visit|Cross|Open|Wake|Claim|Read|Check|Stop at|Pay your way into|Pay for|Ride|Start|Sell relics to) (the |your |new )*/,'').replace(/ (and|for|in|to) .*/,''));if(i.cat=='stop'||/^(moss|pollip-h)/.test(i.id)&&i.cat=='pick')return WIKI+(i.id.startsWith('bellway')?'Fast_Travel_(Silksong)':i.cat=='stop'?'Bellshrine':i.name.replace(/ \d$/,'').replace(' ','_'));if(i.cat=='ach')return WIKI+'Achievements_(Silksong)';if(PAGE[i.cat])return WIKI+PAGE[i.cat];
  // secrets have no page of their own: open the area's page
  if(i.cat=='secret'){const a=/Manor/.test(i.area)?'Saltbreak Manor':/Fort/.test(i.area)?"Scourer's Fort":/Depths/.test(i.area)?'Drowned Depths':/Act 3/.test(i.area)?'The Abyss':/Underworks/.test(i.area)?'Underworks':i.area.split(/ and |,| \(/)[0];return WIKI+'Special:Search?go=Go&search='+encodeURIComponent(a)}
  // "Go" search opens the page with this exact title, or lists matches if there is none
@@ -48,7 +50,7 @@ function link(i){if(i.cat=='todo')return WIKI+'Special:Search?search='+enc(i.nam
 const PLAIN=new Set('mask spool flea locket metal heart'.split(' '));
 const tags=i=>(PCT.has(i.cat)&&i.cat!='mask'&&i.cat!='spool'?'<span class="tag p">1%</span>':'')+(CAT[i.cat]?`<span class="tag">${CAT[i.cat][0]}</span>`:'')+(i.act?`<span class="tag">Act ${i.act}</span>`:'')+i.needs.map(n=>`<span class="tag need" data-n="${n}">Needs ${AB[n]}</span>`).join('');
 function row(i){const c=CAT[i.cat]||['','cup','y'],[does,steps]=INFO[i.id],more=i.cat=='ach'||PLAIN.has(i.cat)?steps[0]:does;
- return `<li data-id="${i.id}" class="${i.dlc?'s':c[2]}"><label><input type="checkbox" id="c-${i.id}">${iconOf(i)}<span class="t"><b>${esc(i.name)}</b><p>${esc(i.how)}</p><p class="x">${esc(more)}</p>${i.miss?`<p class="m">${esc(i.miss)}</p>`:''}${tags(i)}</span></label><button class="mag" data-open="${i.id}" aria-label="More about ${esc(i.name)}${IMG[i.id]?', with map':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 .01 0M15.500 15.500 20.500 20.500"/></svg></button></li>`}
+ return `<li data-id="${i.id}" class="${i.dlc?'s':c[2]}"><label><input type="checkbox" id="c-${i.id}">${iconOf(i)}<span class="t"><b>${esc(i.name)}</b><p>${esc(i.how)}</p><p class="x">${esc(more)}</p>${i.miss?`<p class="m">${esc(i.miss)}</p>`:''}${tags(i)}</span></label><button class="mag" data-open="${i.id}" aria-label="More about ${esc(i.name)}${IMG[i.id]?', with a picture':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 .01 0M15.500 15.500 20.500 20.500"/></svg></button></li>`}
 function groups(){if(view=='route')return areas.map(a=>[a,items.filter(i=>i.area==a)]);if(view=='types')return TYPES.map(([n,c])=>[n,items.filter(i=>c.includes(i.cat))]);return[...new Set(ach.map(i=>i.area))].map(a=>[a,ach.filter(i=>i.area==a)])}
 let G0=[],mapSync=()=>{};
 function draw(){const help=view=='help';$('help').hidden=!help;$('tools').hidden=$('list').hidden=help;if(help){$('none').hidden=true;return sync()}
@@ -99,7 +101,7 @@ $('exp').onclick=async()=>{const c='silk1:'+[...sets[slot]].join(',');$('io').hi
 $('imp').onclick=()=>{$('io').hidden=false;$('ok').hidden=false;$('iot').textContent='Paste a backup code. It replaces this slot.';$('code').value='';$('code').focus();say('')};
 $('ok').onclick=()=>{const c=$('code').value.trim();if(!c.startsWith('silk1:'))return say('That is not a backup code from this checklist.');replace(c.slice(6).split(','));$('io').hidden=true;say('Restored '+sets[slot].size+' ticks.')};
 let arm=0;$('rst').onclick=e=>{if(!arm){arm=1;e.target.textContent='Tap again to erase this slot';setTimeout(()=>{arm=0;$('rst').textContent='Reset this slot'},4000);return}arm=0;$('rst').textContent='Reset this slot';replace([]);say('Slot cleared.')};
-// ---- details popup: map (pan, pinch, wheel, double tap) plus notes. Opening adds a history entry so Back closes it
+// ---- details popup: screenshot (pan, pinch, wheel, double tap) plus notes. Opening adds a history entry so Back closes it
 {const V=$('view'),S=$('stage'),im=$('vi');let x=0,y=0,z=1,fit=1,ok=false,pts=new Map(),last=null,tap=0,moved=0,from=null,cur=null;
 const paint=()=>{const w=im.naturalWidth*z,h=im.naturalHeight*z,W=S.clientWidth,H=S.clientHeight,m=50;
  x=w<=W?(W-w)/2:Math.min(m,Math.max(W-w-m,x));y=h<=H?(H-h)/2:Math.min(m,Math.max(H-h-m,y));im.style.transform=`translate(${x}px,${y}px) scale(${z})`};
@@ -107,27 +109,29 @@ const zoom=(k,cx=S.clientWidth/2,cy=S.clientHeight/2)=>{if(!ok)return;const n=Ma
 const reset=()=>{if(!ok)return;fit=Math.min(S.clientWidth/im.naturalWidth,S.clientHeight/im.naturalHeight);z=fit;x=y=0;paint()};
 const at=e=>{const b=S.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}};
 im.onload=()=>{ok=true;$('vm').textContent='';im.style.visibility='';reset()};
-im.onerror=()=>{if(!im.getAttribute('src'))return;ok=false;V.classList.add('noimg');$('vn').hidden=false;$('vn').textContent=navigator.onLine?'The map image could not load here. The wiki page has it.':'You are offline and have not opened this map before.'};
-const big=on=>{V.classList.toggle('big',on);$('ve').textContent=on?'Show notes':'Full map';requestAnimationFrame(reset)};
+// the wiki makes smaller copies on request; fall back to the full file if it won't
+im.onerror=()=>{if(!im.getAttribute('src'))return;forget('silk-pics-v2',im.src);if(im.src.includes('/thumb/')){im.src=IMG_BASE+IMG[cur.id];return}ok=false;V.classList.add('noimg');$('vn').hidden=false;$('vn').textContent=navigator.onLine?'The picture could not load here. The wiki page has it.':'You are offline and have not opened this picture before.'};
+const big=on=>{V.classList.toggle('big',on);$('ve').textContent=on?'Show notes':'Bigger';requestAnimationFrame(reset)};
 const state=()=>{const on=has(cur.id);$('vd').textContent=on?'Mark as not done':'Mark as done';$('vd').classList.toggle('on',on);for(const t of $('vinfo').querySelectorAll('.need'))t.classList.toggle('no',t.dataset.n!='KEY'&&!has(slug(AB[t.dataset.n])))};
-const show=id=>{const i=cur=byId[id],[does,steps,rel]=INFO[id],pic=IMG[id];ok=false;pts.clear();big(false);V.classList.toggle('noimg',!pic);$('vn').hidden=true;
+const show=id=>{const i=cur=byId[id],[does,steps,rel]=INFO[id],pic=IMG[id];ok=false;pts.clear();big(false);V.classList.toggle('noimg',!pic);$('vn').hidden=!CAP[id];$('vn').textContent=CAP[id]?CAP[id]+'. The text says where this one is.':'';$('vg').hidden=i.cat=='ach';
  $('vt').textContent=i.name;$('vw').href=link(i);
  const c=CAT[i.cat]||['','cup','y'],set={mask:4,spool:2}[i.cat];
  $('vinfo').innerHTML=`<div class="vh ${i.dlc?'s':c[2]}">${iconOf(i)}<div><b>${esc(i.cat=='ach'?i.how:does)}</b><p>${esc(i.area+(i.sub?' · '+i.sub:''))}</p></div></div>
  ${i.cat=='ach'?'':`<h3>Where</h3><p>${esc(i.how)}</p>`}<h3>${i.cat=='secret'?'How to open it':i.cat=='boss'?'Fight notes':i.cat=='ach'?'Notes':'How to get it'}</h3><ul>${steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
  ${i.miss?`<h3>Missable</h3><p class="m">${esc(i.miss)}</p>`:''}${rel?.length?`<h3>Related</h3><div class="rel">${rel.map(k=>`<button data-rel="${k}">${iconOf(byId[k])}${esc(byId[k].name)}</button>`).join('')}</div>`:''}
  <h3>Counts for</h3><p>${set?`1% for every ${set} collected`:PCT.has(i.cat)?'1% completion':i.cat=='ach'?'A trophy':'No % by itself'}</p><div>${tags(i)}</div>`;
- $('vinfo').scrollTop=0;state();if(!V.open)V.showModal();im.removeAttribute('src');im.style.visibility='hidden';$('vm').textContent=pic?'Loading map':'';if(pic){im.alt='Map showing where to find '+i.name;im.src=IMG_BASE+pic}};
+ $('vinfo').scrollTop=0;state();if(!V.open)V.showModal();im.removeAttribute('src');im.style.visibility='hidden';$('vm').textContent=pic?'Loading picture':'';if(pic){im.alt=(CAP[id]?'Example for ':'Screenshot of the spot for ')+i.name;im.src=IMG_BASE+'thumb/'+pic+'/960px-'+pic.split('/').pop()}};
 const hide=()=>{if(V.open)V.close();im.removeAttribute('src');from?.focus({preventScroll:true})};
 const back=()=>history.state?.item?history.back():hide();
 const enter=(id,how)=>{try{history[how]({item:id,map:history.state?.map},'')}catch{}show(id)};
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){from=b;enter(b.dataset.open,'pushState')}});
 $('vinfo').addEventListener('click',e=>{const b=e.target.closest('[data-rel]');if(b)enter(b.dataset.rel,'replaceState')});
-addEventListener('popstate',e=>{const id=e.state?.item;id&&byId[id]?show(id):hide()});
+addEventListener('popstate',e=>{const id=e.state?.item;id&&byId[id]?show(id):V.open&&hide()});
 if(history.state?.item||history.state?.map)history.replaceState(null,'');
 openItem=(id,b)=>{from=b;enter(id,'pushState')};
 $('vx').onclick=back;V.addEventListener('click',e=>{if(e.target===V){const b=V.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)back()}});V.addEventListener('cancel',e=>{e.preventDefault();back()});
 V.addEventListener('close',()=>{if(history.state?.item)history.back()});
+$('vg').onclick=()=>showOnMap(cur.id,hide);
 $('vd').onclick=()=>{mark(cur.id,!has(cur.id));sync();state()};
 $('ve').onclick=()=>big(!V.classList.contains('big'));
 $('vp').onclick=()=>zoom(1.6);$('vo').onclick=()=>zoom(1/1.6);$('vf').onclick=reset;addEventListener('resize',()=>V.open&&reset());
@@ -141,58 +145,74 @@ S.addEventListener('keydown',e=>{const s={ArrowLeft:[60,0],ArrowRight:[-60,0],Ar
 }
 // ---- full map: pan and zoom over the whole game, with a pin for every check whose spot is known.
 // Positions are in pixels of the full size image. Pins close together merge into a count.
-{const D=$('map'),S=$('mstage'),im=$('mi'),P=$('mpins'),sh=$('mshade'),W=MAP.w,H=MAP.h,sk=Object.keys(MAP.box);
-let x=0,y=0,z=1,min=.05,reg='',only=false,type='',hide=store.get('mapHide',false),pts=new Map(),last,moved=0,ready=false,drawn=0,groups=[],open=[],fromB=null;const MAX=2;
+// Checks without a known spot sit behind a "?" in the black next to their region.
+{const D=$('map'),S=$('mstage'),im=$('mi'),P=$('mpins'),L=$('mleg'),W=MAP.w,H=MAP.h,KIND=Object.fromEntries(TYPES.flatMap(([n,c])=>c.map(k=>[k,n]))),ASK='Spot not known';
+let x=0,y=0,z=1,min=.05,reg='',extra='',off=new Set(store.get('mapOff',[])),hide=store.get('mapHide',false),grown='',asks=[],pts=new Map(),last,moved=0,ready=false,drawn=0,groups=[],open=[],fromB=null;const MAX=2;
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
 const secOf=Object.fromEntries(items.map(i=>[i.id,slug(i.area)]));
-const inSet=i=>live(i)&&(!only||secOf[i.id]==reg)&&(!type||CAT[i.cat][0]==type)&&(!hide||!has(i.id));
+const inSet=i=>i.id==extra||live(i)&&!off.has(KIND[i.cat])&&(!hide||!has(i.id));
 const spots=()=>items.filter(i=>MAP.pin[i.id]&&inSet(i)).flatMap(i=>{const p=MAP.pin[i.id],o=[];for(let n=0;n<p.length;n+=2)o.push({i,x:p[n],y:p[n+1]});return o});
 const paint=()=>{const w=W*z,h=H*z,cw=S.clientWidth,ch=S.clientHeight,m=Math.min(cw,ch)*.4;
  x=w<=cw?(cw-w)/2:Math.min(m,Math.max(cw-w-m,x));y=h<=ch?(ch-h)/2:Math.min(m,Math.max(ch-h-m,y));
  im.style.transform=`translate(${x}px,${y}px) scale(${z})`;P.style.transform=`translate(${x}px,${y}px)`;
- const b=only&&MAP.box[reg];sh.hidden=!b;if(b){sh.style.transform=`translate(${x+b[0]*z}px,${y+b[1]*z}px)`;sh.style.width=b[2]*z+'px';sh.style.height=b[3]*z+'px'}
  if(drawn!=z)pins()};
-function pins(){drawn=z;const gap=20;groups=[];
+const unknown=k=>items.filter(i=>secOf[i.id]==k&&!MAP.pin[i.id]&&inSet(i));
+function pins(){drawn=z;const gap=20;groups=[];asks=[];
+ if(!off.has(ASK))for(const k in MAP.ask){const l=unknown(k);if(!l.length)continue;const[ax,ay]=MAP.ask[k],sx=ax*z,sy=ay*z,g=asks.find(g=>Math.hypot(g.sx-sx,g.sy-sy)<30);g?(g.k.push(k),g.n+=l.length):asks.push({sx,sy,x:ax,y:ay,k:[k],n:l.length})}
  for(const s of spots()){const sx=s.x*z,sy=s.y*z,g=groups.find(g=>Math.abs(g.sx-sx)<gap&&Math.abs(g.sy-sy)<gap);g?g.l.push(s):groups.push({sx,sy,l:[s]})}
- P.innerHTML=groups.map((g,n)=>{const l=[...new Set(g.l.map(s=>s.i))],d=l.filter(i=>has(i.id)).length,i=l[0],c=CAT[i.cat];
+ P.innerHTML=asks.map((g,n)=>`<button class="ask ${g.k.some(k=>unknown(k).some(i=>open.includes(i)))?'sel':''}" data-a="${n}" style="left:${g.sx}px;top:${g.sy}px" aria-label="${g.n} checks without an exact spot${g.k.length>1?'':' in '+esc(areas.find(a=>slug(a)==g.k[0]))}">?<i>${g.n}</i></button>`).join('')+groups.map((g,n)=>{const l=[...new Set(g.l.map(s=>s.i))],d=l.filter(i=>has(i.id)).length,i=l[0],c=CAT[i.cat];
   return`<button class="pin ${d==l.length?'done':''} ${l.length>1?'many':i.dlc?'s':c[2]} ${l.some(i=>open.includes(i))?'sel':''}" data-g="${n}" style="left:${g.sx}px;top:${g.sy}px" aria-label="${esc(l.length>1?l.length+' checks here, '+d+' done':i.name+(d?', done':''))}">${l.length>1?`<b>${l.length}</b>`:iconOf(i)}</button>`}).join('')}
 const zoom=(k,cx=S.clientWidth/2,cy=S.clientHeight/2)=>{const n=Math.min(MAX,Math.max(min,z*k));x=cx-(cx-x)*n/z;y=cy-(cy-y)*n/z;z=n;paint();sharp()};
 // swap in the full size image once zoomed far enough, where the device can take it
 let big=false;const sharp=()=>{if(big||!ready||z*devicePixelRatio<.8||ios||(navigator.deviceMemory||8)<4)return;big=true;const b=new Image();b.referrerPolicy='no-referrer';b.onload=()=>{im.src=b.src};b.src=IMG_BASE+MAP.big};
 const fit=b=>{const cw=S.clientWidth,ch=S.clientHeight;min=Math.min(cw/W,ch/H);z=Math.min(1.1,Math.max(min,Math.min(cw/b[2],ch/b[3])*.94));x=cw/2-(b[0]+b[2]/2)*z;y=ch/2-(b[1]+b[3]/2)*z;drawn=0;paint();sharp()};
 const ALL=[0,0,W,H],focus=()=>fit(MAP.box[reg]||ALL);
-const label=()=>{const a=areas.find(a=>slug(a)==reg);$('mt').textContent=only?a:'Map of Pharloom';$('mr').value=reg;$('mo').setAttribute('aria-pressed',only);$('mo').disabled=!reg;$('mh').setAttribute('aria-pressed',hide);
- const l=items.filter(i=>!MAP.pin[i.id]&&live(i)&&(!reg||secOf[i.id]==reg)&&(!type||CAT[i.cat][0]==type)&&(!hide||!has(i.id)));$('mno').hidden=!l.length;$('mno').textContent=l.length+' without an exact spot';$('mno').list=l};
+const legend=()=>{const keep=L.querySelector('.lb')?.scrollTop||0,row=([n,c])=>{const l=n==ASK?items.filter(i=>live(i)&&!MAP.pin[i.id]):items.filter(i=>c.includes(i.cat)&&live(i)),d=l.filter(i=>has(i.id)).length,f=l.find(i=>ICON[i.id]);if(!l.length)return'';
+ const on=!off.has(n),up=grown==n;return`<li><div class="lr ${on?'':'off'}"><button class="lt ${n==ASK?'':CAT[c[0]][2]}" data-t="${n}" aria-pressed="${on}">${n==ASK?'<span class="ic q">?</span>':chip(f&&ICON[f.id],CAT[c[0]][1],c[0]=='crest')}<span>${n}</span><small>${d}/${l.length}</small></button><button class="lx" data-x="${n}" aria-expanded="${up}" aria-label="List of ${n}"><span class="chev"></span></button></div>${up?`<div class="ll">${n==ASK?'':`<button class="lo" data-o="${n}">Show only these</button>`}${l.map(i=>`<button data-go="${i.id}" class="${has(i.id)?'done':''}"><span>${esc(i.name)}</span><small>${esc(i.area.split(/ \(|: /)[0])}</small></button>`).join('')}</div>`:''}</li>`};
+ L.innerHTML=`<div class="lh"><b>Legend</b><button id="mlx" aria-label="Close legend">Close</button></div><div class="lq"><button data-all="1">Show all</button><button data-all="0">Hide all</button><button data-hide aria-pressed="${hide}">Hide completed</button></div><div class="lb">${LEG.map(([h,k])=>`<h3>${h}</h3><ul>${k.map(n=>row(TYPES.find(t=>t[0]==n)||[n])).join('')}</ul>`).join('')}</div>`;L.querySelector('.lb').scrollTop=keep};
+const LEG=[['Collectibles',['Red tools','Blue tools','Yellow tools','Mask Shards','Spool Fragments','Memory Lockets','Craftmetal','Kits and pouches','Lost fleas','Relics and pickups']],['Upgrades',['Crests','Silk Skills','Abilities','Needle upgrades','Silk Hearts']],['Progress',['Bosses','Wishes','To do','Keys and key items']],['Places',['Stations and bellshrines','Maps','Secret areas',ASK]]];
+const count=()=>{const n=TYPES.filter(t=>off.has(t[0])).length;$('mlb').querySelector('span').textContent=n?`Legend (${n} hidden)`:'Legend';$('mlb').setAttribute('aria-expanded',!L.hidden)};
+const redraw=()=>{store.set('mapOff',[...off]);store.set('mapHide',hide);extra='';legend();count();sheet([])};
+const wide=()=>innerWidth>=900,legOpen=o=>{L.hidden=!o;D.classList.toggle('leg',o);if(o)legend();count()};
 const sheet=(l,title='')=>{open=l;$('msheet').hidden=!l.length;$('mlist').innerHTML=(title?`<p>${title}</p>`:'')+l.map(i=>`<div class="mrow ${i.dlc?'s':CAT[i.cat][2]}"><label><input type="checkbox" data-m="${i.id}" ${has(i.id)?'checked':''}>${iconOf(i)}<span class="t"><b>${esc(i.name)}</b><span>${esc(i.how)}</span></span></label><button data-info="${i.id}" aria-label="Details for ${esc(i.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 .01 0M15.500 15.500 20.500 20.500"/></svg></button></div>`).join('');$('mlist').scrollTop=0;pins()};
-mapSync=()=>{if(!D.open)return;label();for(const c of $('mlist').querySelectorAll('input'))c.checked=has(c.dataset.m);pins()};
+mapSync=()=>{if(!D.open)return;if(!L.hidden)legend();for(const c of $('mlist').querySelectorAll('input'))c.checked=has(c.dataset.m);pins()};
 const load=()=>{if(im.getAttribute('src'))return;$('mm').textContent='Loading map';im.src=IMG_BASE+MAP.img};
 im.onload=()=>{ready=true;$('mm').textContent='';im.style.visibility='';sharp()};
 im.onerror=()=>{im.removeAttribute('src');im.style.visibility='hidden';$('mm').textContent=navigator.onLine?'The map image could not load here.':'You are offline and have not opened the map before.'};
-const show=(k,o)=>{reg=k||'';only=o;type='';$('my').value='';D.showModal();load();label();sheet([]);focus()};
+const show=k=>{reg=k||'';extra='';D.showModal();load();legOpen(wide()&&store.get('mapLeg',true));sheet([]);focus()};
 // the region being read right now: the last one whose header is above the upper part of the screen
 const here=()=>{if(view!='route')return'';let k='';for(const s of document.querySelectorAll('#list section')){if(s.hidden)continue;const t=s.getBoundingClientRect().top;if(!k||t<innerHeight*.45)k=s.id.slice(4);if(t>innerHeight*.45)break}return k};
-const launch=(k,o,b)=>{fromB=b;try{history.pushState({map:1},'')}catch{}show(k,o)};
+const launch=(k,b)=>{fromB=b;try{history.pushState({map:1},'')}catch{}show(k)};
 const shutMap=()=>{if(D.open)D.close();sheet([]);fromB?.focus({preventScroll:true})};
 const back=()=>history.state?.map?history.back():shutMap();
-$('fmap').onclick=e=>launch(here(),false,e.currentTarget);
-$('list').addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(b)launch(b.dataset.map,true,b)});
+$('fmap').onclick=e=>launch(here(),e.currentTarget);
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(b)launch(b.dataset.map,b)});
 addEventListener('popstate',e=>{if(!e.state?.map)D.open&&shutMap()});
 $('mx').onclick=back;D.addEventListener('cancel',e=>{e.preventDefault();if(open.length)sheet([]);else back()});D.addEventListener('close',()=>{if(history.state?.map&&!history.state.item)history.back()});
-$('mr').innerHTML='<option value="">Whole game</option>'+areas.map(a=>`<option value="${slug(a)}">${esc(a)}</option>`).join('');
-$('my').innerHTML='<option value="">All types</option>'+[...new Set(items.map(i=>CAT[i.cat][0]))].map(t=>`<option>${t}</option>`).join('');
-$('mr').onchange=e=>{reg=e.target.value;if(!reg)only=false;label();sheet([]);focus()};
-$('my').onchange=e=>{type=e.target.value;label();sheet([])};
-$('mo').onclick=()=>{only=!only;label();sheet([]);focus()};
-$('mh').onclick=()=>{hide=!hide;store.set('mapHide',hide);label();sheet([])};
-$('mno').onclick=e=>sheet(e.currentTarget.list,'The wiki has no exact spot for these. Their text says where to look.');
-$('msx').onclick=()=>sheet([]);
+$('mlb').onclick=()=>{const o=L.hidden;if(wide())store.set('mapLeg',o);sheet([]);legOpen(o);if(wide())paint()};
+L.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,all=[...TYPES.map(t=>t[0]),ASK];
+ if(b.id=='mlx'){if(wide())store.set('mapLeg',false);legOpen(false);paint();$('mlb').focus()}
+ else if(d.t){off.has(d.t)?off.delete(d.t):off.add(d.t);redraw()}
+ else if(d.x){grown=grown==d.x?'':d.x;legend();L.querySelector(`[data-x="${d.x}"]`).focus()}
+ else if(d.o){off=new Set(all.filter(n=>n!=d.o&&n!=ASK));redraw();if(!wide())legOpen(false)}
+ else if(d.all){off=new Set(d.all=='1'?[]:all);redraw()}
+ else if('hide'in d){hide=!hide;redraw()}
+ else if(d.go)locate(d.go)});
+// bring one check to the middle of the map, or the "?" of its region
+const locate=id=>{const i=byId[id],p=MAP.pin[id],k=secOf[id],q=p||MAP.ask[k];if(!wide())legOpen(false);extra=id;if(!p)off.delete(ASK);if(!q)return;
+ z=Math.max(.42,min);const cw=S.clientWidth,ch=S.clientHeight;sheet(p?[i]:unknown(k),p?'':askText([k]));x=cw/2-q[0]*z;y=(ch-$('msheet').offsetHeight)/2-q[1]*z;drawn=0;paint();sharp();if(!p)$('mlist').querySelector(`[data-m="${id}"]`)?.closest('.mrow').scrollIntoView({block:'nearest'})};
+const askText=k=>`<b>${k.map(k=>esc(areas.find(a=>slug(a)==k))).join(', ')}</b>: no map marks the exact spot of these. Their text says where to look.`;
+showOnMap=(id,close)=>{if(D.open){if(history.state?.item)addEventListener('popstate',()=>setTimeout(()=>locate(id)),{once:true}),history.back();else{close();locate(id)}return}
+ close();try{history.replaceState({map:1},'')}catch{}fromB=null;show(secOf[id]);locate(id)};
+$('msx').onclick=()=>{extra='';sheet([])};
 $('mlist').addEventListener('change',e=>{const id=e.target.dataset.m;if(id){mark(id,e.target.checked);sync()}});
 $('mlist').addEventListener('click',e=>{const b=e.target.closest('[data-info]');if(b)openItem(b.dataset.info,b)});
 const tapPin=g=>{const l=[...new Set(g.l.map(s=>s.i))],xs=g.l.map(s=>s.x),ys=g.l.map(s=>s.y),w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys);
  if(l.length>1&&Math.max(w,h)*MAX>20&&z<MAX*.98){const cw=S.clientWidth,ch=S.clientHeight,n=Math.min(MAX,Math.max(z*1.8,Math.min(cw*.7/Math.max(w,1),ch*.6/Math.max(h,1),MAX)));z=n;x=cw/2-(Math.min(...xs)+w/2)*z;y=ch/2-(Math.min(...ys)+h/2)*z;sheet([]);paint();sharp()}
  else{sheet(l);const p=g.l[0],top=S.clientHeight-$('msheet').offsetHeight,py=y+p.y*z;if(py>top-40){y-=py-top*.6;paint()}}};
-P.addEventListener('click',e=>{const b=e.target.closest('.pin');if(b&&(moved<8||!e.detail))tapPin(groups[b.dataset.g])});
-$('mp').onclick=()=>zoom(1.6);$('mz').onclick=()=>zoom(1/1.6);$('mf').onclick=focus;addEventListener('resize',()=>D.open&&focus());
+P.addEventListener('click',e=>{const a=e.target.closest('.ask');if(a&&(moved<8||!e.detail)){const g=asks[a.dataset.a];if(g.k.length>1&&z<.3){const cw=S.clientWidth,ch=S.clientHeight;z=.3;x=cw/2-g.x*z;y=ch/2-g.y*z;paint();sharp()}else{sheet(g.k.flatMap(unknown),askText(g.k));const top=S.clientHeight-$('msheet').offsetHeight,py=y+g.y*z;if(py>top-40){y-=py-top*.6;paint()}}return}
+ const b=e.target.closest('.pin');if(b&&(moved<8||!e.detail))tapPin(groups[b.dataset.g])});
+$('mp').onclick=()=>zoom(1.6);$('mz').onclick=()=>zoom(1/1.6);$('mf').onclick=()=>{sheet([]);fit(ALL)};addEventListener('resize',()=>D.open&&focus());
 const at=e=>{const b=S.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}};
 S.addEventListener('wheel',e=>{e.preventDefault();const p=at(e);zoom(Math.exp(-e.deltaY*.0018),p.x,p.y)},{passive:false});
 const mid=()=>{const p=[...pts.values()];return p.length<2?{x:p[0].x,y:p[0].y,d:0}:{x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2,d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}};

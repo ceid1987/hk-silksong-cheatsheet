@@ -21,20 +21,21 @@ do-bone-bottom|1|todo|Meet Pebb and Flick|Rest at the bench in Bone Bottom, then
 craftmetal-1-pebb|1|metal|Craftmetal 1: Pebb|Bone Bottom shop, 60 rosaries.
 magnetite-brooch|1|tool-y|Magnetite Brooch|Pebb, Bone Bottom shop, 120 rosaries. Grindle stocks it in Act 3.
 mask-shard-1-pebbs-shop|1|mask|Mask Shard 1: Pebb's shop|Bone Bottom shop, 300 rosaries.
-do-bone-board|1|todo|Read the wish board|Next to the Bone Bottom bench.
-garb-of-the-pilgrims|1|wish|Garb of the Pilgrims|Bone Bottom board: 12 Pilgrim Shawls. Counts toward Silk and Soul.||m:Gone from the board once Act 3 starts.
-bone-bottom-repairs|1|wish|Bone Bottom Repairs|Bone Bottom board: 200 shell shards. Leads to A Lifesaving Bridge.
 @ Come back later
+do-bone-board|1|todo|Read the wish board|Next to the bench, on your first trip back after the Bell Beast.
+garb-of-the-pilgrims|1|wish|Garb of the Pilgrims|On the board after the Bell Beast: 12 Pilgrim Shawls. Counts toward Silk and Soul.||m:Gone from the board once Act 3 starts.
+bone-bottom-repairs|1|wish|Bone Bottom Repairs|On the board after the Bell Beast: 200 shell shards. Leads to A Lifesaving Bridge.
 volatile-flintbeetles|1|wish|Volatile Flintbeetles|Bone Bottom board, after visiting Greymoor or Shellwood: 3 Flintgems.||m:Gone in Act 3. The locket survives on the floor of Survivor's Camp in the Marrow, but the journal entry does not.
 memory-locket-1-volatile-flintbeetles|1|locket|Memory Locket 1: Volatile Flintbeetles|Reward for the wish of the same name.
 wanderer-crest|1|crest|Wanderer Crest|Chapel of the Wanderer in Bonegrave.|CG
 mossberry-5|1|pick|Mossberry 5|Carried by an Aknid above Bonegrave.|CG
 simple-key-1-pebb|1|key|Simple Key 1: Pebb|Bone Bottom shop, 500 rosaries. Pricey early; come back for it.
-a-lifesaving-bridge|1|wish|A Lifesaving Bridge|Bone Bottom board: 300 shell shards. Mandatory for Silk and Soul.
-an-icon-of-hope|1|wish|An Icon of Hope|Bone Bottom board: 440 shell shards. Do it before Act 3.||m:Clear the whole Bone Bottom board before Act 3.
+a-lifesaving-bridge|1|wish|A Lifesaving Bridge|On the board once the Repairs are done and you have been to Greymoor: 300 shell shards. Mandatory for Silk and Soul.
+an-icon-of-hope|1|wish|An Icon of Hope|On the board after the bridge, once you reach the Citadel: 440 shell shards. Do it before Act 3.||m:Clear the whole Bone Bottom board before Act 3.
 # The Marrow
 secret-marrow-floor|1|secret|Collapsing floor near Sherma's gate|Early Marrow, the floor on the left.
 do-sherma-gate|1|todo|Open the gate for Sherma|Use the hidden way under the floor to get behind the gate and open it.
+do-marrow-bench|1|todo|Pay for the Marrow bench|Past Sherma's gate, 30 rosaries.
 shard-pendant|1|tool-y|Shard Pendant|Small room west of the tall central shaft.
 string-marrow|1|pick|Frayed Rosary String: The Marrow|Down the ledges, after the two spiked husks.
 the-lost-fleas|1|wish|The Lost Fleas|Accept from Mooshka at the caravan. Tracks all 30 fleas.
@@ -47,21 +48,23 @@ straight-pin|1|tool-r|Straight Pin|On the table in Grindle's prison cell.
 bell-beast|1|boss|Bell Beast|Strike the silk with Silkspear to wake it. Opens the Bellway fast travel network.
 silk-heart-1|1|heart|Silk Heart 1|Beat the Bell Beast.
 bellshrine-marrow|1|stop|Bellshrine: The Marrow|Ring it on your way through.
+do-ride-home|1|todo|Ride the Bell Beast back to Bone Bottom|The Bellway behind the arena is open now.
 flea-1-the-marrow|1|flea|Flea 1: The Marrow|High in the top right wall of the big room east of the Bellway.
 memory-locket-2-the-marrow|1|locket|Memory Locket 2: The Marrow|North edge, near the flea. Beat the pilgrims guarding it.
 craftmetal-2-the-marrow|1|metal|Craftmetal 2: The Marrow|East of the middle bench, in a wall behind explosive patches.
 @ Come back later
-the-terrible-tyrant|1|wish|The Terrible Tyrant|Bone Bottom board: beat the Skull Tyrant.|CG|m:Finish before Act 3 or the reward is lost.
+the-terrible-tyrant|1|wish|The Terrible Tyrant|On the Bone Bottom board after you get Cling Grip: beat the Skull Tyrant.|CG|m:Finish before Act 3 or the reward is lost.
 tool-pouch-1|1|kit|Tool Pouch 1|Win the Straight Pin aiming challenge.
 secret-marrow-kilik|1|secret|Passage by the spiked floor|Far left, above the spiked floor.|CG
 secret-marrow-brute|1|secret|Skull Brute wall|On the right, just past the Kilik passage.|CG
 secret-marrow-top-wall|1|secret|Wall above the Deep Docks passage|Climb the left wall to the top near Deep Docks, then go right.|CG
 # Mosshome
 map-mosslands|1|map|Map: Mosslands|Shakra, near the Mosslands entrance, 40 rosaries.
-do-mosshome-lever|1|todo|Open the shortcut to the bench|Hit the lever near Shakra in Mosshome.
+do-mosshome-lift|1|todo|Start the lift to Bone Bottom|The lever on the far left of Mosshome, past the rosaries.
 silkspear|1|skill|Silkspear|Bound at the end of Mosshome.
 mossberry-3|1|pick|Mossberry 3|Carried by an Aknid in the room below the Moss Druid's home.
 druids-eye|1|tool-b|Druid's Eye|Talk to the Moss Druid at the far right of Mosshome and hand in your 3 Mossberries.
+do-mosshome-lever|1|todo|Open the gate by the Moss Druid|Pull the lever beside his bench.
 secret-mosshome-web|1|secret|Webbed alcove in Mosshome|Upper Mosshome, behind the thick web on the left.
 secret-mosshome-commandment|1|secret|Hidden wall in Mosshome|By the giant pit, two floors above the Mosshome lift.
 weaver-effigy-1|1|pick|Weaver Effigy 1|On a cliff by the big pit. Jump across from Mosshome.
@@ -140,7 +143,6 @@ thread-storm|1|skill|Thread Storm|Clear the Craw gauntlet, then pogo up outside.
 threefold-pin|1|tool-r|Threefold Pin|Secret room high above the Craw house. Activate the bouncing platforms.
 flea-8-greymoor-east|1|flea|Flea 8: Greymoor east|Above the balloons, past the house on the east side.
 do-halfway-home|1|todo|Stop at Halfway Home|Talk to Creige at the bar and rest at the bench.
-crafting-kit-2|1|kit|Crafting Kit 2|Crawbug Clearing wish at Halfway Home: 25 Ragpelts. Mandatory for Silk and Soul.
 bugs-of-pharloom|1|wish|Bugs of Pharloom (accept it)|Nuu at Halfway Home.
 bellway-greymoor|1|stop|Bellway: Greymoor|Under Halfway Home, 80 rosaries.
 secret-greymoor-tunnel-1|1|secret|Tunnel wall 1: Mitemother|In the tunnels west of the Bellway, on the way down.
@@ -152,6 +154,7 @@ reaper-crest|1|crest|Reaper Crest|Chapel of the Reaper, after its arena.
 moorwing|1|boss|Moorwing|Blocks the way out toward Bellhart.
 bellshrine-greymoor|1|stop|Bellshrine: Greymoor|Past Moorwing.
 @ Come back later
+crafting-kit-2|1|kit|Crafting Kit 2|Crawbug Clearing wish at Halfway Home, offered after Widow: 25 Ragpelts. Mandatory for Silk and Soul.
 flea-9-kratt|1|flea|Flea 9: Kratt|End of the first doorway by the Halfway Home lift.|CG
 spool-fragment-4-greymoor|1|spool|Spool Fragment 4: Greymoor|Near the Sinner's Road shortcut.|CG
 secret-greymoor-shardillard|1|secret|Corner wall with a Shardillard|Above the wall climb on the left, near Spool Fragment 4.|CG
@@ -189,7 +192,7 @@ pollip-heart-6|1|pick|Pollip Heart 6|In that hidden room behind the vines.|CG
 pollip-pouch|1|tool-b|Pollip Pouch|Rite of the Pollip wish from Greyroot: 6 Pollip Hearts.
 bellshrine-shellwood|1|stop|Bellshrine: Shellwood|Ring it before you head back to Bellhart.
 @ Come back later
-rite-of-rebirth|2|wish|Rite of Rebirth|From Greyroot. It curses Hornet and starts the Witch Crest chain.||m:For the Twisted Child ending, beat Grand Mother Silk while cursed, before the cure. The curse cannot be reapplied.
+rite-of-rebirth|2|wish|Rite of Rebirth|From Greyroot, once you have the Pollip Pouch. It curses Hornet and starts the Witch Crest chain.||m:For the Twisted Child ending, beat Grand Mother Silk while cursed, before the cure. The curse cannot be reapplied.
 witch-crest|2|crest|Witch Crest|While cursed, see Yarnaby in Greymoor for Infestation Operation (160 rosaries of Steel Spines). Do this in Act 2; reports on late access vary.
 weaver-effigy-3|2|pick|Weaver Effigy 3|East from the entrance to the Chapel of the Witch.
 @ Small pickups (spots are on the map)
@@ -214,12 +217,12 @@ my-missing-courier|1|wish|My Missing Courier|Frey in Bellhart: rescue Tipp. Unlo
 do-tipp|1|todo|Find Tipp in lower Shellwood|The missing courier. Talk to him, then go back to Bellhart.
 spool-fragment-5-first-courier|1|spool|Spool Fragment 5: First Courier|Frey's shop, once My Missing Courier is done.
 multibinder|1|tool-b|Multibinder|Frey's shop after My Missing Courier, 880 rosaries.
-my-missing-brother|1|wish|My Missing Brother|Tipp and Pill in Bellhart, follow-up to My Missing Courier.
+my-missing-brother|1|wish|My Missing Brother|Tipp in Bellhart, after My Missing Courier and once you have met the Caretaker in the Citadel.
 do-pill|2|todo|Find Pill in lower Greymoor|The other courier.
 pilgrims-rest-supplies|1|wish|Pilgrim's Rest Supplies|Courier delivery. Half a Silk and Soul point.||m:Gone in Act 3.
-silver-bells|1|wish|Silver Bells|Bellhart: collect 8 Silver Bells. Counts toward Silk and Soul.
-restoration-of-bellhart|1|wish|Restoration of Bellhart|Bellhart board: 250 rosaries.
-bellharts-glory|1|wish|Bellhart's Glory|Bellhart board: 400 rosaries. Needed for the Bellhome and Silk and Soul.
+silver-bells|1|wish|Silver Bells|Bellhart board, after Widow: collect 8 Silver Bells. Counts toward Silk and Soul.
+restoration-of-bellhart|1|wish|Restoration of Bellhart|Bellhart board, after Plinney sharpens your needle and you sell a relic: 250 rosaries.
+bellharts-glory|1|wish|Bellhart's Glory|Bellhart board, after the Restoration: 400 rosaries. Needed for the Bellhome and Silk and Soul.
 do-bellhome|2|todo|Claim your Bellhome|Talk to Pavo after Bellhart's Glory.
 do-scrounge|1|todo|Sell relics to Scrounge|Relic buyer in Bellhart.
 @ Come back later
@@ -355,17 +358,17 @@ simple-key-4-jubilana|2|key|Simple Key 4: Jubilana|Comes with The Wandering Merc
 mask-shard-11-jubilana|2|mask|Mask Shard 11: Jubilana|Songclave shop, 750 rosaries.
 ascendants-grip|2|tool-y|Ascendant's Grip|Jubilana, 350 rosaries.
 spool-extender|2|tool-b|Spool Extender|Jubilana, 720 rosaries.
-mask-shard-5-savage-beastfly|1|mask|Mask Shard 5: Savage Beastfly|Savage Beastfly wish. The rematch is in the Fourth Chorus arena.
-building-up-songclave|2|wish|Building Up Songclave|Songclave board: 300 rosaries.
-fine-pins|2|wish|Fine Pins|Songclave board: 12 pins. Silk and Soul point.
-cloaks-of-the-choir|2|wish|Cloaks of the Choir|Songclave board: 16 Choir Cloaks. Silk and Soul point.
+mask-shard-5-savage-beastfly|1|mask|Mask Shard 5: Savage Beastfly|Savage Beastfly wish at Bellhart, after Fourth Chorus and Songclave. The rematch is in the Fourth Chorus arena.
+building-up-songclave|2|wish|Building Up Songclave|Songclave board, after the First Shrine bell: 300 rosaries.
+fine-pins|2|wish|Fine Pins|Songclave board, after the First Shrine bell: 12 pins. Silk and Soul point.
+cloaks-of-the-choir|2|wish|Cloaks of the Choir|Songclave board, after Building Up and Fine Pins: 16 Choir Cloaks. Silk and Soul point.
 @ Come back later
-spool-fragment-12-balm-for-the-wounded|2|spool|Spool Fragment 12: Balm for the Wounded|Sherma's wish in Songclave. Mandatory for Silk and Soul.
+spool-fragment-12-balm-for-the-wounded|2|spool|Spool Fragment 12: Balm for the Wounded|Sherma's wish in Songclave, after Building Up and one more wish. Mandatory for Silk and Soul.
 spool-fragment-10-jubilana|2|spool|Spool Fragment 10: Jubilana|Songclave shop, 500 rosaries, after The Lost Merchant.
 choral-commandment-songclave|2|pick|Choral Commandment: Jubilana|Songclave shop, 180 rosaries, after The Lost Merchant.
 spider-strings|2|tool-y|Spider Strings|Jubilana, 320 rosaries, after The Lost Merchant.
 craftmetal-7-jubilana|2|metal|Craftmetal 7: Jubilana|Songclave shop, after The Lost Merchant.
-strengthening-songclave|2|wish|Strengthening Songclave|Songclave board: 500 rosaries. Mandatory for Silk and Soul.
+strengthening-songclave|2|wish|Strengthening Songclave|Songclave board, after Building Up and three more wishes: 500 rosaries. Mandatory for Silk and Soul.
 garmond-duel|2|boss|Garmond and Zaza (friendly duel)|On the surface, east of the Choral Chambers.
 # Whiteward
 map-whiteward|2|map|Map: Whiteward|Right of the lift shaft, 70 rosaries.
@@ -443,7 +446,7 @@ ventrica-memorium|2|stop|Ventrica: Memorium|Top left, 80 rosaries.|FC
 voltvessels|2|tool-r|Voltvessels|Hidden room with electric enemies, near the giant flea.
 materium|2|key|Materium|Third entrance on the right, where the Voltvessels are.
 flea-23-huge-flea|2|flea|Flea 23: Huge Flea|Caged near the top. It fights you once freed; hit it until it calms down.
-the-lost-merchant|2|wish|The Lost Merchant|Find Jubilana again, in Memorium.
+the-lost-merchant|2|wish|The Lost Merchant|Songclave board, after five Songclave wishes: find Jubilana again, in Memorium.
 secret-memorium-ducts|2|secret|Back door to the Putrified Ducts|Leave through the hidden door and go to the far right end.|FC
 @ Small pickups (spots are on the map)
 small-s11|2|pick|Shard Bundle|Spot marked on the map.
@@ -474,7 +477,7 @@ spool-fragment-17-the-slab|2|spool|Spool Fragment 17: The Slab|At the Mount Fay 
 weaver-effigy-2|2|pick|Weaver Effigy 2|Bottom of the Slab, further south than the First Sinner path.
 first-sinner|2|boss|First Sinner|Deep in the Slab.
 rune-rage|2|skill|Rune Rage|Beat First Sinner.
-the-wailing-mother|2|wish|The Wailing Mother|Songclave board: beat the Broodmother in the Slab. Silk and Soul point.
+the-wailing-mother|2|wish|The Wailing Mother|Songclave board, after five Songclave wishes: beat the Broodmother in the Slab. Silk and Soul point.
 @ Small pickups (spots are on the map)
 small-f13|2|pick|Frayed Rosary String 1|Spot marked on the map.
 small-f14|2|pick|Frayed Rosary String 2|Spot marked on the map.

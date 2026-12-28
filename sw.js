@@ -1,6 +1,6 @@
 // App files: network first, cached copy when offline.
-// Wiki images: cache first, so a map you have opened once works offline.
-const APP='silk-app-v11', PICS='silk-pics-v1', ICONS='silk-icons-v1', KEEP=60;
+// Wiki images: cache first, so a picture you have opened once works offline.
+const APP='silk-app-v12', PICS='silk-pics-v2', ICONS='silk-icons-v1', KEEP=60;
 const FILES=['./','index.html','app.js','data.js','images.js','map.js','icons.js','info.js','manifest.webmanifest','icon-192.png','icon-512.png','fonts/marcellus-latin-400-normal.woff2','fonts/alegreya-sans-latin-400-normal.woff2','fonts/alegreya-sans-latin-700-normal.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(APP).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('silk-')&&x!==APP&&x!==PICS&&x!==ICONS).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
@@ -11,7 +11,7 @@ async function grab(url){
   return fetch(url,{mode:'no-cors',referrerPolicy:'no-referrer'});
 }
 async function pic(url){
-  const map=/Mapshot|_Location_/.test(url), c=await caches.open(map?PICS:ICONS), hit=await c.match(url);
+  const map=/Screenshot/.test(url), c=await caches.open(map?PICS:ICONS), hit=await c.match(url);
   if(hit)return hit;
   const r=await grab(url);
   if(r.ok||r.type==='opaque')try{await c.put(url,r.clone());if(map){const k=await c.keys();for(const old of k.slice(0,Math.max(0,k.length-KEEP)))await c.delete(old)}}catch{}
