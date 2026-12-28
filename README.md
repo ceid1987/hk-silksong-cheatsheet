@@ -9,6 +9,12 @@ Completion checklist for Hollow Knight: Silksong and Sea of Sorrow. Static files
 - Offers to install as a PWA (Chrome prompt; Share > Add to Home Screen steps on iOS) and works offline. Images you have opened stay available offline.
 - Progress is stored per device in `localStorage`. Help > Copy backup code moves it.
 
+## Updating without losing progress
+
+Ticks are stored under each item's id in `data.js`. Names, text, order and areas can change freely; ids must not. Run `node check-ids.mjs` before pushing. It fails if a shipped id went missing. To change an id anyway, map it in `RENAMED`. After adding items, run it with `--add`.
+
+Keep the site at the same address: browsers tie saved data to the domain.
+
 ## Files
 
 | File | What |

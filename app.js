@@ -1,5 +1,5 @@
 {
-const {DATA,ACH,IMG,IMG_BASE,INFO,ICON,ICON_G}=window;
+const {DATA,ACH,RENAMED={},IMG,IMG_BASE,INFO,ICON,ICON_G}=window;
 const $=i=>document.getElementById(i), esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
 const slug=s=>s.toLowerCase().replace(/'/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 // category: label, glyph, colour class
@@ -15,20 +15,25 @@ const AB={SS:'Swift Step',DC:"Drifter's Cloak",CG:'Cling Grip',ND:'Needolin',CL:
 const PCT=new Set('tool-r tool-b tool-y crest skill abil needle kit heart mask spool'.split(' '));
 const areas=[],items=[];let cur;
 for(const l of DATA.trim().split('\n')){if(l[0]=='#'){cur=l.slice(2);areas.push(cur);continue}
- let [act,cat,name,how,needs,miss]=l.split('|');const dlc=cat[0]=='d';if(dlc)cat=cat.slice(1);
- items.push({id:slug(name),act,cat,name,how,area:cur,dlc,needs:needs?needs.split(','):[],miss:miss?miss.replace(/^m:/,''):''})}
-const ach=[];for(const l of ACH.trim().split('\n')){if(l[0]=='#'){cur=l.slice(2);continue}const [name,how]=l.split('|');ach.push({id:'ach-'+slug(name),name,how,area:cur,dlc:cur=='Sea of Sorrow',cat:'ach',needs:[],miss:'',act:''})}
+ let [id,act,cat,name,how,needs,miss]=l.split('|');const dlc=cat[0]=='d';if(dlc)cat=cat.slice(1);
+ items.push({id,act,cat,name,how,area:cur,dlc,needs:needs?needs.split(','):[],miss:miss?miss.replace(/^m:/,''):''})}
+const ach=[];for(const l of ACH.trim().split('\n')){if(l[0]=='#'){cur=l.slice(2);continue}const [id,name,how]=l.split('|');ach.push({id,name,how,area:cur,dlc:cur=='Sea of Sorrow',cat:'ach',needs:[],miss:'',act:''})}
 const byId=Object.fromEntries([...items,...ach].map(i=>[i.id,i]));
 const GROUPS=[['Tools',['tool-r','tool-b','tool-y'],'pin'],['Masks',['mask'],'mask',4],['Spools',['spool'],'spool',2],['Crests',['crest'],'crest'],['Skills',['skill'],'skill'],['Abilities',['abil'],'wing'],['Needle',['needle'],'needle'],['Kits',['kit'],'pouch'],['Hearts',['heart'],'heart'],['Fleas',['flea'],'flea',0]];
 const TYPES=[['Red tools',['tool-r']],['Blue tools',['tool-b']],['Yellow tools',['tool-y']],['Mask Shards',['mask']],['Spool Fragments',['spool']],['Crests',['crest']],['Silk Skills',['skill']],['Abilities',['abil','move']],['Needle upgrades',['needle']],['Kits and pouches',['kit']],['Silk Hearts',['heart']],['Lost fleas',['flea']],['Memory Lockets',['locket']],['Craftmetal',['metal']],['Keys and key items',['key','gate']],['Bosses',['boss']],['Wishes',['wish']]];
 
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('silk.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('silk.'+k,JSON.stringify(v))}catch{}}};
 let slot=store.get('slot',0),dlcOn=store.get('dlcOn',true),F=store.get('filters',{}),shut=store.get('shut',{}),view='route';
-let sets=[0,1,2].map(i=>new Set(store.get('s'+i,[])));
+// Saved ticks: a list of item ids per slot. Unknown ids are kept, never dropped, so no update can erase progress.
+const current=id=>{for(let n=0;RENAMED[id]&&n<20;n++)id=RENAMED[id];return id};
+const load=i=>{const v=store.get('s'+i,[]);return new Set((Array.isArray(v)?v:[]).map(current))};
+let sets=[0,1,2].map(load);
 const has=id=>sets[slot].has(id), live=i=>dlcOn||!i.dlc;
 
-function mark(id,on){on?sets[slot].add(id):sets[slot].delete(id);store.set('s'+slot,[...sets[slot]])}
-function replace(ids){const n=new Set(ids.filter(x=>byId[x]));sets[slot]=n;store.set('s'+slot,[...n]);sync()}
+// Read again before each write: another tab or the installed app may have saved since.
+function mark(id,on){sets[slot]=load(slot);on?sets[slot].add(id):sets[slot].delete(id);store.set('s'+slot,[...sets[slot]])}
+function replace(ids){sets[slot]=new Set(ids.filter(x=>/^[a-z0-9-]{1,80}$/.test(x)).map(current));store.set('s'+slot,[...sets[slot]]);sync()}
+addEventListener('storage',e=>{if(e.key===null||/^silk\.s\d$/.test(e.key)){sets=[0,1,2].map(load);sync()}});
 
 const enc=encodeURIComponent;
 const WIKI='https://hollowknight.wiki/w/',PAGE={mask:'Mask_Shard_(Silksong)',spool:'Spool_Fragment',locket:'Memory_Locket',metal:'Craftmetal',flea:'Flea#Locations'};
@@ -129,6 +134,8 @@ const up=e=>{if(!pts.delete(e.pointerId))return;if(pts.size){last=mid();return}S
 S.addEventListener('pointerup',up);S.addEventListener('pointercancel',up);
 S.addEventListener('keydown',e=>{const s={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[e.key];if(s){x+=s[0];y+=s[1];paint()}else if(e.key=='+'||e.key=='=')zoom(1.4);else if(e.key=='-')zoom(1/1.4);else if(e.key=='0')reset();else return;e.preventDefault()});
 }
+const top=$('top');addEventListener('scroll',()=>{top.hidden=scrollY<innerHeight*1.5},{passive:true});
+top.onclick=()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('theme').focus({preventScroll:true})};
 go();
 }
 // ---- install banner. Chrome hands us its prompt; iOS has no prompt, so show the steps instead

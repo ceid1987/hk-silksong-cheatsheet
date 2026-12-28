@@ -110,6 +110,7 @@ footer{color:var(--soft);padding:24px 0 40px;border-top:1px solid var(--line);ma
 <div><h2>Using the list</h2><p>Tap an item to tick it. Tap the magnifying glass for its notes and map, then close them with the X or your back gesture.</p></div>
 <div><h2>How counting works</h2><p>Mask Shards only count in fours and Spool Fragments in pairs, so the total here moves when a set is complete, like the game. Tool upgrades such as Druid's Eyes, Curvesickle and Claw Mirrors share their base tool's 1%. Snare Setter and Needle Phial are worth nothing.</p><p>All 8 Craftmetal have a use: Sting Shard, Magma Bell, Pimpillo, Sawtooth Circlet, Cogwork Wheel, Scuttlebrace, Cogfly and Silkshot.</p><p>Act labels show the earliest act you can normally get something, based on the abilities it needs. "Reachable now" hides anything whose movement ability you have not ticked, and Act 3 items until Silk Soar is ticked.</p></div>
 <div id="ih"><h2>Install</h2><p id="ihs">In your browser menu, choose Install app or Add to Home Screen.</p><button class="btn" id="ihb" hidden>Install app</button></div>
+<div><h2>Your progress</h2><p>Ticks are saved in this browser on this device, and updates to the checklist keep them. Clearing the browser's site data erases them. Safari can also clear them if you don't open the site for about a week, so on iPhone add it to your Home Screen. For safety, copy a backup code now and then.</p></div>
 <div><h2>Options</h2><p><label for="slot">Save slot</label></p><select id="slot"><option value="0">Slot 1</option><option value="1">Slot 2</option><option value="2">Slot 3</option></select>
 <div class="row"><button class="btn" id="dlcT"></button><button class="btn" id="exp">Copy backup code</button><button class="btn" id="imp">Restore from code</button><button class="btn w" id="rst">Reset this slot</button></div>
 <div id="io" hidden><p id="iot" style="margin-top:14px"></p><textarea id="code" rows="4" aria-label="Backup code"></textarea><div class="row"><button class="btn" id="ok">Restore</button></div></div><p id="msg" role="status" style="margin-top:12px"></p></div>
@@ -124,6 +125,10 @@ footer{color:var(--soft);padding:24px 0 40px;border-top:1px solid var(--line);ma
 #inst #iy{background:var(--head);color:#fff;border-color:transparent;font-weight:700}
 </style>
 <aside id="inst" aria-label="Install app" hidden><img src="icon-192.png" alt=""><p><b>Install this checklist?</b><span id="it"></span></p><div><button id="in">Not now</button><button id="iy">Install</button></div></aside>
+<style>
+#top{position:fixed;z-index:6;left:max(14px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:50px;height:50px;border-radius:50%;border:1px solid #ffffff60;background:var(--head);color:#fff;display:grid;place-items:center;box-shadow:0 4px 16px #0008}#top svg{width:24px}
+</style>
+<button id="top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button>
 <style>
 html:has(#view[open]){overflow:hidden}
 #view{width:min(560px,100% - 28px);max-width:none;height:min(720px,100dvh - 72px);max-height:none;margin:auto;padding:0;border:0;border-radius:18px;background:var(--bg);color:var(--ink);overflow:hidden;box-shadow:0 18px 60px #000a}
