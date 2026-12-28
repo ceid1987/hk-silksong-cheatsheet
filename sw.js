@@ -1,6 +1,6 @@
 // App files: network first, cached copy when offline.
 // Wiki images: cache first, so a map you have opened once works offline.
-const APP='silk-app-v2', PICS='silk-pics-v1', KEEP=60;
+const APP='silk-app-v3', PICS='silk-pics-v1', KEEP=60;
 const FILES=['./','index.html','app.js','data.js','images.js','manifest.webmanifest','icon-192.png','icon-512.png','fonts/marcellus-latin-400-normal.woff2','fonts/alegreya-sans-latin-400-normal.woff2','fonts/alegreya-sans-latin-700-normal.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(APP).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('silk-')&&x!==APP&&x!==PICS).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));

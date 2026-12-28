@@ -109,5 +109,18 @@ S.addEventListener('keydown',e=>{const s={ArrowLeft:[60,0],ArrowRight:[-60,0],Ar
 }
 go();
 }
+// ---- install banner. Chrome hands us its prompt; iOS has no prompt, so show the steps instead
+{const $=i=>document.getElementById(i),B=$('inst'),KEY='silk.instLater';let ask=null;
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
+const later=()=>{try{return Date.now()-(+localStorage.getItem(KEY)||0)<14*864e5}catch{return false}};
+const snooze=()=>{B.hidden=true;try{localStorage.setItem(KEY,Date.now())}catch{}};
+const STEPS='Tap Share (on newer iOS it can be inside the ••• menu), then Add to Home Screen.';
+const run=async()=>{if(!ask)return;const p=ask;ask=null;B.hidden=true;$('ihb').hidden=true;p.prompt();const c=await p.userChoice;if(c.outcome!='accepted')snooze()};
+if(standalone)$('ih').hidden=true;
+else if(ios){$('ihs').textContent=$('it').textContent=STEPS;$('iy').hidden=true;$('in').textContent='Got it';if(!later())setTimeout(()=>B.hidden=false,1200)}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('it').textContent='Opens full screen and works offline.';$('ihs').textContent='Opens full screen and works offline.';$('ihb').hidden=false;if(!later())B.hidden=false});
+addEventListener('appinstalled',()=>{B.hidden=true;$('ih').hidden=true});
+$('iy').onclick=$('ihb').onclick=run;$('in').onclick=snooze}
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 navigator.storage?.persist?.();

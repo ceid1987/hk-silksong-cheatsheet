@@ -105,6 +105,7 @@ footer{color:var(--soft);padding:24px 0 40px;border-top:1px solid var(--line);ma
 <li>Sea of Sorrow opens midway through Act 2. Its 7 points add to the same counter, so you can cover for missing base items.</li>
 <li>Finish the game once you are at 100% or more. The Completion achievement needs both.</li></ol></div>
 <div><h2>How counting works</h2><p>Mask Shards only count in fours and Spool Fragments in pairs, so the total here moves when a set is complete, like the game. Tool upgrades such as Druid's Eyes, Curvesickle and Claw Mirrors share their base tool's 1%. Snare Setter and Needle Phial are worth nothing.</p><p>All 8 Craftmetal have a use: Sting Shard, Magma Bell, Pimpillo, Sawtooth Circlet, Cogwork Wheel, Scuttlebrace, Cogfly and Silkshot.</p><p>Act labels show the earliest act you can normally get something, based on the abilities it needs. "Reachable now" hides anything whose movement ability you have not ticked, and Act 3 items until Silk Soar is ticked.</p></div>
+<div id="ih"><h2>Install</h2><p id="ihs">In your browser menu, choose Install app or Add to Home Screen.</p><button class="btn" id="ihb" hidden>Install app</button></div>
 <div><h2>Options</h2><p><label for="slot">Save slot</label></p><select id="slot"><option value="0">Slot 1</option><option value="1">Slot 2</option><option value="2">Slot 3</option></select>
 <div class="row"><button class="btn" id="dlcT"></button><button class="btn" id="exp">Copy backup code</button><button class="btn" id="imp">Restore from code</button><button class="btn w" id="rst">Reset this slot</button></div>
 <div id="io" hidden><p id="iot" style="margin-top:14px"></p><textarea id="code" rows="4" aria-label="Backup code"></textarea><div class="row"><button class="btn" id="ok">Restore</button></div></div><p id="msg" role="status" style="margin-top:12px"></p></div>
@@ -123,6 +124,13 @@ footer{color:var(--soft);padding:24px 0 40px;border-top:1px solid var(--line);ma
 .vb a{color:#ff9db1;padding:12px}
 #vm{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;pointer-events:none}
 </style>
+<style>
+#inst{position:fixed;z-index:9;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:520px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:14px;border-radius:14px;background:var(--ink);color:var(--bg);box-shadow:0 8px 30px #0007}
+#inst img{width:48px;height:48px;border-radius:11px}#inst p{flex:1 1 190px;margin:0;line-height:1.3}#inst b{display:block}
+#inst div{display:flex;gap:8px;margin-left:auto}#inst button{min-height:46px;padding:0 16px;border-radius:23px;border:1px solid currentColor;background:none}
+#inst #iy{background:var(--head);color:#fff;border-color:transparent;font-weight:700}
+</style>
+<aside id="inst" aria-label="Install app" hidden><img src="icon-192.png" alt=""><p><b>Install this cheat sheet?</b><span id="it"></span></p><div><button id="in">Not now</button><button id="iy">Install</button></div></aside>
 <dialog id="view" aria-labelledby="vt"><div id="stage" tabindex="0"><img id="vi" alt="" draggable="false" referrerpolicy="no-referrer"></div><p id="vm" role="status"></p>
 <div class="vb t"><button id="vx" aria-label="Close image">Back</button><h2 id="vt"></h2></div>
 <div class="vb b"><button id="vo" aria-label="Zoom out">−</button><button id="vf">Fit</button><button id="vp" aria-label="Zoom in">+</button><a id="vw" target="_blank" rel="noopener">Wiki</a></div></dialog>

@@ -2,11 +2,11 @@
 
 Completion checklist for Hollow Knight: Silksong and Sea of Sorrow. Static files, no build step.
 
-**Live:** https://ceid1987.github.io/silksong-cheat-sheet/
+**Live:** https://ceid1987.github.io/hk-silksong-cheatsheet/
 
 - Tick items by area or by type; the % counts the way the game does.
 - The map button on an item opens its location image. Drag, pinch, scroll or double tap; Back closes it.
-- Installs as a PWA and works offline. Images you have opened stay available offline.
+- Offers to install as a PWA (Chrome prompt; Share > Add to Home Screen steps on iOS) and works offline. Images you have opened stay available offline.
 - Progress is stored per device in `localStorage`. Help > Copy backup code moves it.
 
 ## Files
