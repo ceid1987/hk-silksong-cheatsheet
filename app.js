@@ -113,7 +113,7 @@ $('list').addEventListener('click',e=>{const b=e.target.closest('[data-open]');i
 $('vinfo').addEventListener('click',e=>{const b=e.target.closest('[data-rel]');if(b)enter(b.dataset.rel,'replaceState')});
 addEventListener('popstate',e=>{const id=e.state?.item;id&&byId[id]?show(id):hide()});
 if(history.state?.item)history.replaceState(null,'');
-$('vx').onclick=back;V.addEventListener('cancel',e=>{e.preventDefault();back()});
+$('vx').onclick=back;V.addEventListener('click',e=>{if(e.target===V){const b=V.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)back()}});V.addEventListener('cancel',e=>{e.preventDefault();back()});
 V.addEventListener('close',()=>{if(history.state?.item)history.back()});
 $('vd').onclick=()=>{mark(cur.id,!has(cur.id));sync();state()};
 $('ve').onclick=()=>big(!V.classList.contains('big'));
