@@ -24,6 +24,7 @@ Keep the site at the same address: browsers tie saved data to the domain.
 | `data.js` | Items and achievements, one per line |
 | `info.js` | Notes shown in the details popup |
 | `images.js` | Item id to wiki map |
+| `map.js` | Region boxes and pin positions on the full map |
 | `icons.js` | Item id to game icon on the wiki |
 | `app.js` | App logic and image viewer |
 | `sw.js` | Offline cache |

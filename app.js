@@ -1,10 +1,10 @@
 {
-const {DATA,ACH,RENAMED={},IMG,IMG_BASE,INFO,ICON,ICON_G}=window;
+const {DATA,ACH,RENAMED={},IMG,IMG_BASE,INFO,ICON,ICON_G,MAP}=window;
 const $=i=>document.getElementById(i), esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
 const slug=s=>s.toLowerCase().replace(/'/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 // category: label, glyph, colour class
-const CAT={'tool-r':['Red tool','pin','r'],'tool-b':['Blue tool','ring','b'],'tool-y':['Yellow tool','gem','y'],mask:['Mask shard','mask',''],spool:['Spool fragment','spool',''],crest:['Crest','crest','r'],skill:['Silk Skill','skill','b'],abil:['Ability','wing','r'],move:['Movement, 0%','wing',''],needle:['Needle upgrade','needle',''],kit:['Kit or pouch','pouch','y'],heart:['Silk Heart','heart','r'],flea:['Flea','flea','y'],locket:['Memory Locket','locket','b'],metal:['Craftmetal','metal',''],key:['Key item','key','y'],boss:['Boss','boss','r'],wish:['Wish','scroll',''],gate:['Point of no return','gate','r'],secret:['Secret area','door','b'],pick:['Pickup','gem',''],map:['Map','map',''],stop:['Station or bell','bell','']};
-const G={map:'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14',bell:'M12 3v2M6 17c2-2 1-6 2-9 1-4 7-4 8 0 1 3 0 7 2 9zM10 20h4',pin:'M4 20 17 7M14 4l6 6M12 12l3 3',ring:'M12 5a7 7 0 1 0 .01 0M12 9v6M9 12h6',gem:'M12 3l7 7-7 11L5 10zM5 10h14',mask:'M5 4c3 2 11 2 14 0 1 8-2 14-7 17C7 18 4 12 5 4M9 10v3M15 10v3',spool:'M6 4h12M6 20h12M8 4v16M16 4v16M8 9l8-2M8 13l8-2M8 17l8-2',crest:'M12 21V9M12 9C9 9 5 7 5 3M12 9c3 0 7-2 7-6M7 14c2 2 8 2 10 0',skill:'M3 12c5-7 13 7 18 0M3 17c5-7 13 7 18 0M3 7c5-7 13 7 18 0',wing:'M4 19C4 9 10 5 20 4c0 6-4 8-8 9 3 0 5 0 6 0-3 5-9 6-14 6',needle:'M3 21 21 3M14 6l4 4M6 21c-2-1-3-2-3-3',pouch:'M8 4h8l-2 4c5 3 6 13-2 13S5 11 10 8zM9 8h6',heart:'M12 20C2 13 4 5 9 5c2 0 3 2 3 3 0-1 1-3 3-3 5 0 7 8-3 15',flea:'M6 14a6 5 0 1 1 12 0 6 5 0 1 1-12 0M8 19l-2 2M16 19l2 2M10 9 8 4M14 9l2-5M10 13v1M14 13v1',locket:'M8 8a4 4 0 0 1 8 0M12 9c5 0 6 4 6 6a6 6 0 0 1-12 0c0-2 1-6 6-6M12 12v6',metal:'M4 16l3-8h10l3 8zM7 8l3 8M14 8v8',key:'M8 4a4 4 0 1 0 .01 0M8 12v9M8 17h4M8 20h3',boss:'M4 4c1 5 3 6 5 7M20 4c-1 5-3 6-5 7M7 13c0-6 10-6 10 0 0 4-2 7-5 7s-5-3-5-7M10 14l1 1M14 14l-1 1',scroll:'M6 4h12v16H6zM9 8h6M9 12h6M9 16h3',gate:'M5 21V10a7 7 0 0 1 14 0v11M12 3v18',door:'M4 4h16v16H4zM4 9h6M14 9h6M4 15h5M15 15h5M10 4v5l3 3-2 3 2 5',cup:'M7 4h10v6a5 5 0 0 1-10 0zM12 15v5M8 20h8M7 6H4c0 4 2 5 3 5M17 6h3c0 4-2 5-3 5'};
+const CAT={'tool-r':['Red tool','pin','r'],'tool-b':['Blue tool','ring','b'],'tool-y':['Yellow tool','gem','y'],mask:['Mask shard','mask',''],spool:['Spool fragment','spool',''],crest:['Crest','crest','r'],skill:['Silk Skill','skill','b'],abil:['Ability','wing','r'],move:['Movement, 0%','wing',''],needle:['Needle upgrade','needle',''],kit:['Kit or pouch','pouch','y'],heart:['Silk Heart','heart','r'],flea:['Flea','flea','y'],locket:['Memory Locket','locket','b'],metal:['Craftmetal','metal',''],key:['Key item','key','y'],boss:['Boss','boss','r'],wish:['Wish','scroll',''],gate:['Point of no return','gate','r'],secret:['Secret area','door','b'],pick:['Pickup','gem',''],map:['Map','map',''],stop:['Station or bell','bell',''],todo:['To do','talk','r']};
+const G={talk:'M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5',map:'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14',bell:'M12 3v2M6 17c2-2 1-6 2-9 1-4 7-4 8 0 1 3 0 7 2 9zM10 20h4',pin:'M4 20 17 7M14 4l6 6M12 12l3 3',ring:'M12 5a7 7 0 1 0 .01 0M12 9v6M9 12h6',gem:'M12 3l7 7-7 11L5 10zM5 10h14',mask:'M5 4c3 2 11 2 14 0 1 8-2 14-7 17C7 18 4 12 5 4M9 10v3M15 10v3',spool:'M6 4h12M6 20h12M8 4v16M16 4v16M8 9l8-2M8 13l8-2M8 17l8-2',crest:'M12 21V9M12 9C9 9 5 7 5 3M12 9c3 0 7-2 7-6M7 14c2 2 8 2 10 0',skill:'M3 12c5-7 13 7 18 0M3 17c5-7 13 7 18 0M3 7c5-7 13 7 18 0',wing:'M4 19C4 9 10 5 20 4c0 6-4 8-8 9 3 0 5 0 6 0-3 5-9 6-14 6',needle:'M3 21 21 3M14 6l4 4M6 21c-2-1-3-2-3-3',pouch:'M8 4h8l-2 4c5 3 6 13-2 13S5 11 10 8zM9 8h6',heart:'M12 20C2 13 4 5 9 5c2 0 3 2 3 3 0-1 1-3 3-3 5 0 7 8-3 15',flea:'M6 14a6 5 0 1 1 12 0 6 5 0 1 1-12 0M8 19l-2 2M16 19l2 2M10 9 8 4M14 9l2-5M10 13v1M14 13v1',locket:'M8 8a4 4 0 0 1 8 0M12 9c5 0 6 4 6 6a6 6 0 0 1-12 0c0-2 1-6 6-6M12 12v6',metal:'M4 16l3-8h10l3 8zM7 8l3 8M14 8v8',key:'M8 4a4 4 0 1 0 .01 0M8 12v9M8 17h4M8 20h3',boss:'M4 4c1 5 3 6 5 7M20 4c-1 5-3 6-5 7M7 13c0-6 10-6 10 0 0 4-2 7-5 7s-5-3-5-7M10 14l1 1M14 14l-1 1',scroll:'M6 4h12v16H6zM9 8h6M9 12h6M9 16h3',gate:'M5 21V10a7 7 0 0 1 14 0v11M12 3v18',door:'M4 4h16v16H4zM4 9h6M14 9h6M4 15h5M15 15h5M10 4v5l3 3-2 3 2 5',cup:'M7 4h10v6a5 5 0 0 1-10 0zM12 15v5M8 20h8M7 6H4c0 4 2 5 3 5M17 6h3c0 4-2 5-3 5'};
 const icon=k=>`<svg class="g" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${G[k]}"/></svg>`;
 // Game icon from the wiki on a dark chip. The drawn glyph underneath shows until it loads, or if it can't.
 const chip=(path,glyph,wide)=>`<span class="ic${wide?' wide':''}">${icon(glyph)}${path?`<img src="${IMG_BASE+path}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}</span>`;
@@ -20,9 +20,10 @@ for(const l of DATA.trim().split('\n')){if(l[0]=='#'){cur=l.slice(2);sub='';area
 const ach=[];for(const l of ACH.trim().split('\n')){if(l[0]=='#'){cur=l.slice(2);continue}const [id,name,how]=l.split('|');ach.push({id,name,how,area:cur,dlc:cur=='Sea of Sorrow',cat:'ach',needs:[],miss:'',act:''})}
 const byId=Object.fromEntries([...items,...ach].map(i=>[i.id,i]));
 const GROUPS=[['Tools',['tool-r','tool-b','tool-y'],'pin'],['Masks',['mask'],'mask',4],['Spools',['spool'],'spool',2],['Crests',['crest'],'crest'],['Skills',['skill'],'skill'],['Abilities',['abil'],'wing'],['Needle',['needle'],'needle'],['Kits',['kit'],'pouch'],['Hearts',['heart'],'heart'],['Fleas',['flea'],'flea',0]];
-const TYPES=[['Red tools',['tool-r']],['Blue tools',['tool-b']],['Yellow tools',['tool-y']],['Mask Shards',['mask']],['Spool Fragments',['spool']],['Crests',['crest']],['Silk Skills',['skill']],['Abilities',['abil','move']],['Needle upgrades',['needle']],['Kits and pouches',['kit']],['Silk Hearts',['heart']],['Lost fleas',['flea']],['Memory Lockets',['locket']],['Craftmetal',['metal']],['Keys and key items',['key','gate']],['Bosses',['boss']],['Wishes',['wish']],['Secret areas',['secret']],['Relics and pickups',['pick']],['Maps',['map']],['Bellways and bellshrines',['stop']]];
+const TYPES=[['Red tools',['tool-r']],['Blue tools',['tool-b']],['Yellow tools',['tool-y']],['Mask Shards',['mask']],['Spool Fragments',['spool']],['Crests',['crest']],['Silk Skills',['skill']],['Abilities',['abil','move']],['Needle upgrades',['needle']],['Kits and pouches',['kit']],['Silk Hearts',['heart']],['Lost fleas',['flea']],['Memory Lockets',['locket']],['Craftmetal',['metal']],['Keys and key items',['key','gate']],['Bosses',['boss']],['Wishes',['wish']],['Secret areas',['secret']],['Relics and pickups',['pick']],['Maps',['map']],['Stations and bellshrines',['stop']],['To do',['todo']]];
 
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('silk.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('silk.'+k,JSON.stringify(v))}catch{}}};
+let openItem;
 let slot=store.get('slot',0),dlcOn=store.get('dlcOn',true),F=store.get('filters',{}),shut=store.get('shut',{}),view='route';
 // Saved ticks: a list of item ids per slot. Unknown ids are kept, never dropped, so no update can erase progress.
 const current=id=>{for(let n=0;RENAMED[id]&&n<20;n++)id=RENAMED[id];return id};
@@ -38,7 +39,7 @@ addEventListener('storage',e=>{if(e.key===null||/^silk\.s\d$/.test(e.key)){sets=
 const enc=encodeURIComponent;
 const WIKI='https://hollowknight.wiki/w/',PAGE={mask:'Mask_Shard_(Silksong)',spool:'Spool_Fragment',locket:'Memory_Locket',metal:'Craftmetal',flea:'Flea#Locations'};
 const TITLE={'twin-isles-binoculars':'Twin Isles','clambite-cove-binoculars':'Clambite Cove','sharpshoal-chime-puzzle':'Sharpshoal Reef','fort-binoculars':"Scourer's Fort",'the-threefold-song':'Threefold Melody','ensnare-grand-mother-silk':'Grand Mother Silk','flea-30-vog':'Vog','simple-key-squill':'Simple Key (Silksong)'};
-function link(i){if(i.cat=='stop'||/^(moss|pollip-h)/.test(i.id)&&i.cat=='pick')return WIKI+(i.id.startsWith('bellway')?'Fast_Travel_(Silksong)':i.cat=='stop'?'Bellshrine':i.name.replace(/ \d$/,'').replace(' ','_'));if(i.cat=='ach')return WIKI+'Achievements_(Silksong)';if(PAGE[i.cat])return WIKI+PAGE[i.cat];
+function link(i){if(i.cat=='todo')return WIKI+'Special:Search?search='+enc(i.name.replace(/^(Talk to|Meet|Find|Free|Visit|Cross|Open|Wake|Claim|Read|Check|Stop at|Pay your way into|Sell relics to) (the |your )?/,'').replace(/ (and|for|in|to) .*/,''));if(i.cat=='stop'||/^(moss|pollip-h)/.test(i.id)&&i.cat=='pick')return WIKI+(i.id.startsWith('bellway')?'Fast_Travel_(Silksong)':i.cat=='stop'?'Bellshrine':i.name.replace(/ \d$/,'').replace(' ','_'));if(i.cat=='ach')return WIKI+'Achievements_(Silksong)';if(PAGE[i.cat])return WIKI+PAGE[i.cat];
  // secrets have no page of their own: open the area's page
  if(i.cat=='secret'){const a=/Manor/.test(i.area)?'Saltbreak Manor':/Fort/.test(i.area)?"Scourer's Fort":/Depths/.test(i.area)?'Drowned Depths':/Act 3/.test(i.area)?'The Abyss':/Underworks/.test(i.area)?'Underworks':i.area.split(/ and |,| \(/)[0];return WIKI+'Special:Search?go=Go&search='+encodeURIComponent(a)}
  // "Go" search opens the page with this exact title, or lists matches if there is none
@@ -49,10 +50,10 @@ const tags=i=>(PCT.has(i.cat)&&i.cat!='mask'&&i.cat!='spool'?'<span class="tag p
 function row(i){const c=CAT[i.cat]||['','cup','y'],[does,steps]=INFO[i.id],more=i.cat=='ach'||PLAIN.has(i.cat)?steps[0]:does;
  return `<li data-id="${i.id}" class="${i.dlc?'s':c[2]}"><label><input type="checkbox" id="c-${i.id}">${iconOf(i)}<span class="t"><b>${esc(i.name)}</b><p>${esc(i.how)}</p><p class="x">${esc(more)}</p>${i.miss?`<p class="m">${esc(i.miss)}</p>`:''}${tags(i)}</span></label><button class="mag" data-open="${i.id}" aria-label="More about ${esc(i.name)}${IMG[i.id]?', with map':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 .01 0M15.500 15.500 20.500 20.500"/></svg></button></li>`}
 function groups(){if(view=='route')return areas.map(a=>[a,items.filter(i=>i.area==a)]);if(view=='types')return TYPES.map(([n,c])=>[n,items.filter(i=>c.includes(i.cat))]);return[...new Set(ach.map(i=>i.area))].map(a=>[a,ach.filter(i=>i.area==a)])}
-let G0=[];
+let G0=[],mapSync=()=>{};
 function draw(){const help=view=='help';$('help').hidden=!help;$('tools').hidden=$('list').hidden=help;if(help){$('none').hidden=true;return sync()}
  G0=groups();$('act').hidden=$('chips').hidden=view=='achievements';
- $('list').innerHTML=G0.map(([n,l])=>{const k=slug(n);return`<section id="sec-${k}" class="${/Sea of Sorrow/.test(n)?'sea':''}"><button class="sh" aria-expanded="${!shut[k]}" data-k="${k}"><h2>${esc(n)}</h2><span class="n"></span><span class="chev"></span><span class="pb"><i></i></span></button><ul ${shut[k]?'hidden':''}>${l.map((i,x)=>(view=='route'&&i.sub&&i.sub!=l[x-1]?.sub?`<li class="sub"><h3>${esc(i.sub)}</h3></li>`:'')+row(i)).join('')}</ul></section>`}).join('');
+ $('list').innerHTML=G0.map(([n,l])=>{const k=slug(n);return`<section id="sec-${k}" class="${/Sea of Sorrow/.test(n)?'sea':''}"><div class="shw${MAP.box[k]&&view=='route'?' hm':''}"><button class="sh" aria-expanded="${!shut[k]}" data-k="${k}"><h2>${esc(n)}</h2><span class="n"></span><span class="chev"></span><span class="pb"><i></i></span></button>${MAP.box[k]&&view=='route'?`<button class="rm" data-map="${k}" aria-label="Map of ${esc(n)}">${icon('map')}</button>`:''}</div><ul ${shut[k]?'hidden':''}>${l.map((i,x)=>(view=='route'&&i.sub&&i.sub!=l[x-1]?.sub?`<li class="sub"><h3>${esc(i.sub)}</h3></li>`:'')+row(i)).join('')}</ul></section>`}).join('');
  $('jump').innerHTML='<option value="">Jump to section</option>'+G0.map(([n])=>`<option value="${slug(n)}">${esc(n)}</option>`).join('');sync()}
 const reach=i=>(i.act!='3'||i.id=='silk-soar'||has('silk-soar'))&&i.needs.every(n=>n=='KEY'||has(slug(AB[n])));
 function show(i){if(!live(i))return false;const q=$('q').value.trim().toLowerCase();
@@ -69,13 +70,13 @@ function sync(){const all=G0.flatMap(g=>g[1]);let any=0;
  $('none').hidden=view=='help'||any>0;
  const p=points(i=>has(i.id)),max=points(()=>true);$('pc').textContent=p+'%';$('pcs').textContent='of '+max+'%';document.querySelector('#bar i').style.width=p/max*100+'%';$('bar').setAttribute('aria-valuenow',p);$('bar').setAttribute('aria-valuemax',max);
  document.querySelectorAll('#bells button').forEach((b,k)=>{const l=items.filter(i=>GROUPS[k][1].includes(i.cat)&&live(i)),d=l.filter(i=>has(i.id)).length;b.querySelector('.pb').style.setProperty('--p',d/l.length*100+'%');b.querySelector('small').textContent=d+' / '+l.length});
- document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',!!F[b.dataset.f]));$('act').value=F.act||'';$('slot').value=slot;$('dlcT').textContent=dlcOn?'Hide Sea of Sorrow (target 100%)':'Include Sea of Sorrow (target 107%)';document.querySelector('[data-f=dlc]').hidden=!dlcOn}
+ document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',!!F[b.dataset.f]));$('act').value=F.act||'';$('slot').value=slot;$('dlcT').textContent=dlcOn?'Hide Sea of Sorrow (target 100%)':'Include Sea of Sorrow (target 107%)';document.querySelector('[data-f=dlc]').hidden=!dlcOn;mapSync()}
 $('sum').innerHTML=[['Tools',51],['Spools',9],['Kits and pouches',8],['Abilities',8],['Crests',6],['Silk Skills',6],['Masks',5],['Needle',4],['Silk Hearts',3],['Sea of Sorrow',7,1]].map(([n,v,d])=>`<span>${n}</span><i class="${d?'d':''}" style="width:${v/51*100}%"></i><b>${v}%</b>`).join('');
 
 function go(){const h=location.hash.slice(1);view=['route','types','achievements','help'].includes(h)?h:'route';document.querySelectorAll('.tabs a').forEach(a=>a.hash=='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));draw()}
 addEventListener('hashchange',()=>{go();const top=$('prog').offsetTop+$('prog').offsetHeight;if(scrollY>top)scrollTo(0,top)});
 $('list').addEventListener('change',e=>{const li=e.target.closest('li');if(li){const s=li.closest('section');mark(li.dataset.id,e.target.checked);sync()}});
-$('list').addEventListener('click',e=>{const b=e.target.closest('.sh');if(!b)return;const k=b.dataset.k,sec=b.parentNode,pinned=sec.getBoundingClientRect().top<b.getBoundingClientRect().top-1;shut[k]?delete shut[k]:shut[k]=1;store.set('shut',shut);sync();if(pinned)sec.scrollIntoView()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('.sh');if(!b)return;const k=b.dataset.k,sec=b.closest('section'),pinned=sec.getBoundingClientRect().top<b.getBoundingClientRect().top-1;shut[k]?delete shut[k]:shut[k]=1;store.set('shut',shut);sync();if(pinned)sec.scrollIntoView()});
 // the region header pins right under the tab bar, whatever its height
 const navH=()=>document.documentElement.style.setProperty('--nav',document.querySelector('nav').offsetHeight+'px');navH();new ResizeObserver(navH).observe(document.querySelector('nav'));
 const prog=o=>{$('bells').hidden=!o;$('ptog').setAttribute('aria-expanded',o);store.set('prog',o)};prog(store.get('prog',false));$('ptog').onclick=()=>prog($('bells').hidden);
@@ -119,11 +120,12 @@ const show=id=>{const i=cur=byId[id],[does,steps,rel]=INFO[id],pic=IMG[id];ok=fa
  $('vinfo').scrollTop=0;state();if(!V.open)V.showModal();im.removeAttribute('src');im.style.visibility='hidden';$('vm').textContent=pic?'Loading map':'';if(pic){im.alt='Map showing where to find '+i.name;im.src=IMG_BASE+pic}};
 const hide=()=>{if(V.open)V.close();im.removeAttribute('src');from?.focus({preventScroll:true})};
 const back=()=>history.state?.item?history.back():hide();
-const enter=(id,how)=>{try{history[how]({item:id},'')}catch{}show(id)};
+const enter=(id,how)=>{try{history[how]({item:id,map:history.state?.map},'')}catch{}show(id)};
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){from=b;enter(b.dataset.open,'pushState')}});
 $('vinfo').addEventListener('click',e=>{const b=e.target.closest('[data-rel]');if(b)enter(b.dataset.rel,'replaceState')});
 addEventListener('popstate',e=>{const id=e.state?.item;id&&byId[id]?show(id):hide()});
-if(history.state?.item)history.replaceState(null,'');
+if(history.state?.item||history.state?.map)history.replaceState(null,'');
+openItem=(id,b)=>{from=b;enter(id,'pushState')};
 $('vx').onclick=back;V.addEventListener('click',e=>{if(e.target===V){const b=V.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)back()}});V.addEventListener('cancel',e=>{e.preventDefault();back()});
 V.addEventListener('close',()=>{if(history.state?.item)history.back()});
 $('vd').onclick=()=>{mark(cur.id,!has(cur.id));sync();state()};
@@ -136,6 +138,69 @@ S.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId)||!ok)return;pts.se
 const up=e=>{if(!pts.delete(e.pointerId))return;if(pts.size){last=mid();return}S.classList.remove('drag');if(e.type=='pointerup'&&moved<8){const n=Date.now(),p=at(e);if(n-tap<320){z>fit*1.2?reset():zoom(3,p.x,p.y);tap=0}else tap=n}};
 S.addEventListener('pointerup',up);S.addEventListener('pointercancel',up);
 S.addEventListener('keydown',e=>{const s={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[e.key];if(s){x+=s[0];y+=s[1];paint()}else if(e.key=='+'||e.key=='=')zoom(1.4);else if(e.key=='-')zoom(1/1.4);else if(e.key=='0')reset();else return;e.preventDefault()});
+}
+// ---- full map: pan and zoom over the whole game, with a pin for every check whose spot is known.
+// Positions are in pixels of the full size image. Pins close together merge into a count.
+{const D=$('map'),S=$('mstage'),im=$('mi'),P=$('mpins'),sh=$('mshade'),W=MAP.w,H=MAP.h,sk=Object.keys(MAP.box);
+let x=0,y=0,z=1,min=.05,reg='',only=false,type='',hide=store.get('mapHide',false),pts=new Map(),last,moved=0,ready=false,drawn=0,groups=[],open=[],fromB=null;const MAX=2;
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
+const secOf=Object.fromEntries(items.map(i=>[i.id,slug(i.area)]));
+const inSet=i=>live(i)&&(!only||secOf[i.id]==reg)&&(!type||CAT[i.cat][0]==type)&&(!hide||!has(i.id));
+const spots=()=>items.filter(i=>MAP.pin[i.id]&&inSet(i)).flatMap(i=>{const p=MAP.pin[i.id],o=[];for(let n=0;n<p.length;n+=2)o.push({i,x:p[n],y:p[n+1]});return o});
+const paint=()=>{const w=W*z,h=H*z,cw=S.clientWidth,ch=S.clientHeight,m=Math.min(cw,ch)*.4;
+ x=w<=cw?(cw-w)/2:Math.min(m,Math.max(cw-w-m,x));y=h<=ch?(ch-h)/2:Math.min(m,Math.max(ch-h-m,y));
+ im.style.transform=`translate(${x}px,${y}px) scale(${z})`;P.style.transform=`translate(${x}px,${y}px)`;
+ const b=only&&MAP.box[reg];sh.hidden=!b;if(b){sh.style.transform=`translate(${x+b[0]*z}px,${y+b[1]*z}px)`;sh.style.width=b[2]*z+'px';sh.style.height=b[3]*z+'px'}
+ if(drawn!=z)pins()};
+function pins(){drawn=z;const gap=20;groups=[];
+ for(const s of spots()){const sx=s.x*z,sy=s.y*z,g=groups.find(g=>Math.abs(g.sx-sx)<gap&&Math.abs(g.sy-sy)<gap);g?g.l.push(s):groups.push({sx,sy,l:[s]})}
+ P.innerHTML=groups.map((g,n)=>{const l=[...new Set(g.l.map(s=>s.i))],d=l.filter(i=>has(i.id)).length,i=l[0],c=CAT[i.cat];
+  return`<button class="pin ${d==l.length?'done':''} ${l.length>1?'many':i.dlc?'s':c[2]} ${l.some(i=>open.includes(i))?'sel':''}" data-g="${n}" style="left:${g.sx}px;top:${g.sy}px" aria-label="${esc(l.length>1?l.length+' checks here, '+d+' done':i.name+(d?', done':''))}">${l.length>1?`<b>${l.length}</b>`:iconOf(i)}</button>`}).join('')}
+const zoom=(k,cx=S.clientWidth/2,cy=S.clientHeight/2)=>{const n=Math.min(MAX,Math.max(min,z*k));x=cx-(cx-x)*n/z;y=cy-(cy-y)*n/z;z=n;paint();sharp()};
+// swap in the full size image once zoomed far enough, where the device can take it
+let big=false;const sharp=()=>{if(big||!ready||z*devicePixelRatio<.8||ios||(navigator.deviceMemory||8)<4)return;big=true;const b=new Image();b.referrerPolicy='no-referrer';b.onload=()=>{im.src=b.src};b.src=IMG_BASE+MAP.big};
+const fit=b=>{const cw=S.clientWidth,ch=S.clientHeight;min=Math.min(cw/W,ch/H);z=Math.min(1.1,Math.max(min,Math.min(cw/b[2],ch/b[3])*.94));x=cw/2-(b[0]+b[2]/2)*z;y=ch/2-(b[1]+b[3]/2)*z;drawn=0;paint();sharp()};
+const ALL=[0,0,W,H],focus=()=>fit(MAP.box[reg]||ALL);
+const label=()=>{const a=areas.find(a=>slug(a)==reg);$('mt').textContent=only?a:'Map of Pharloom';$('mr').value=reg;$('mo').setAttribute('aria-pressed',only);$('mo').disabled=!reg;$('mh').setAttribute('aria-pressed',hide);
+ const l=items.filter(i=>!MAP.pin[i.id]&&live(i)&&(!reg||secOf[i.id]==reg)&&(!type||CAT[i.cat][0]==type)&&(!hide||!has(i.id)));$('mno').hidden=!l.length;$('mno').textContent=l.length+' without an exact spot';$('mno').list=l};
+const sheet=(l,title='')=>{open=l;$('msheet').hidden=!l.length;$('mlist').innerHTML=(title?`<p>${title}</p>`:'')+l.map(i=>`<div class="mrow ${i.dlc?'s':CAT[i.cat][2]}"><label><input type="checkbox" data-m="${i.id}" ${has(i.id)?'checked':''}>${iconOf(i)}<span class="t"><b>${esc(i.name)}</b><span>${esc(i.how)}</span></span></label><button data-info="${i.id}" aria-label="Details for ${esc(i.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 .01 0M15.500 15.500 20.500 20.500"/></svg></button></div>`).join('');$('mlist').scrollTop=0;pins()};
+mapSync=()=>{if(!D.open)return;label();for(const c of $('mlist').querySelectorAll('input'))c.checked=has(c.dataset.m);pins()};
+const load=()=>{if(im.getAttribute('src'))return;$('mm').textContent='Loading map';im.src=IMG_BASE+MAP.img};
+im.onload=()=>{ready=true;$('mm').textContent='';im.style.visibility='';sharp()};
+im.onerror=()=>{im.removeAttribute('src');im.style.visibility='hidden';$('mm').textContent=navigator.onLine?'The map image could not load here.':'You are offline and have not opened the map before.'};
+const show=(k,o)=>{reg=k||'';only=o;type='';$('my').value='';D.showModal();load();label();sheet([]);focus()};
+// the region being read right now: the last one whose header is above the upper part of the screen
+const here=()=>{if(view!='route')return'';let k='';for(const s of document.querySelectorAll('#list section')){if(s.hidden)continue;const t=s.getBoundingClientRect().top;if(!k||t<innerHeight*.45)k=s.id.slice(4);if(t>innerHeight*.45)break}return k};
+const launch=(k,o,b)=>{fromB=b;try{history.pushState({map:1},'')}catch{}show(k,o)};
+const shutMap=()=>{if(D.open)D.close();sheet([]);fromB?.focus({preventScroll:true})};
+const back=()=>history.state?.map?history.back():shutMap();
+$('fmap').onclick=e=>launch(here(),false,e.currentTarget);
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(b)launch(b.dataset.map,true,b)});
+addEventListener('popstate',e=>{if(!e.state?.map)D.open&&shutMap()});
+$('mx').onclick=back;D.addEventListener('cancel',e=>{e.preventDefault();if(open.length)sheet([]);else back()});D.addEventListener('close',()=>{if(history.state?.map&&!history.state.item)history.back()});
+$('mr').innerHTML='<option value="">Whole game</option>'+areas.map(a=>`<option value="${slug(a)}">${esc(a)}</option>`).join('');
+$('my').innerHTML='<option value="">All types</option>'+[...new Set(items.map(i=>CAT[i.cat][0]))].map(t=>`<option>${t}</option>`).join('');
+$('mr').onchange=e=>{reg=e.target.value;if(!reg)only=false;label();sheet([]);focus()};
+$('my').onchange=e=>{type=e.target.value;label();sheet([])};
+$('mo').onclick=()=>{only=!only;label();sheet([]);focus()};
+$('mh').onclick=()=>{hide=!hide;store.set('mapHide',hide);label();sheet([])};
+$('mno').onclick=e=>sheet(e.currentTarget.list,'The wiki has no exact spot for these. Their text says where to look.');
+$('msx').onclick=()=>sheet([]);
+$('mlist').addEventListener('change',e=>{const id=e.target.dataset.m;if(id){mark(id,e.target.checked);sync()}});
+$('mlist').addEventListener('click',e=>{const b=e.target.closest('[data-info]');if(b)openItem(b.dataset.info,b)});
+const tapPin=g=>{const l=[...new Set(g.l.map(s=>s.i))],xs=g.l.map(s=>s.x),ys=g.l.map(s=>s.y),w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys);
+ if(l.length>1&&Math.max(w,h)*MAX>20&&z<MAX*.98){const cw=S.clientWidth,ch=S.clientHeight,n=Math.min(MAX,Math.max(z*1.8,Math.min(cw*.7/Math.max(w,1),ch*.6/Math.max(h,1),MAX)));z=n;x=cw/2-(Math.min(...xs)+w/2)*z;y=ch/2-(Math.min(...ys)+h/2)*z;sheet([]);paint();sharp()}
+ else{sheet(l);const p=g.l[0],top=S.clientHeight-$('msheet').offsetHeight,py=y+p.y*z;if(py>top-40){y-=py-top*.6;paint()}}};
+P.addEventListener('click',e=>{const b=e.target.closest('.pin');if(b&&(moved<8||!e.detail))tapPin(groups[b.dataset.g])});
+$('mp').onclick=()=>zoom(1.6);$('mz').onclick=()=>zoom(1/1.6);$('mf').onclick=focus;addEventListener('resize',()=>D.open&&focus());
+const at=e=>{const b=S.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}};
+S.addEventListener('wheel',e=>{e.preventDefault();const p=at(e);zoom(Math.exp(-e.deltaY*.0018),p.x,p.y)},{passive:false});
+const mid=()=>{const p=[...pts.values()];return p.length<2?{x:p[0].x,y:p[0].y,d:0}:{x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2,d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}};
+S.addEventListener('pointerdown',e=>{if(e.button)return;pts.set(e.pointerId,at(e));last=mid();moved=pts.size==1?0:99});
+S.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,at(e));const m=mid();x+=m.x-last.x;y+=m.y-last.y;moved+=Math.abs(m.x-last.x)+Math.abs(m.y-last.y);if(moved>=8&&!S.hasPointerCapture(e.pointerId))try{S.setPointerCapture(e.pointerId)}catch{}if(m.d&&last.d)zoom(m.d/last.d,m.x,m.y);else paint();last=m});
+let tap=0;const up=e=>{if(!pts.delete(e.pointerId))return;if(pts.size){last=mid();return}if(e.type=='pointerup'&&moved<8&&!e.target.closest('.pin')){if(open.length)sheet([]);const n=Date.now(),p=at(e);if(n-tap<320){zoom(2.2,p.x,p.y);tap=0}else tap=n}};
+S.addEventListener('pointerup',up);S.addEventListener('pointercancel',up);
+S.addEventListener('keydown',e=>{if(e.target!=S)return;const s={ArrowLeft:[80,0],ArrowRight:[-80,0],ArrowUp:[0,80],ArrowDown:[0,-80]}[e.key];if(s){x+=s[0];y+=s[1];paint()}else if(e.key=='+'||e.key=='=')zoom(1.4);else if(e.key=='-')zoom(1/1.4);else if(e.key=='0')focus();else return;e.preventDefault()});
 }
 const top=$('top');addEventListener('scroll',()=>{top.hidden=scrollY<innerHeight*1.5},{passive:true});
 top.onclick=()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('theme').focus({preventScroll:true})};
