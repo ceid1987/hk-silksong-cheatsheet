@@ -5,7 +5,7 @@ Completion checklist for Hollow Knight: Silksong and Sea of Sorrow. Static files
 **Live:** https://ceid1987.github.io/hk-silksong-cheatsheet/
 
 - Tick items by area or by type; the % counts the way the game does.
-- The map button on an item opens its location image. Drag, pinch, scroll or double tap; Back closes it.
+- Tap an item to tick it. The magnifying glass opens its notes and map; Back closes them.
 - Offers to install as a PWA (Chrome prompt; Share > Add to Home Screen steps on iOS) and works offline. Images you have opened stay available offline.
 - Progress is stored per device in `localStorage`. Help > Copy backup code moves it.
 
@@ -14,10 +14,12 @@ Completion checklist for Hollow Knight: Silksong and Sea of Sorrow. Static files
 | File | What |
 | --- | --- |
 | `data.js` | Items and achievements, one per line |
-| `images.js` | Item id to wiki image |
+| `info.js` | Notes shown in the details popup |
+| `images.js` | Item id to wiki map |
+| `icons.js` | Item id to game icon on the wiki |
 | `app.js` | App logic and image viewer |
 | `sw.js` | Offline cache |
 
 ## Credits
 
-Location images are loaded from the [Hollow Knight Wiki](https://hollowknight.wiki) and are not stored in this repo. Game content belongs to Team Cherry. Unofficial and not affiliated with either. Fonts: Marcellus and Alegreya Sans (OFL, licences in `fonts/`).
+Icons and location images are loaded from the [Hollow Knight Wiki](https://hollowknight.wiki) and are not stored in this repo. Game content belongs to Team Cherry. Unofficial and not affiliated with either. Fonts: Marcellus and Alegreya Sans (OFL, licences in `fonts/`).

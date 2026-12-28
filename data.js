@@ -129,7 +129,7 @@ window.DATA=`# Moss Grotto and Bone Bottom
 1|locket|Memory Locket 10: Blasted Steps|In the room above the first bench.|CG
 1|boss|Last Judge|Guards the Citadel. Beating it opens Act 2.
 # Sands of Karak
-1|key|Simple Key 3: Sands of Karak|Lying in the area. Check the wiki link.
+1|key|Simple Key 3: Sands of Karak|On a corpse by the bench at the eastern tip.
 2|tool-r|Conchcutter|Coral Tower.
 2|tool-b|Volt Filament|Beat Voltwyrm.
 2|flea|Flea 16: Sands of Karak|Climb roots and coral past the spikes, above the sand.|SS,CG,CL
@@ -241,9 +241,9 @@ window.DATA=`# Moss Grotto and Bone Bottom
 2|wish|Silk and Soul|Offered in Songclave. Needs 17 wish points, the six mandatory wishes, 22 fleas returned, the Bellhome, Pale Lake found and Lace beaten in the Cradle.|FC
 2|boss|Lace (The Cradle)|Second Lace fight.
 2|heart|Silk Heart 3|Beat Lace in the Cradle.
-2|key|Maiden's Soul|Chapel in Bone Bottom.
-2|key|Hermit's Soul|From the Bell Hermit, behind a fake wall at a Bellway.
-2|key|Seeker's Soul|Bilewater, near an abandoned bellhome.
+2|key|Maiden's Soul|From the Chapel Maid, just west of Bone Bottom.
+2|key|Hermit's Soul|From the Bell Hermit, in the tunnels beside the Bellhart Bellway.
+2|key|Seeker's Soul|Bilewater, in the small building past Groal the Great.
 2|key|Soul Snare|Hand the three souls and the Snare Setter to the Caretaker.
 2|gate|Ensnare Grand Mother Silk|Beat her, then play the Needolin. Do NOT bind her. This starts Act 3.||m:Before this: clear Bone Bottom's board, grab the cursed ending if you want it, and finish hard arenas, which get tougher in Act 3.
 # Act 3
@@ -259,9 +259,9 @@ window.DATA=`# Moss Grotto and Bone Bottom
 3|needle|Pale Steel Needle|Ecstasy of the End: win every flea game at Fleatopia for the last Pale Oil. Needs all 30 fleas. Take it to Plinney with some rosaries.|SO
 3|wish|The Old Hearts|Collect 3 of the 4 ancient hearts for the snail shamans. The four rows below are your options.
 3|boss|Crust King Khann|Heart option. Coral Tower, Sands of Karak.
-3|boss|Nyleth|Heart option. Shellwood.
-3|boss|Skarrsinger Karmelita|Heart option. Far Fields.
-3|boss|Clover Dancers|Heart option. Verdania.
+3|boss|Nyleth|Heart option. Reached from the Grand Gate lift shaft.
+3|boss|Skarrsinger Karmelita|Heart option. Hidden part of Far Fields above Hunter's March.
+3|boss|Clover Dancers|Heart option. Lost Verdania, through the Green Prince.
 3|abil|Everbloom|Hand in the hearts, then finish the Red Memory.
 3|locket|Memory Locket 19: above your Bellhome|Smash up from the top middle ledge of Bellhart.|SO
 3|locket|Memory Locket 20: Far Fields|Behind the entrance to Karmelita's memory.
