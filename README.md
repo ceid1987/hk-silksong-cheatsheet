@@ -1,4 +1,4 @@
-# Silksong 107% cheat sheet
+# Hollow Knight: Silksong checklist
 
 Completion checklist for Hollow Knight: Silksong and Sea of Sorrow. Static files, no build step.
 

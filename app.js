@@ -45,7 +45,7 @@ function groups(){if(view=='route')return areas.map(a=>[a,items.filter(i=>i.area
 let G0=[];
 function draw(){const help=view=='help';$('help').hidden=!help;$('tools').hidden=$('list').hidden=help;if(help){$('none').hidden=true;return sync()}
  G0=groups();$('act').hidden=$('chips').hidden=view=='achievements';
- $('list').innerHTML=G0.map(([n,l])=>{const k=slug(n);return`<section id="sec-${k}" class="${/Sea of Sorrow/.test(n)?'sea':''}"><button class="sh" aria-expanded="${!shut[k]}" data-k="${k}"><h2>${esc(n)}</h2><span></span></button><ul ${shut[k]?'hidden':''}>${l.map(row).join('')}</ul></section>`}).join('');
+ $('list').innerHTML=G0.map(([n,l])=>{const k=slug(n);return`<section id="sec-${k}" class="${/Sea of Sorrow/.test(n)?'sea':''}"><button class="sh" aria-expanded="${!shut[k]}" data-k="${k}"><h2>${esc(n)}</h2><span class="n"></span><span class="chev"></span><span class="pb"><i></i></span></button><ul ${shut[k]?'hidden':''}>${l.map(row).join('')}</ul></section>`}).join('');
  $('jump').innerHTML='<option value="">Jump to section</option>'+G0.map(([n])=>`<option value="${slug(n)}">${esc(n)}</option>`).join('');sync()}
 const reach=i=>(i.act!='3'||i.id=='silk-soar'||has('silk-soar'))&&i.needs.every(n=>n=='KEY'||has(slug(AB[n])));
 function show(i){if(!live(i))return false;const q=$('q').value.trim().toLowerCase();
@@ -57,17 +57,20 @@ $('bells').innerHTML=GROUPS.map(([n,,g],i)=>`<button data-b="${i}">${chip(ICON_G
 function sync(){const all=G0.flatMap(g=>g[1]);let any=0;
  const searching=$('q').value.trim();
  if(view!='help')for(const [n,l] of G0){const s=$('sec-'+slug(n));if(!s)continue;let v=0,d=0,t=0;for(const i of l){const li=s.querySelector(`[data-id="${i.id}"]`),on=has(i.id),vis=show(i);li.hidden=!vis;li.querySelector('input').checked=on;for(const x of li.querySelectorAll('.need'))x.classList.toggle('no',x.dataset.n!='KEY'&&!has(slug(AB[x.dataset.n])));v+=vis;if(live(i)){t++;d+=on}}
-  s.hidden=!v;any+=v;s.classList.toggle('full',t&&t==d);s.querySelector('.sh span').textContent=d+' / '+t;const open=searching?true:!shut[slug(n)];s.querySelector('ul').hidden=!open;s.querySelector('.sh').setAttribute('aria-expanded',open)}
+  s.hidden=!v;any+=v;s.classList.toggle('full',t&&t==d);s.querySelector('.n').textContent=d+' / '+t;s.querySelector('.sh .pb').style.setProperty('--p',(t?d/t*100:0)+'%');const open=searching?true:!shut[slug(n)];s.querySelector('ul').hidden=!open;s.querySelector('.sh').setAttribute('aria-expanded',open)}
  $('none').hidden=view=='help'||any>0;
- const p=points(i=>has(i.id)),max=points(()=>true);$('pc').textContent=p+'%';$('pcs').textContent='of '+max+'% in-game completion';document.querySelector('#bar i').style.width=p/max*100+'%';
+ const p=points(i=>has(i.id)),max=points(()=>true);$('pc').textContent=p+'%';$('pcs').textContent='of '+max+'%';document.querySelector('#bar i').style.width=p/max*100+'%';$('bar').setAttribute('aria-valuenow',p);$('bar').setAttribute('aria-valuemax',max);
  document.querySelectorAll('#bells button').forEach((b,k)=>{const l=items.filter(i=>GROUPS[k][1].includes(i.cat)&&live(i)),d=l.filter(i=>has(i.id)).length;b.querySelector('.pb').style.setProperty('--p',d/l.length*100+'%');b.querySelector('small').textContent=d+' / '+l.length});
  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',!!F[b.dataset.f]));$('act').value=F.act||'';$('slot').value=slot;$('dlcT').textContent=dlcOn?'Hide Sea of Sorrow (target 100%)':'Include Sea of Sorrow (target 107%)';document.querySelector('[data-f=dlc]').hidden=!dlcOn}
 $('sum').innerHTML=[['Tools',51],['Spools',9],['Kits and pouches',8],['Abilities',8],['Crests',6],['Silk Skills',6],['Masks',5],['Needle',4],['Silk Hearts',3],['Sea of Sorrow',7,1]].map(([n,v,d])=>`<span>${n}</span><i class="${d?'d':''}" style="width:${v/51*100}%"></i><b>${v}%</b>`).join('');
 
 function go(){const h=location.hash.slice(1);view=['route','types','achievements','help'].includes(h)?h:'route';document.querySelectorAll('.tabs a').forEach(a=>a.hash=='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));draw()}
-addEventListener('hashchange',()=>{go();const y=document.querySelector('nav').offsetTop;const top=document.querySelector('header').offsetHeight;if(scrollY>top)scrollTo(0,top)});
+addEventListener('hashchange',()=>{go();const top=$('prog').offsetTop+$('prog').offsetHeight;if(scrollY>top)scrollTo(0,top)});
 $('list').addEventListener('change',e=>{const li=e.target.closest('li');if(li){const s=li.closest('section');mark(li.dataset.id,e.target.checked);sync()}});
-$('list').addEventListener('click',e=>{const b=e.target.closest('.sh');if(!b)return;const k=b.dataset.k;shut[k]?delete shut[k]:shut[k]=1;store.set('shut',shut);sync()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('.sh');if(!b)return;const k=b.dataset.k,sec=b.parentNode,pinned=sec.getBoundingClientRect().top<b.getBoundingClientRect().top-1;shut[k]?delete shut[k]:shut[k]=1;store.set('shut',shut);sync();if(pinned)sec.scrollIntoView()});
+// the region header pins right under the tab bar, whatever its height
+const navH=()=>document.documentElement.style.setProperty('--nav',document.querySelector('nav').offsetHeight+'px');navH();new ResizeObserver(navH).observe(document.querySelector('nav'));
+const prog=o=>{$('bells').hidden=!o;$('ptog').setAttribute('aria-expanded',o);store.set('prog',o)};prog(store.get('prog',false));$('ptog').onclick=()=>prog($('bells').hidden);
 $('chips').addEventListener('click',e=>{const f=e.target.dataset.f;if(f){F[f]=!F[f];store.set('filters',F);sync()}});
 $('act').addEventListener('change',e=>{F.act=e.target.value;store.set('filters',F);sync()});
 $('q').addEventListener('input',sync);
