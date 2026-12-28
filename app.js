@@ -53,14 +53,14 @@ function show(i){if(!live(i))return false;const q=$('q').value.trim().toLowerCas
  if(view=='achievements')return true;
  return!(F.done&&has(i.id)||F.pct&&!PCT.has(i.cat)||F.reach&&!reach(i)||F.miss&&!i.miss||F.dlc&&!i.dlc||F.act&&i.act!=F.act)}
 function points(test){let p=0;for(const [,c,,d] of GROUPS){if(d===0)continue;const n=items.filter(i=>c.includes(i.cat)&&live(i)&&test(i)).length;p+=Math.floor(n/(d||1))}return p}
-$('bells').innerHTML=GROUPS.map(([n,,g],i)=>`<button data-b="${i}"><span class="ring">${chip(ICON_G[i],g,g=='crest')}</span>${n}<small></small></button>`).join('');
+$('bells').innerHTML=GROUPS.map(([n,,g],i)=>`<button data-b="${i}">${chip(ICON_G[i],g,g=='crest')}<span>${n}</span><span class="pb"><i></i></span><small></small></button>`).join('');
 function sync(){const all=G0.flatMap(g=>g[1]);let any=0;
  const searching=$('q').value.trim();
  if(view!='help')for(const [n,l] of G0){const s=$('sec-'+slug(n));if(!s)continue;let v=0,d=0,t=0;for(const i of l){const li=s.querySelector(`[data-id="${i.id}"]`),on=has(i.id),vis=show(i);li.hidden=!vis;li.querySelector('input').checked=on;for(const x of li.querySelectorAll('.need'))x.classList.toggle('no',x.dataset.n!='KEY'&&!has(slug(AB[x.dataset.n])));v+=vis;if(live(i)){t++;d+=on}}
   s.hidden=!v;any+=v;s.classList.toggle('full',t&&t==d);s.querySelector('.sh span').textContent=d+' / '+t;const open=searching?true:!shut[slug(n)];s.querySelector('ul').hidden=!open;s.querySelector('.sh').setAttribute('aria-expanded',open)}
  $('none').hidden=view=='help'||any>0;
  const p=points(i=>has(i.id)),max=points(()=>true);$('pc').textContent=p+'%';$('pcs').textContent='of '+max+'% in-game completion';document.querySelector('#bar i').style.width=p/max*100+'%';
- document.querySelectorAll('#bells button').forEach((b,k)=>{const l=items.filter(i=>GROUPS[k][1].includes(i.cat)&&live(i)),d=l.filter(i=>has(i.id)).length;b.querySelector('.ring').style.setProperty('--p',d/l.length*100+'%');b.querySelector('small').textContent=d+' / '+l.length});
+ document.querySelectorAll('#bells button').forEach((b,k)=>{const l=items.filter(i=>GROUPS[k][1].includes(i.cat)&&live(i)),d=l.filter(i=>has(i.id)).length;b.querySelector('.pb').style.setProperty('--p',d/l.length*100+'%');b.querySelector('small').textContent=d+' / '+l.length});
  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',!!F[b.dataset.f]));$('act').value=F.act||'';$('slot').value=slot;$('dlcT').textContent=dlcOn?'Hide Sea of Sorrow (target 100%)':'Include Sea of Sorrow (target 107%)';document.querySelector('[data-f=dlc]').hidden=!dlcOn}
 $('sum').innerHTML=[['Tools',51],['Spools',9],['Kits and pouches',8],['Abilities',8],['Crests',6],['Silk Skills',6],['Masks',5],['Needle',4],['Silk Hearts',3],['Sea of Sorrow',7,1]].map(([n,v,d])=>`<span>${n}</span><i class="${d?'d':''}" style="width:${v/51*100}%"></i><b>${v}%</b>`).join('');
 
