@@ -3,7 +3,7 @@
 //        node check-ids.mjs --add    check, then record newly added ids
 import fs from 'node:fs';
 const window={};new Function('window',fs.readFileSync('data.js','utf8'))(window);
-const now=[window.DATA,window.ACH].flatMap(t=>t.trim().split('\n')).filter(l=>l&&l[0]!=='#').map(l=>l.split('|')[0]);
+const now=[window.DATA,window.ACH].flatMap(t=>t.trim().split('\n')).filter(l=>l&&!'#@'.includes(l[0])).map(l=>l.split('|')[0]);
 const shipped=JSON.parse(fs.readFileSync('ids.json','utf8')),set=new Set(now),R=window.RENAMED;
 const end=id=>{for(let n=0;R[id]&&n<20;n++)id=R[id];return id};
 const lost=shipped.filter(id=>!set.has(end(id))),dup=now.filter((x,i)=>now.indexOf(x)!==i),added=now.filter(x=>!shipped.includes(x));

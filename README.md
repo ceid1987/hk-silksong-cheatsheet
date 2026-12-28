@@ -11,6 +11,8 @@ Completion checklist for Hollow Knight: Silksong and Sea of Sorrow. Static files
 
 ## Updating without losing progress
 
+Items are listed in play order: `# Region` starts a section, `@ Label` a group inside it.
+
 Ticks are stored under each item's id in `data.js`. Names, text, order and areas can change freely; ids must not. Run `node check-ids.mjs` before pushing. It fails if a shipped id went missing. To change an id anyway, map it in `RENAMED`. After adding items, run it with `--add`.
 
 Keep the site at the same address: browsers tie saved data to the domain.
