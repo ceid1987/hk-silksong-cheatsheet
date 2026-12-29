@@ -16,7 +16,7 @@ window.INFO={
 "mossberry-3":["One of 7.", ["Kill the Aknid and it drops the berry."]],
 "do-mosshome-lever":["Leads straight back to Shakra.", ["Rest at the bench first. He also gives you Berry Picking."]],
 "weaver-effigy-1":["A relic you can sell in Bellhart later.", ["Hold on to relics until you meet the relic buyer."]],
-"mossberry-4":["One of 7. A spare: sell extras to the Moss Druid or keep going for all 7.", ["In Act 3 it is one room further east."]],
+"mossberry-4":["One of 7. Your third easy one, enough for the Druid's Eye.", ["In Act 3 it is one room further east."]],
 "bellshrine-marrow":["One of the five bells that open the Grand Gate.", ["You need all five before the Last Judge."]],
 "do-ride-home":["Flick has finished the wish board there.", ["Pick up the wishes and shop again before you go on."]],
 "do-bone-board":["Flick is still building it on your first visit.", ["Accept every wish on it.", "New wishes appear as you play, so check boards each time you pass."]],

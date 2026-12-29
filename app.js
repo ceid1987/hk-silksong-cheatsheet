@@ -1,5 +1,5 @@
 {
-const {DATA,ACH,RENAMED={},IMG,IMG_BASE,INFO,ICON,ICON_G,MAP,LEGS,ARROW={},GO={},CAP={}}=window;
+const {DATA,ACH,RENAMED={},IMG,IMG_BASE,INFO,ICON,ICON_G,MAP,LEGS,ARROW={},GO={},GATE={},CAP={}}=window;
 const $=i=>document.getElementById(i), esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
 const slug=s=>s.toLowerCase().replace(/'/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 // category: label, glyph, colour class
@@ -51,22 +51,24 @@ const PLAIN=new Set('mask spool flea locket metal heart'.split(' '));
 const tags=i=>(PCT.has(i.cat)&&i.cat!='mask'&&i.cat!='spool'?'<span class="tag p">1%</span>':'')+(CAT[i.cat]?`<span class="tag">${CAT[i.cat][0]}</span>`:'')+(i.act?`<span class="tag">Act ${i.act}</span>`:'')+i.needs.map(n=>`<span class="tag need" data-n="${n}">Needs ${AB[n]}</span>`).join('');
 function row(i,route){const c=CAT[i.cat]||['','cup','y'],[does,steps]=INFO[i.id],more=i.cat=='ach'||PLAIN.has(i.cat)?steps[0]:does;
  return `<li data-id="${i.id}" class="${i.dlc?'s':c[2]}"><label><input type="checkbox" id="c-${i.id}">${iconOf(i)}<span class="t"><b>${esc(i.name)}</b><p class="${route?'go':''}">${route&&ARROW[i.id]?`<span class="dir" style="rotate:${ARROW[i.id][0]}deg">${DIR}</span>`:''}${esc(route?goText(i):i.how)}</p><p class="x">${esc(more)}</p>${i.miss?`<p class="m">${esc(i.miss)}</p>`:''}${tags(i)}</span></label><button class="mag" data-open="${i.id}" aria-label="More about ${esc(i.name)}${IMG[i.id]?', with a picture':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 .01 0M15.500 15.500 20.500 20.500"/></svg></button></li>`}
-function groups(){if(view=='route')return areas.map(a=>[a,VISITS.filter(v=>v.area==a).flatMap(v=>v.ids.map(id=>byId[id]))]);if(view=='types')return TYPES.map(([n,c])=>[n,items.filter(i=>c.includes(i.cat))]);return[...new Set(ach.map(i=>i.area))].map(a=>[a,ach.filter(i=>i.area==a)])}
+function groups(){if(view=='route')return[...new Set([...VISITS.map(v=>v.area).filter(a=>!a.startsWith('Sea')),...areas])].map(a=>[a,VISITS.filter(v=>v.area==a).flatMap(v=>v.ids.map(id=>byId[id]))]);if(view=='types')return TYPES.map(([n,c])=>[n,items.filter(i=>c.includes(i.cat))]);return[...new Set(ach.map(i=>i.area))].map(a=>[a,ach.filter(i=>i.area==a)])}
 // visits: one per trip to a region, in play order. In the route view each region lists its visits
 const VISITS=[],RT={on:false,id:'',ids:[]};{const n={};for(const [note,way,place,all] of LEGS){const ids=all.map(id=>{while(RENAMED[id])id=RENAMED[id];return id}).filter(id=>byId[id]);if(!ids.length)continue;const area=byId[ids[0]].area,t=area.replace(/ \(.*/,''),k=n[area]=(n[area]||0)+1;
  const v={note,way,area,ids,k,name:place||t,why:(place?'Act 3 · '+place:k>1?'Back to '+t:t)+(note?' · '+note:'')};v.n=VISITS.push(v)-1;for(const id of ids){byId[id].v=v;byId[id].sub=''}}
  // a check the route does not know yet still shows, at the end of its region
  for(const i of items)if(!i.v){const v=VISITS.filter(v=>v.area==i.area).pop();if(v){v.ids.push(i.id);i.v=v}}
  for(const v of VISITS)v.head=v.area.startsWith('Act 3')&&v.name!=v.area?v.name:n[v.area]>1||v.note?(v.k>1?'Back again':'First visit')+(v.note?', '+v.note:''):'Getting there'}
+const NOGATE=new Set(['map-greymoor']);
 const DIR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
 const goText=i=>GO[i.id]||(ARROW[i.id]?.[1]?ARROW[i.id][1]+' ':'')+i.how;
 const following=v=>{for(let n=v.n+1;n<VISITS.length;n++)if(VISITS[n].ids.some(id=>live(byId[id])))return VISITS[n]};
 let G0=[],mapSync=()=>{},routeSync=()=>{},here='';
 function draw(){const help=view=='help';$('help').hidden=!help;$('tools').hidden=$('list').hidden=help;if(help){$('none').hidden=true;return sync()}
  G0=groups();$('act').hidden=$('chips').hidden=view=='achievements';
- $('list').innerHTML=G0.map(([n,l])=>{const k=slug(n);return`<section id="sec-${k}" class="${/Sea of Sorrow/.test(n)?'sea':''}"><div class="shw${MAP.box[k]&&view=='route'?' hm':''}"><button class="sh" aria-expanded="${!shut[k]}" data-k="${k}"><h2>${esc(n)}</h2><span class="n"></span><span class="chev"></span><span class="pb"><i></i></span></button>${MAP.box[k]&&view=='route'?`<button class="rm" data-map="${k}" aria-label="Map of ${esc(n)}">${icon('map')}</button>`:''}</div><ul ${shut[k]?'hidden':''}>${view=='route'?l.map((i,x)=>(i.v!=l[x-1]?.v?`<li class="sub" id="v-${i.v.n}"><h3>${esc(i.v.head)}</h3><p>${esc(i.v.way)}</p></li>`:'')+row(i,1)+(i.v!=l[x+1]?.v?`<li class="nx"><button data-next="${i.v.n}"></button></li>`:'')).join(''):l.map(i=>row(i)).join('')}</ul></section>`}).join('');
+ $('list').innerHTML=G0.map(([n,l])=>{const k=slug(n);return`<section id="sec-${k}" class="${/Sea of Sorrow/.test(n)?'sea':''}"><div class="shw${MAP.box[k]&&view=='route'?' hm':''}"><button class="sh" aria-expanded="${!shut[k]}" data-k="${k}"><h2>${esc(n)}</h2><span class="n"></span><span class="chev"></span><span class="pb"><i></i></span></button>${MAP.box[k]&&view=='route'?`<button class="rm" data-map="${k}" aria-label="Map of ${esc(n)}">${icon('map')}</button>`:''}</div><ul ${shut[k]?'hidden':''}>${view=='route'?l.map((i,x)=>(i.v!=l[x-1]?.v?`<li class="sub" id="v-${i.v.n}"><h3>${esc(i.v.head)}</h3><p>${esc(i.v.way)}</p>${wants(i.v).length?`<p class="need">You need ${wants(i.v).map(k=>`<span data-ab="${k=='KEY'?'':slug(AB[k])}">${esc(k=='KEY'?'a Simple Key':AB[k])}</span>`).join(' ')}</p>`:''}</li>`:'')+row(i,1)+(i.v!=l[x+1]?.v?`<li class="nx"><button data-next="${i.v.n}"></button></li>`:'')).join(''):l.map(i=>row(i)).join('')}</ul></section>`}).join('');
  $('jump').innerHTML='<option value="">Jump to section</option>'+G0.map(([n])=>`<option value="${slug(n)}">${esc(n)}</option>`).join('');sync()}
-const reach=i=>(i.act!='3'||i.id=='silk-soar'||has('silk-soar'))&&i.needs.every(n=>n=='KEY'||has(slug(AB[n])));
+const reach=i=>(i.act!='3'||i.id=='silk-soar'||has('silk-soar'))&&[...i.needs,...(NOGATE.has(i.id)?[]:GATE[i.area]||[])].every(n=>n=='KEY'||has(slug(AB[n])));
+const wants=v=>Object.keys(AB).filter(k=>v.ids.some(id=>byId[id].needs.includes(k))||(k!='KEY'&&(GATE[v.area]||[]).includes(k)&&v.ids.some(id=>!NOGATE.has(id))));
 function show(i){if(!live(i))return false;if(i.id==here&&view=='route')return true;const q=$('q').value.trim().toLowerCase();
  if(q&&!(i.name+' '+i.how+' '+INFO[i.id][0]+' '+INFO[i.id][1].join(' ')+' '+i.area+' '+(GO[i.id]||'')+' '+(CAT[i.cat]?.[0]||'')).toLowerCase().includes(q))return false;
  if(view=='achievements')return true;
@@ -81,7 +83,7 @@ function sync(){const all=G0.flatMap(g=>g[1]);let any=0;
  $('none').hidden=view=='help'||any>0;
  const p=points(i=>has(i.id)),max=points(()=>true);$('pc').textContent=p+'%';$('pcs').textContent='of '+max+'%';document.querySelector('#bar i').style.width=p/max*100+'%';$('bar').setAttribute('aria-valuenow',p);$('bar').setAttribute('aria-valuemax',max);
  document.querySelectorAll('#bells button').forEach((b,k)=>{const l=items.filter(i=>GROUPS[k][1].includes(i.cat)&&live(i)),d=l.filter(i=>has(i.id)).length;b.querySelector('.pb').style.setProperty('--p',d/l.length*100+'%');b.querySelector('small').textContent=d+' / '+l.length});
- document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',!!F[b.dataset.f]));$('act').value=F.act||'';$('slot').value=slot;$('dlcT').textContent=dlcOn?'Hide Sea of Sorrow (target 100%)':'Include Sea of Sorrow (target 107%)';document.querySelector('[data-f=dlc]').hidden=!dlcOn;mapSync();routeSync()}
+ document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',!!F[b.dataset.f]));$('act').value=F.act||'';$('slot').value=slot;$('dlcT').textContent=dlcOn?'Hide Sea of Sorrow (target 100%)':'Include Sea of Sorrow (target 107%)';document.querySelector('[data-f=dlc]').hidden=!dlcOn;for(const e of document.querySelectorAll('[data-ab]'))e.classList.toggle('ok',!!e.dataset.ab&&has(e.dataset.ab));mapSync();routeSync()}
 $('sum').innerHTML=[['Tools',51],['Spools',9],['Kits and pouches',8],['Abilities',8],['Crests',6],['Silk Skills',6],['Masks',5],['Needle',4],['Silk Hearts',3],['Sea of Sorrow',7,1]].map(([n,v,d])=>`<span>${n}</span><i class="${d?'d':''}" style="width:${v/51*100}%"></i><b>${v}%</b>`).join('');
 
 function go(){const h=location.hash.slice(1);view=['route','types','achievements','help'].includes(h)?h:'route';document.querySelectorAll('.tabs a').forEach(a=>a.hash=='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));draw()}

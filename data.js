@@ -10,7 +10,7 @@ window.RENAMED={};
 window.DATA=`# Moss Grotto
 secret-start-room|1|secret|Hidden room at the start|Right beside where the game begins.
 mossberry-1|1|pick|Mossberry 1|Top of the room northwest of the start. Go left, climb a few platforms, then head right.
-mossberry-2|1|pick|Mossberry 2|Top of the big room to the east, on the way forward.
+mossberry-2|1|pick|Mossberry 2|Top of the big room to the east, on the way forward.|SS
 secret-bone-bridge|1|secret|Room under the bone bridge|Drop off the bone bridge into the water, then swim left through the ribs.
 moss-mother|1|boss|Moss Mother|At the Ruined Chapel, right after its bench.
 do-chapel-maid|1|todo|Talk to the Chapel Maid|At the Ruined Chapel, once Moss Mother is beaten.
@@ -50,7 +50,7 @@ silk-heart-1|1|heart|Silk Heart 1|Beat the Bell Beast.
 bellshrine-marrow|1|stop|Bellshrine: The Marrow|Ring it on your way through.
 do-ride-home|1|todo|Ride the Bell Beast back to Bone Bottom|The Bellway behind the arena is open now.
 flea-1-the-marrow|1|flea|Flea 1: The Marrow|High in the top right wall of the big room east of the Bellway.
-memory-locket-2-the-marrow|1|locket|Memory Locket 2: The Marrow|North edge, near the flea. Beat the pilgrims guarding it.
+memory-locket-2-the-marrow|1|locket|Memory Locket 2: The Marrow|North edge, near the flea. Beat the pilgrims guarding it.|CG
 craftmetal-2-the-marrow|1|metal|Craftmetal 2: The Marrow|East of the middle bench, in a wall behind explosive patches.
 @ Come back later
 the-terrible-tyrant|1|wish|The Terrible Tyrant|On the Bone Bottom board after you get Cling Grip: beat the Skull Tyrant.|CG|m:Finish before Act 3 or the reward is lost.
@@ -67,20 +67,20 @@ druids-eye|1|tool-b|Druid's Eye|Talk to the Moss Druid at the far right of Mossh
 do-mosshome-lever|1|todo|Open the gate by the Moss Druid|Pull the lever beside his bench.
 secret-mosshome-web|1|secret|Webbed alcove in Mosshome|Upper Mosshome, behind the thick web on the left.
 secret-mosshome-commandment|1|secret|Hidden wall in Mosshome|By the giant pit, two floors above the Mosshome lift.
-weaver-effigy-1|1|pick|Weaver Effigy 1|On a cliff by the big pit. Jump across from Mosshome.
+weaver-effigy-1|1|pick|Weaver Effigy 1|On a cliff by the big pit. Jump across from Mosshome.|CG,SS,DC
 spool-fragment-1-bone-bottom|1|spool|Spool Fragment 1: Bone Bottom|Trap room east of the lift.
 mossberry-4|1|pick|Mossberry 4|Carried by an Aknid above Bone Bottom.
 # Hunter's March (optional, hard)
 skarrgard|1|boss|Skarrgard|Guards the gate from the Marrow.
 flea-2-hunters-march|1|flea|Flea 2: Hunter's March|Pogo up the red buds and take the left fork.
-map-hunters-march|1|map|Map: Hunter's March|Shakra, after the ant arena, 70 rosaries.
-secret-trapped-bench|1|secret|Trapped bench switch|The bench room in Hunter's March.
+map-hunters-march|1|map|Map: Hunter's March|Shakra, after the ant arena, 70 rosaries.|DC
+secret-trapped-bench|1|secret|Trapped bench switch|The bench room in Hunter's March.|DC
 do-gilly|1|todo|Talk to Gilly|A young hunter in Hunter's March.
 fractured-mask|1|tool-b|Fractured Mask|Mottled Skarr, 260 rosaries. Free in Act 3.
 curveclaw|1|tool-r|Curveclaw|Mottled Skarr, 140 rosaries. Free in Act 3. Curvesickle upgrade shares the same 1%.
-memory-locket-3-hunters-march|1|locket|Memory Locket 3: Hunter's March|On a body at the far right, just below the Chapel of the Beast entrance.
-savage-beastfly|1|boss|Savage Beastfly|Inside the Chapel of the Beast.
-beast-crest|1|crest|Beast Crest|Chapel of the Beast, guarded by the Savage Beastfly.
+memory-locket-3-hunters-march|1|locket|Memory Locket 3: Hunter's March|On a body at the far right, just below the Chapel of the Beast entrance.|DC
+savage-beastfly|1|boss|Savage Beastfly|Inside the Chapel of the Beast.|DC
+beast-crest|1|crest|Beast Crest|Chapel of the Beast, guarded by the Savage Beastfly.|DC
 @ Small pickups (spots are on the map)
 small-n01|1|pick|Rosary Necklace|Spot marked on the map.
 # Deep Docks
@@ -105,7 +105,7 @@ bellshrine-deep-docks|1|stop|Bellshrine: Deep Docks|Just past Lace.
 mask-shard-2-deep-docks|1|mask|Mask Shard 2: Deep Docks|Above the westernmost bench.|CG
 craftmetal-3-deep-docks|1|metal|Craftmetal 3: Deep Docks|Chest at the bottom behind the Simple Key door.|KEY
 flea-5-deep-docks-locked-door|2|flea|Flea 5: Deep Docks locked door|Behind the Simple Key door below the Forge Daughter's shop.|CL,KEY
-spool-fragment-3-southeast-docks|2|spool|Spool Fragment 3: southeast Docks|Platforming section in the southeast.|CL
+spool-fragment-3-southeast-docks|2|spool|Spool Fragment 3: southeast Docks|Platforming section in the southeast.|CL,CG
 forebrothers|2|boss|Forebrothers Signis and Gron|At the entrance to the Diving Bell.
 memory-locket-4-deep-docks|2|locket|Memory Locket 4: Deep Docks|Break the wall west of the Diving Bell and follow the lava tunnel down.|CL
 silkeater-deep-docks|2|pick|Silkeater: Deep Docks|Room southeast of the steam room bench.
@@ -129,14 +129,14 @@ weighted-belt|1|tool-y|Weighted Belt|Mort at Pilgrim's Rest, 160 rosaries.
 tool-pouch-2|1|kit|Tool Pouch 2|Mort at Pilgrim's Rest, 220 rosaries. Grindle has it in Act 3.
 memory-locket-5-mort|1|locket|Memory Locket 5: Mort|Pilgrim's Rest, 150 rosaries. Grindle later sells it for 250.
 @ Come back later
-flea-7-far-fields-bellway|1|flea|Flea 7: Far Fields Bellway|Hidden path under the left platform at the Bellway. Wall grip and grapple help.
-silkspeed-anklets|1|tool-y|Silkspeed Anklets|Weavenest Cindril, behind a Needolin door.|ND
+flea-7-far-fields-bellway|1|flea|Flea 7: Far Fields Bellway|Hidden path under the left platform at the Bellway. Wall grip and grapple help.|DC,CG
+silkspeed-anklets|1|tool-y|Silkspeed Anklets|Weavenest Cindril, behind a Needolin door.|ND,SS
 secret-cindril-under|1|secret|Beneath Weavenest Cindril|Under the machine in the panel room.|ND,SS
-mask-shard-4-skull-cavern|2|mask|Mask Shard 4: Skull Cavern|The cavern has no ground to stand on in its arena.|CL
+mask-shard-4-skull-cavern|2|mask|Mask Shard 4: Skull Cavern|The cavern has no ground to stand on in its arena.|CL,DC
 @ Small pickups (spots are on the map)
 small-r01|1|pick|Rosary String|Spot marked on the map.
 # Greymoor
-map-greymoor|1|map|Map: Greymoor|Shakra, east of the Far Fields entrance, 70 rosaries.
+map-greymoor|1|map|Map: Greymoor|Shakra, east of the Far Fields entrance, 70 rosaries.|DC
 secret-greymoor-scroll|1|secret|Bone Scroll nook|West of the start of Greymoor, past the Rosary String shrine.
 flea-brew|1|tool-r|Flea Brew|Return 5 fleas; the caravan moves here and Grishkin hands it over.
 thread-storm|1|skill|Thread Storm|Clear the Craw gauntlet, then pogo up outside.
@@ -185,8 +185,8 @@ sister-splinter|1|boss|Sister Splinter|Guards Cling Grip.
 cling-grip|1|abil|Cling Grip|Beat Sister Splinter. Opens a huge part of the map, so revisit earlier areas.
 pollip-heart-3|1|pick|Pollip Heart 3|Below the first platform after Sister Splinter.
 pollip-heart-4|1|pick|Pollip Heart 4|Up the wall with purple flowers.|CG
-secret-shellwood-nest|1|secret|Path behind a wasp nest|On the left, in the area past Sister Splinter.
-pollip-heart-5|1|pick|Pollip Heart 5|On the hidden path behind that wasp nest.
+secret-shellwood-nest|1|secret|Path behind a wasp nest|On the left, in the area past Sister Splinter.|CG
+pollip-heart-5|1|pick|Pollip Heart 5|On the hidden path behind that wasp nest.|CG
 secret-shellwood-vines|1|secret|Room behind the vines|Vines on a left wall, reached from upper Bellhart.|CG
 pollip-heart-6|1|pick|Pollip Heart 6|In that hidden room behind the vines.|CG
 pollip-pouch|1|tool-b|Pollip Pouch|Rite of the Pollip wish from Greyroot: 6 Pollip Hearts.
@@ -198,7 +198,7 @@ weaver-effigy-3|2|pick|Weaver Effigy 3|East from the entrance to the Chapel of t
 @ Small pickups (spots are on the map)
 small-r02|1|pick|Rosary String 1|Spot marked on the map.
 small-r03|1|pick|Rosary String 2|Spot marked on the map.
-small-s12|1|pick|Shard Bundle|Spot marked on the map.
+small-s12|1|pick|Shard Bundle|Spot marked on the map.|CG
 # Bellhart
 secret-bellhart-slide|1|secret|Wall past the slide|Slide down by the spikes and jump right.
 flea-11-bellhart|1|flea|Flea 11: Bellhart|Bell corridor entrance, behind the far right wall.|CG
@@ -220,7 +220,7 @@ multibinder|1|tool-b|Multibinder|Frey's shop after My Missing Courier, 880 rosar
 silver-bells|1|wish|Silver Bells|Bellhart board, after Widow: collect 8 Silver Bells. Counts toward Silk and Soul.
 do-scrounge|1|todo|Sell relics to Scrounge|Relic buyer in Bellhart.
 restoration-of-bellhart|1|wish|Restoration of Bellhart|Bellhart board, after Plinney sharpens your needle and you sell a relic: 250 rosaries.
-bellharts-glory|1|wish|Bellhart's Glory|Bellhart board, after the Restoration: 400 rosaries. Needed for the Bellhome and Silk and Soul.
+bellharts-glory|2|wish|Bellhart's Glory|Bellhart board, after the Restoration: 400 rosaries. Needed for the Bellhome and Silk and Soul.
 do-bellhome|2|todo|Claim your Bellhome|Talk to Pavo after Bellhart's Glory.
 @ Come back later
 my-missing-brother|2|wish|My Missing Brother|Tipp in Bellhart, after My Missing Courier and once you have met the Caretaker in the Citadel.
@@ -240,9 +240,9 @@ sylphsong-bind-eva|2|abil|Sylphsong (bind Eva)|Talk to Eva now, then come back e
 map-weavenest-atla|1|map|Map: Weavenest Atla|Inside one of the machines here.|ND
 secret-atla-vines|1|secret|Corridor behind the vines|Lower east side, past the pond near the bench.|ND
 mossberry-6|1|pick|Mossberry 6|In that vine room west of the bench.|ND
-spool-fragment-7-weavenest-atla|1|spool|Spool Fragment 7: Weavenest Atla|West exit of the elevator shaft.|CG
+spool-fragment-7-weavenest-atla|1|spool|Spool Fragment 7: Weavenest Atla|West exit of the elevator shaft.|ND,CG
 weavelight|1|tool-b|Weavelight|Beat the pair of Moss Mothers west of the bench.|ND
-rune-harp-atla|1|pick|Rune Harp|East of the lift shaft.|ND
+rune-harp-atla|1|pick|Rune Harp|East of the lift shaft.|ND,CG
 mask-shard-10-weavenest-atla|1|mask|Mask Shard 10: Weavenest Atla|East exit of the elevator shaft.|ND
 @ Come back later
 snare-setter|2|key|Snare Setter|West of the lift shaft. Counts 0%, but Silk and Soul needs it.|FC
@@ -253,12 +253,12 @@ flea-13-wormways|1|flea|Flea 13: Wormways|Above the locked door. Kill the flying
 mask-shard-7-wormways|1|mask|Mask Shard 7: Wormways|Behind a breakable wall in the south.
 do-zylotol|1|todo|Talk to Zylotol|The alchemist beside the Wormways bench.
 plasmium-phial|1|tool-r|Plasmium Phial|Alchemist's Assistant wish from Zylotol.
-memory-locket-9-wormways|1|locket|Memory Locket 9: Wormways|End of the Plasmium tunnels, past a Simple Key door.|KEY
+memory-locket-9-wormways|1|locket|Memory Locket 9: Wormways|End of the Plasmium tunnels, past a Simple Key door.|CG,KEY
 secret-wormways-bonegrave|1|secret|Way through to Bonegrave|From the second Plasmium area, go left and drop to the bottom.
 @ Come back later
 sharpdart|2|skill|Sharpdart|Weavenest Karn.|ND,CL
 @ Small pickups (spots are on the map)
-small-f11|1|pick|Frayed Rosary String|Spot marked on the map.
+small-f11|1|pick|Frayed Rosary String|Spot marked on the map.|CG
 # Sinner's Road (optional)
 string-sinners|1|pick|Frayed Rosary String: Sinner's Road|Near the start of the road.
 barbed-bracelet|1|tool-y|Barbed Bracelet|On a corpse in the pit at the end of the first road.
@@ -271,7 +271,7 @@ do-styx|1|todo|Meet Styx|Below Sinner's Road.
 secret-sinners-trapdoor|1|secret|Trapdoor shortcut|The left trapdoor, after you get the Simple Key here.
 secret-sinners-mist|1|secret|Hidden way to the Mist|Top left, above the Roachkeeper's platform.|CG
 @ Come back later
-disgraced-chef-lugoli|2|boss|Disgraced Chef Lugoli|End of Sinner's Road.
+disgraced-chef-lugoli|2|boss|Disgraced Chef Lugoli|End of Sinner's Road.|FC
 @ Small pickups (spots are on the map)
 small-s08|1|pick|Shard Bundle|Spot marked on the map.
 # Blasted Steps
@@ -284,17 +284,17 @@ magnetite-dice|1|tool-y|Magnetite Dice|Win the dice game with Lumble. In Act 3 G
 bellway-blasted-steps|1|stop|Bellway: Blasted Steps|Near the very top of the area, 80 rosaries.
 great-conchflies|1|boss|Great Conchflies|On the way to Pinstress.
 needle-strike|1|abil|Needle Strike|Taught by Pinstress in her house.
-crafting-kit-3|1|kit|Crafting Kit 3|Grindle, 700 rosaries.
-spool-fragment-6-grindle|1|spool|Spool Fragment 6: Grindle|Grindle, 680 rosaries.
-thiefs-mark|1|tool-y|Thief's Mark|Grindle, 350 rosaries.
-snitch-pick|1|tool-b|Snitch Pick|Grindle, 740 rosaries.
-psalm-cylinder-grindle|1|pick|Psalm Cylinder: Grindle|Sold by Grindle, 240 rosaries.
+crafting-kit-3|2|kit|Crafting Kit 3|Grindle, 700 rosaries.|FC,CG
+spool-fragment-6-grindle|2|spool|Spool Fragment 6: Grindle|Grindle, 680 rosaries.|FC,CG
+thiefs-mark|2|tool-y|Thief's Mark|Grindle, 350 rosaries.|FC,CG
+snitch-pick|2|tool-b|Snitch Pick|Grindle, 740 rosaries.|FC,CG
+psalm-cylinder-grindle|2|pick|Psalm Cylinder: Grindle|Sold by Grindle, 240 rosaries.|FC,CG
 craftmetal-5-blasted-steps|1|metal|Craftmetal 5: Blasted Steps|Drop through a hole on the east side of the room before the Last Judge.
 do-five-bells|1|todo|Check your five bells|Marrow, Deep Docks, Greymoor, Shellwood and Bellhart must all be rung.
 last-judge|1|boss|Last Judge|Guards the Citadel. Beating it opens Act 2.
 map-grand-gate|1|map|Map: Grand Gate|Sold near the Last Judge's arena, 40 rosaries.
 @ Come back later
-mask-shard-9-blasted-steps|2|mask|Mask Shard 9: Blasted Steps|Hidden jump on the west border. Silk Soar also works.|FC
+mask-shard-9-blasted-steps|2|mask|Mask Shard 9: Blasted Steps|Hidden jump on the west border. Silk Soar also works.|CL,FC
 @ Small pickups (spots are on the map)
 small-f06|1|pick|Frayed Rosary String|Spot marked on the map.
 # Grand Gate and Underworks
@@ -303,27 +303,27 @@ spool-fragment-11-grand-gate|2|spool|Spool Fragment 11: Grand Gate|Moving platfo
 map-underworks|2|map|Map: Underworks|Near the first tall room.
 delvers-drill|2|tool-r|Delver's Drill|South of the Grand Gate lift.
 secret-underworks-scroll|2|secret|Drapelord's corner|Middle area, west side.
-flea-17-underworks-lava|2|flea|Flea 17: Underworks lava|Left door of the lava chamber, past the exploding bugs.
+flea-17-underworks-lava|2|flea|Flea 17: Underworks lava|Left door of the lava chamber, past the exploding bugs.|FC
 craftmetal-6-underworks|2|metal|Craftmetal 6: Underworks|Tunnel at the eastern end, directly south of where you get Clawline.
 clawline|2|abil|Clawline|Clear the Cauldron.
 ventrica-underworks|2|stop|Ventrica: Underworks|Left of the Cauldron, 80 rosaries.
-secret-underworks-bundle|2|secret|Undercrank's store|Past the Undercrank fight.
-cogwork-wheel|2|tool-r|Cogwork Wheel|Twelfth Architect, 360 rosaries + 1 Craftmetal.
-sawtooth-circlet|2|tool-b|Sawtooth Circlet|Twelfth Architect, 230 rosaries + 1 Craftmetal.
-scuttlebrace|2|tool-y|Scuttlebrace|Twelfth Architect, 140 rosaries + 1 Craftmetal.
-crafting-kit-4|2|kit|Crafting Kit 4|Twelfth Architect, 450 rosaries.
-architect-crest|2|crest|Architect Crest|Chapel near the Twelfth Architect. The door asks for 25 tools and 110 rosaries.
+secret-underworks-bundle|2|secret|Undercrank's store|Past the Undercrank fight.|CL
+cogwork-wheel|2|tool-r|Cogwork Wheel|Twelfth Architect, 360 rosaries + 1 Craftmetal.|CL
+sawtooth-circlet|2|tool-b|Sawtooth Circlet|Twelfth Architect, 230 rosaries + 1 Craftmetal.|CL
+scuttlebrace|2|tool-y|Scuttlebrace|Twelfth Architect, 140 rosaries + 1 Craftmetal.|CL
+crafting-kit-4|2|kit|Crafting Kit 4|Twelfth Architect, 450 rosaries.|CL
+architect-crest|2|crest|Architect Crest|Chapel near the Twelfth Architect. The door asks for 25 tools and 110 rosaries.|CL
 secret-underworks-lore|2|secret|Needolin memory room|Just past the Architect Crest chapel.|ND
 memory-locket-12-underworks|2|locket|Memory Locket 12: Underworks|Through a false ceiling above the confession benches.
 spool-fragment-8-cauldron|2|spool|Spool Fragment 8: Cauldron|West of the Cauldron.|CG
 spool-fragment-9-confession-pit|2|spool|Spool Fragment 9: confession pit|Pit near the lift to Trobbio's arena, 300 rosaries.
 secret-underworks-string|2|secret|Wall on the way to the Choral Chambers|Top path, right of the second climb.
 @ Come back later
-flea-18-underworks-west|2|flea|Flea 18: Underworks west|Reached from Wisp Thicket through a trapdoor switch.|FC
+flea-18-underworks-west|2|flea|Flea 18: Underworks west|Reached from Wisp Thicket through a trapdoor switch.|CG,FC
 @ Small pickups (spots are on the map)
 small-f16|2|pick|Frayed Rosary String 1|Spot marked on the map.
 small-f17|2|pick|Frayed Rosary String 2|Spot marked on the map.
-small-s05|2|pick|Shard Bundle 1|Spot marked on the map.
+small-s05|2|pick|Shard Bundle 1|Spot marked on the map.|CL
 small-s06|2|pick|Shard Bundle 2|Spot marked on the map.
 small-s07|2|pick|Shard Bundle 3|Spot marked on the map.
 # Choral Chambers
@@ -390,13 +390,13 @@ do-sentinel|2|todo|Wake the Second Sentinel|Give the Cogheart to the sleeping au
 architects-melody|2|key|Architect's Melody|Top of the Cogwork Core, after the pillar puzzle.|CL,ND
 do-cradle-lift|2|todo|Open the lift to the Cradle|Play the full song in the middle of the Cogwork Core.|ND
 @ Small pickups (spots are on the map)
-small-s10|2|pick|Shard Bundle|Spot marked on the map.
+small-s10|2|pick|Shard Bundle|Spot marked on the map.|FC
 # Whispering Vaults
 map-whispering-vaults|2|map|Map: Whispering Vaults|Machine at the top left, 70 rosaries.
 secret-vaults-silkeater|2|secret|Lampbearer ledge|Below the Songclave shortcut.
 do-cardinius|2|todo|Talk to Vaultkeeper Cardinius|In his den in the Whispering Vaults.
 psalm-cylinder-cardinius|2|pick|Psalm Cylinder: Cardinius's lair|Right of Vaultkeeper Cardinius.
-flea-21-vaults-block-puzzle|2|flea|Flea 21: Vaults block puzzle|Top right corner of the largest chamber.
+flea-21-vaults-block-puzzle|2|flea|Flea 21: Vaults block puzzle|Top right corner of the largest chamber.|CG
 pinmasters-oil|2|wish|Pinmaster's Oil|Speak to Plinney BEFORE collecting any Pale Oil so the wish appears.||m:Handing him oil without accepting the wish can skip it, costing a Silk and Soul point.
 shining-needle|2|needle|Shining Needle|Pale Oil sits at the west edge of the Vaults. Take it to Plinney. Accept Pinmaster's Oil first, right above.
 memory-locket-14-whispering-vaults|2|locket|Memory Locket 14: Whispering Vaults|Hidden room below the exit to the outside area.
@@ -409,9 +409,9 @@ claw-mirror|2|tool-b|Claw Mirror|Beat Trobbio. The Act 3 rematch upgrades it (sa
 sacred-cylinder|2|key|Sacred Cylinder|East side, behind a pressure plate.
 vaultkeepers-melody|2|key|Vaultkeeper's Melody|Give Cardinius the Sacred Cylinder, then play the Needolin.|ND
 @ Come back later
-flea-22-outside-songclave|2|flea|Flea 22: outside Songclave|Hidden path through spikes and sawblades.|FC
+flea-22-outside-songclave|2|flea|Flea 22: outside Songclave|Hidden path through spikes and sawblades.|CL,CG,FC
 psalm-cylinder-surface|2|pick|Psalm Cylinder: outside Songclave|At the end of the outdoor section behind Songclave.|FC
-secret-bile-bud|2|secret|Twisted Bud chamber|Entered from the Whispering Vaults, not from Bilewater.|CL
+secret-bile-bud|2|secret|Twisted Bud chamber|Entered from the Whispering Vaults, not from Bilewater.|DC,FC,CL
 @ Small pickups (spots are on the map)
 small-h01|2|pick|Heavy Rosary Necklace|Spot marked on the map.
 # Mount Fay
@@ -419,12 +419,12 @@ bellway-slab|2|stop|Bellway: The Slab|Pay the toll at the station.
 map-mount-fay|2|map|Map: Mount Fay|Shakra, after the first jump sequence, 40 rosaries.
 memory-crystal|2|tool-b|Memory Crystal|Ice room near the west bench.
 secret-fay-workshop|2|secret|Hidden workshop bench|Below the peak.|CL
-faydown-cloak|2|move|Faydown Cloak|Double jump, at the top of the climb. Worth 0%, but dozens of pickups need it.|CL
+faydown-cloak|2|move|Faydown Cloak|Double jump, at the top of the climb. Worth 0%, but dozens of pickups need it.|CL,SS,ND,DC
 do-mask-maker|2|todo|Talk to the Mask Maker|Near the peak, on the northwest side.|FC
-flea-26-mount-fay|2|flea|Flea 26: Mount Fay|Hidden top left room of the icy water room.|FC
+flea-26-mount-fay|2|flea|Flea 26: Mount Fay|Hidden top left room of the icy water room.|CG,FC
 mask-shard-15-mount-fay|2|mask|Mask Shard 15: Mount Fay|Floating near the west bench.|FC
 # High Halls
-spool-fragment-15-high-halls|2|spool|Spool Fragment 15: High Halls|Platforming in the first tower.|FC
+spool-fragment-15-high-halls|2|spool|Spool Fragment 15: High Halls|Platforming in the first tower.|FC,CL
 secret-halls-psalm|2|secret|Wall in the grapple section|In the part of High Halls with the Clawline rings.|CL
 cogfly|2|tool-r|Cogfly|Workbench beside the updraft section, 1 Craftmetal.|DC
 map-high-halls|2|map|Map: High Halls|At the far end, near the shortcut, 70 rosaries.
@@ -440,20 +440,20 @@ small-f19|2|pick|Frayed Rosary String|Spot marked on the map.
 map-memorium|2|map|Map: Memorium|Machine at the right edge.
 mossberry-7|2|pick|Mossberry 7|Left room, past the sleeping Marrowmaw.
 cogheart-memorium|2|key|Cogheart Piece: Memorium|First small room on the right, after the long corridor.|FC
-memory-locket-15-memorium|2|locket|Memory Locket 15: Memorium|Third floor, past the shooting flowers.
-spool-fragment-16-memorium|2|spool|Spool Fragment 16: Memorium|Platforming in the west room.|FC
+memory-locket-15-memorium|2|locket|Memory Locket 15: Memorium|Third floor, past the shooting flowers.|FC
+spool-fragment-16-memorium|2|spool|Spool Fragment 16: Memorium|Platforming in the west room.|FC,CL
 ventrica-memorium|2|stop|Ventrica: Memorium|Top left, 80 rosaries.|FC
 voltvessels|2|tool-r|Voltvessels|Hidden room with electric enemies, near the giant flea.
 materium|2|key|Materium|Third entrance on the right, where the Voltvessels are.
-flea-23-huge-flea|2|flea|Flea 23: Huge Flea|Caged near the top. It fights you once freed; hit it until it calms down.
-the-lost-merchant|2|wish|The Lost Merchant|Songclave board, after five Songclave wishes: find Jubilana again, in Memorium.
+flea-23-huge-flea|2|flea|Flea 23: Huge Flea|Caged near the top. It fights you once freed; hit it until it calms down.|FC
+the-lost-merchant|2|wish|The Lost Merchant|Songclave board, after five Songclave wishes: find Jubilana again, in Memorium.|FC
 secret-memorium-ducts|2|secret|Back door to the Putrified Ducts|Leave through the hidden door and go to the far right end.|FC
 @ Small pickups (spots are on the map)
 small-s11|2|pick|Shard Bundle|Spot marked on the map.
 # Putrified Ducts and Fleatopia
 map-putrified-ducts|2|map|Map: Putrified Ducts|Left of the Bellway. Let a Barnak's tongue lift you.
 bellway-putrified-ducts|2|stop|Bellway: Putrified Ducts|Pay the toll at the station.
-wreath-of-purity|2|tool-b|Wreath of Purity|Hidden room east of the Bellway.
+wreath-of-purity|2|tool-b|Wreath of Purity|Hidden room east of the Bellway.|FC,CL
 longclaw|2|tool-b|Longclaw|Broodfeast wish from the Huntress. Feeding the Runt instead also pays out.
 flea-30-vog|2|flea|Flea 30: Vog|Flea hunter near the Huntress's house, reached via the plants.
 craftmetal-8-putrified-ducts|2|metal|Craftmetal 8: Putrified Ducts|Far eastern end of the Pale Lake.
@@ -469,10 +469,10 @@ small-f18|2|pick|Frayed Rosary String|Spot marked on the map.
 map-the-slab|2|map|Map: The Slab|Near the central bench.
 key-of-indolent|2|key|Key of Indolent|Hanging from a chain in a room on the west side.
 key-of-heretic|2|key|Key of Heretic|Dropped by the last enemy of the gauntlet on the northwest side.
-memory-locket-16-the-slab|2|locket|Memory Locket 16: The Slab|Inside a shortcut. Needs the Key of Apostate.
+memory-locket-16-the-slab|2|locket|Memory Locket 16: The Slab|Inside a shortcut. Needs the Key of Apostate.|FC
 flea-24-slab-chamber|2|flea|Flea 24: Slab chamber|Hidden room at the bottom left of the tall prison chamber.
 flea-25-slab-bellway|2|flea|Flea 25: Slab Bellway|Above the Bellway bench, under the light shaft.|FC
-mask-shard-14-the-slab|2|mask|Mask Shard 14: The Slab|Platforming in the northeast. Needs the Key of Apostate.|CL
+mask-shard-14-the-slab|2|mask|Mask Shard 14: The Slab|Platforming in the northeast. Needs the Key of Apostate.|CL,FC
 spool-fragment-17-the-slab|2|spool|Spool Fragment 17: The Slab|At the Mount Fay viewpoint. Needs the Key of Apostate.|CG
 weaver-effigy-2|2|pick|Weaver Effigy 2|Bottom of the Slab, further south than the First Sinner path.
 first-sinner|2|boss|First Sinner|Deep in the Slab.
@@ -491,7 +491,7 @@ silkshot|2|tool-r|Silkshot|Take the Ruined Tool from east Bilewater, then repair
 memory-locket-17-north-of-the-organ|2|locket|Memory Locket 17: north of the Organ|Hidden dark room, northwest of the Bellway.
 flea-27-exhaust-organ|2|flea|Flea 27: Exhaust Organ|Outside the Organ, through the pipes and a hidden room.
 phantom|2|boss|Phantom|In the Exhaust Organ.
-cross-stitch|2|skill|Cross Stitch|Beat Phantom.
+cross-stitch|2|skill|Cross Stitch|Beat Phantom.|CG
 silkeater-organ|2|pick|Silkeater: Exhaust Organ|Inside the Organ.
 secret-organ-shortcut|2|secret|Exhaust Organ shortcut|Inside the Organ, left of the path above the Silkeater.
 mask-shard-16-bilewater|2|mask|Mask Shard 16: Bilewater|Toxic path with leaping worms.|CL
@@ -507,9 +507,9 @@ shakra-duel|2|boss|Shakra (friendly duel)|Greymoor, after Trail's End.||m:Gone o
 @ Small pickups (spots are on the map)
 small-f05|2|pick|Frayed Rosary String|Spot marked on the map.
 # Wisp Thicket
-craftmetal-4-wisp-thicket|2|metal|Craftmetal 4: Wisp Thicket|Hidden spot above a breakable ceiling.|FC
-mask-shard-8-wisp-thicket|2|mask|Mask Shard 8: Wisp Thicket|Platforming near the east edge.|FC
-bone-scroll-wisp|2|pick|Bone Scroll: Wisp Thicket|Top of the tall passage on the east side.|FC
+craftmetal-4-wisp-thicket|2|metal|Craftmetal 4: Wisp Thicket|Hidden spot above a breakable ceiling.|FC,CG,CL
+mask-shard-8-wisp-thicket|2|mask|Mask Shard 8: Wisp Thicket|Platforming near the east edge.|FC,CG,CL
+bone-scroll-wisp|2|pick|Bone Scroll: Wisp Thicket|Top of the tall passage on the east side.|FC,CG,CL
 father-of-the-flame|2|boss|Father of the Flame|End of the western path.
 wispfire-lantern|1|tool-b|Wispfire Lantern|Beat Father of the Flame.
 @ Small pickups (spots are on the map)
@@ -518,10 +518,10 @@ small-n04|2|pick|Rosary Necklace|Spot marked on the map.
 map-sands-of-karak|2|map|Map: Sands of Karak|Shakra, near the central room, 90 rosaries.
 flea-16-sands-of-karak|2|flea|Flea 16: Sands of Karak|Climb roots and coral past the spikes, above the sand.|SS,CG,CL
 simple-key-3-sands-of-karak|1|key|Simple Key 3: Sands of Karak|On a corpse by the bench at the eastern tip.
-raging-conchfly|2|boss|Raging Conchfly|Top of the area, in front of Coral Tower.
+raging-conchfly|2|boss|Raging Conchfly|Top of the area, in front of Coral Tower.|CL,FC
 conchcutter|2|tool-r|Conchcutter|Coral Tower.
 crustnut|2|key|Crustnut|Behind breakable walls and floors on the left side of the area.|CL,FC
-memory-locket-11-sands-of-karak|2|locket|Memory Locket 11: Sands of Karak|Platforming challenge near the Watcher at the Edge.
+memory-locket-11-sands-of-karak|2|locket|Memory Locket 11: Sands of Karak|Platforming challenge near the Watcher at the Edge.|CL
 voltvyrm|2|boss|Voltvyrm|The Voltnest, in the north.
 volt-filament|2|tool-b|Volt Filament|Beat Voltvyrm in the Voltnest, in the north.
 # The Cradle and the road to Act 3
@@ -555,12 +555,12 @@ memory-locket-19-above-your-bellhome|3|locket|Memory Locket 19: above your Bellh
 mask-shard-18-dark-hearts|3|mask|Mask Shard 18: Dark Hearts|Void hearts wish from the Bellhart board.
 survivors-camp-supplies|3|wish|Survivor's Camp Supplies|Tipp and Pill: deliver to Flick at Survivor's Camp in the Marrow.
 @ Shellwood
-shrine-guardian-seth|3|boss|Shrine Guardian Seth|Guards the way to Nyleth.
+shrine-guardian-seth|3|boss|Shrine Guardian Seth|Guards the way to Nyleth.|SO
 nyleth|3|boss|Nyleth|Heart option. Reached from the Grand Gate lift shaft.
 @ Sands of Karak
 crust-king-khann|3|boss|Crust King Khann|Heart option. Coral Tower, Sands of Karak.
 @ Far Fields
-skarrsinger-karmelita|3|boss|Skarrsinger Karmelita|Heart option. Hidden part of Far Fields above Hunter's March.
+skarrsinger-karmelita|3|boss|Skarrsinger Karmelita|Heart option. Hidden part of Far Fields above Hunter's March.|SO
 memory-locket-20-far-fields|3|locket|Memory Locket 20: Far Fields|Behind the entrance to Karmelita's memory.
 mask-shard-19-gurr-the-outcast|3|mask|Mask Shard 19: Gurr the Outcast|Hunt wish from the Bellhart board.
 mask-shard-17-sprintmaster-swift|3|mask|Mask Shard 17: Sprintmaster Swift|Win his races in Far Fields.
