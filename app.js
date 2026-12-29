@@ -25,7 +25,7 @@ const GROUPS=[['Tools',['tool-r','tool-b','tool-y'],'pin'],['Masks',['mask'],'ma
 const TYPES=[['Red tools',['tool-r']],['Blue tools',['tool-b']],['Yellow tools',['tool-y']],['Mask Shards',['mask']],['Spool Fragments',['spool']],['Crests',['crest']],['Silk Skills',['skill']],['Abilities',['abil','move']],['Needle upgrades',['needle']],['Kits and pouches',['kit']],['Silk Hearts',['heart']],['Lost fleas',['flea']],['Memory Lockets',['locket']],['Craftmetal',['metal']],['Keys and key items',['key','gate']],['Bosses',['boss']],['Wishes',['wish']],['Secret areas',['secret']],['Relics and pickups',['pick']],['Maps',['map']],['Stations and bellshrines',['stop']],['To do',['todo']]];
 
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('silk.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('silk.'+k,JSON.stringify(v))}catch{}}};
-let openItem,showOnMap;
+let openItem,showOnMap,mapFirst;
 let slot=store.get('slot',0),dlcOn=store.get('dlcOn',true),F=store.get('filters',{}),shut=store.get('shut',{}),view='route';
 // Saved ticks: a list of item ids per slot. Unknown ids are kept, never dropped, so no update can erase progress.
 const current=id=>{for(let n=0;RENAMED[id]&&n<20;n++)id=RENAMED[id];return id};
@@ -62,7 +62,7 @@ const NOGATE=new Set(['map-greymoor']);
 const DIR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
 const goText=i=>GO[i.id]||(ARROW[i.id]?.[1]?ARROW[i.id][1]+' ':'')+i.how;
 const following=v=>{for(let n=v.n+1;n<VISITS.length;n++)if(VISITS[n].ids.some(id=>live(byId[id])))return VISITS[n]};
-let G0=[],mapSync=()=>{},routeSync=()=>{},here='';
+let G0=[],mapSync=()=>{},routeAt=()=>{},routeSync=()=>{},here='';
 function draw(){const help=view=='help';$('help').hidden=!help;$('tools').hidden=$('list').hidden=help;if(help){$('none').hidden=true;return sync()}
  G0=groups();$('act').hidden=$('chips').hidden=view=='achievements';
  $('list').innerHTML=G0.map(([n,l])=>{const k=slug(n);return`<section id="sec-${k}" class="${/Sea of Sorrow/.test(n)?'sea':''}"><div class="shw${MAP.box[k]&&view=='route'?' hm':''}"><button class="sh" aria-expanded="${!shut[k]}" data-k="${k}"><h2>${esc(n)}</h2><span class="n"></span><span class="chev"></span><span class="pb"><i></i></span></button>${MAP.box[k]&&view=='route'?`<button class="rm" data-map="${k}" aria-label="Map of ${esc(n)}">${icon('map')}</button>`:''}</div><ul ${shut[k]?'hidden':''}>${view=='route'?l.map((i,x)=>(i.v!=l[x-1]?.v?`<li class="sub" id="v-${i.v.n}"><h3>${esc(i.v.head)}</h3><p>${esc(i.v.way)}</p>${wants(i.v).length?`<p class="need">You need ${wants(i.v).map(k=>`<span data-ab="${k=='KEY'?'':slug(AB[k])}">${esc(k=='KEY'?'a Simple Key':AB[k])}</span>`).join(' ')}</p>`:''}</li>`:'')+row(i,1)+(i.v!=l[x+1]?.v?`<li class="nx"><button data-next="${i.v.n}"></button></li>`:'')).join(''):l.map(i=>row(i)).join('')}</ul></section>`}).join('');
@@ -75,7 +75,7 @@ function show(i){if(!live(i))return false;if(i.id==here&&view=='route')return tr
  return!(F.done&&has(i.id)||F.pct&&!PCT.has(i.cat)||F.reach&&!reach(i)||F.miss&&!i.miss||F.sec&&i.cat!='secret'||F.dlc&&!i.dlc||F.act&&i.act!=F.act)}
 function points(test){let p=0;for(const [,c,,d] of GROUPS){if(d===0)continue;const n=items.filter(i=>c.includes(i.cat)&&live(i)&&test(i)).length;p+=Math.floor(n/(d||1))}return p}
 $('bells').innerHTML=GROUPS.map(([n,,g],i)=>`<button data-b="${i}">${chip(ICON_G[i],g,g=='crest')}<span>${n}</span><span class="pb"><i></i></span><small></small></button>`).join('');
-function sync(){const all=G0.flatMap(g=>g[1]);let any=0;
+function sync(){routeAt();const all=G0.flatMap(g=>g[1]);let any=0;
  const searching=$('q').value.trim(),narrowed=searching||['pct','reach','miss','sec','dlc','act'].some(k=>F[k]);
  if(view!='help')for(const [n,l] of G0){const s=$('sec-'+slug(n));if(!s)continue;let v=0,d=0,t=0;for(const i of l){const li=s.querySelector(`[data-id="${i.id}"]`),on=has(i.id),vis=show(i);li.hidden=!vis;li.querySelector('input').checked=on;for(const x of li.querySelectorAll('.need'))x.classList.toggle('no',x.dataset.n!='KEY'&&!has(slug(AB[x.dataset.n])));v+=vis;if(live(i)){t++;d+=on}}
   for(const h of s.querySelectorAll('.sub')){let n=h.nextElementSibling,y=0;while(n&&!n.classList.contains('sub')){if(n.dataset.id)y|=!n.hidden;else{const b=n.firstElementChild,f=following(VISITS[b.dataset.next]);n.hidden=!y||!f||narrowed;if(f)b.innerHTML=`<span><small>Next</small><b>${esc(f.name)}</b>${f.k>1&&!/^Act 3/.test(f.area)?` <i>${esc(f.note||'again')}</i>`:''}</span>${DIR}`}n=n.nextElementSibling}h.hidden=!y}
@@ -126,18 +126,18 @@ im.onload=()=>{ok=true;$('vm').textContent='';im.style.visibility='';reset()};
 im.onerror=()=>{if(!im.getAttribute('src'))return;forget('silk-pics-v2',im.src);if(im.src.includes('/thumb/')){im.src=IMG_BASE+IMG[cur.id];return}ok=false;V.classList.add('noimg');$('vn').hidden=false;$('vn').textContent=navigator.onLine?'The picture could not load here. The wiki page has it.':'You are offline and have not opened this picture before.'};
 const big=on=>{V.classList.toggle('big',on);$('ve').textContent=on?'Show notes':'Bigger';requestAnimationFrame(reset)};
 const state=()=>{const on=has(cur.id);$('vd').textContent=on?'Mark as not done':'Mark as done';$('vd').classList.toggle('on',on);for(const t of $('vinfo').querySelectorAll('.need'))t.classList.toggle('no',t.dataset.n!='KEY'&&!has(slug(AB[t.dataset.n])))};
-const show=id=>{const i=cur=byId[id],[does,steps,rel]=INFO[id],pic=IMG[id];ok=false;pts.clear();big(false);V.classList.toggle('noimg',!pic);$('vn').hidden=!CAP[id];$('vn').textContent=CAP[id]?CAP[id]+'. The text says where this one is.':'';$('vg').hidden=i.cat=='ach';
+const show=(id,drop)=>{const i=cur=byId[id],[does,steps,rel]=INFO[id],pic=IMG[id];ok=false;pts.clear();big(false);V.classList.toggle('noimg',!pic);$('vn').hidden=!CAP[id];$('vn').textContent=CAP[id]?CAP[id]+'. The map shows where this one is.':'';$('vg').hidden=i.cat=='ach';
  $('vt').textContent=i.name;$('vw').href=link(i);
  const c=CAT[i.cat]||['','cup','y'],set={mask:4,spool:2}[i.cat];
  $('vinfo').innerHTML=`<div class="vh ${i.dlc?'s':c[2]}">${iconOf(i)}<div><b>${esc(i.cat=='ach'?i.how:does)}</b><p>${esc(i.v?i.v.why:i.area)}</p></div></div>
- ${i.cat=='ach'?'':`<h3>Where</h3><p>${esc(i.how)}</p>${GO[id]||ARROW[id]?.[1]?`<h3>From the check before</h3><p>${esc(GO[id]||ARROW[id][1])}</p>`:i.v?.ids[0]==id&&i.v.way?`<h3>Getting there</h3><p>${esc(i.v.way)}</p>`:''}`}<h3>${i.cat=='secret'?'How to open it':i.cat=='boss'?'Fight notes':i.cat=='ach'?'Notes':'How to get it'}</h3><ul>${steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+ ${i.cat=='ach'?'':`<h3>Where</h3><p>${esc(i.how)}${MAP.rough.includes(id)?' <span class="rough">The map pin is approximate.</span>':''}</p>${GO[id]||ARROW[id]?.[1]?`<h3>From the check before</h3><p>${esc(GO[id]||ARROW[id][1])}</p>`:i.v?.ids[0]==id&&i.v.way?`<h3>Getting there</h3><p>${esc(i.v.way)}</p>`:''}`}<h3>${i.cat=='secret'?'How to open it':i.cat=='boss'?'Fight notes':i.cat=='ach'?'Notes':'How to get it'}</h3><ul>${steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
  ${i.miss?`<h3>Missable</h3><p class="m">${esc(i.miss)}</p>`:''}${rel?.length?`<h3>Related</h3><div class="rel">${rel.map(k=>`<button data-rel="${k}">${iconOf(byId[k])}${esc(byId[k].name)}</button>`).join('')}</div>`:''}
  <h3>Counts for</h3><p>${set?`1% for every ${set} collected`:PCT.has(i.cat)?'1% completion':i.cat=='ach'?'A trophy':'No % by itself'}</p><div>${tags(i)}</div>`;
- $('vinfo').scrollTop=0;state();if(!V.open)V.showModal();im.removeAttribute('src');im.style.visibility='hidden';$('vm').textContent=pic?'Loading picture':'';if(pic){im.alt=(CAP[id]?'Example for ':'Screenshot of the spot for ')+i.name;im.src=IMG_BASE+'thumb/'+pic+'/960px-'+pic.split('/').pop()}};
+ $('vinfo').scrollTop=0;state();V.classList.toggle('over',!!drop);if(!V.open)V.showModal();im.removeAttribute('src');im.style.visibility='hidden';$('vm').textContent=pic?'Loading picture':'';if(pic){im.alt=(CAP[id]?'Example for ':'Screenshot of the spot for ')+i.name;im.src=IMG_BASE+'thumb/'+pic+'/960px-'+pic.split('/').pop()}};
 const hide=()=>{if(V.open)V.close();im.removeAttribute('src');from?.focus({preventScroll:true})};
 const back=()=>history.state?.item?history.back():hide();
-const enter=(id,how)=>{try{history[how]({item:id,map:history.state?.map},'')}catch{}show(id)};
-$('list').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){from=b;enter(b.dataset.open,'pushState')}});
+const enter=(id,how)=>{try{history[how]({item:id,map:history.state?.map},'')}catch{}show(id,history.state?.map)};
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b&&!mapFirst(b.dataset.open,b)){from=b;enter(b.dataset.open,'pushState')}});
 $('vinfo').addEventListener('click',e=>{const b=e.target.closest('[data-rel]');if(b)enter(b.dataset.rel,'replaceState')});
 addEventListener('popstate',e=>{const id=e.state?.item;id&&byId[id]?show(id):V.open&&hide()});
 if(history.state?.item||history.state?.map)history.replaceState(null,'');
@@ -145,6 +145,8 @@ openItem=(id,b)=>{from=b;enter(id,'pushState')};
 $('vx').onclick=back;V.addEventListener('click',e=>{if(e.target===V){const b=V.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)back()}});V.addEventListener('cancel',e=>{e.preventDefault();back()});
 V.addEventListener('close',()=>{if(history.state?.item)history.back()});
 $('vg').onclick=()=>showOnMap(cur.id,hide);
+// opened from the map: swiping the title bar up puts it back
+{let y=null;const h=V.querySelector('.vb');h.addEventListener('touchstart',e=>{y=e.touches.length==1?e.touches[0].clientY:null},{passive:true});h.addEventListener('touchend',e=>{if(y!=null&&y-e.changedTouches[0].clientY>50&&V.classList.contains('over'))back();y=null})}
 $('vd').onclick=()=>{mark(cur.id,!has(cur.id));sync();state()};
 $('ve').onclick=()=>big(!V.classList.contains('big'));
 $('vp').onclick=()=>zoom(1.6);$('vo').onclick=()=>zoom(1/1.6);$('vf').onclick=reset;addEventListener('resize',()=>V.open&&reset());
@@ -160,7 +162,7 @@ S.addEventListener('keydown',e=>{const s={ArrowLeft:[60,0],ArrowRight:[-60,0],Ar
 // Positions are in pixels of the full size image. Pins close together merge into a count.
 // Checks without a known spot sit behind a "?" in the black next to their region.
 {const D=$('map'),S=$('mstage'),im=$('mi'),P=$('mpins'),L=$('mleg'),W=MAP.w,H=MAP.h,KIND=Object.fromEntries(TYPES.flatMap(([n,c])=>c.map(k=>[k,n]))),ASK='Spot not known';
-let x=0,y=0,z=1,min=.05,reg='',extra='',off=new Set(store.get('mapOff',[])),hide=store.get('mapHide',false),grown='',asks=[],pts=new Map(),last,moved=0,ready=false,drawn=0,groups=[],open=[],fromB=null;const MAX=2;
+const ROUGH=new Set(MAP.rough);let x=0,y=0,z=1,min=.05,reg='',extra='',off=new Set(store.get('mapOff',[])),hide=store.get('mapHide',false),grown='',asks=[],pts=new Map(),last,moved=0,ready=false,drawn=0,groups=[],open=[],fromB=null;const MAX=2;
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
 const secOf=Object.fromEntries(items.map(i=>[i.id,slug(i.area)]));
 const inSet=i=>i.id==extra||live(i)&&!off.has(KIND[i.cat])&&(!hide||!has(i.id));
@@ -170,12 +172,17 @@ const paint=()=>{const w=W*z,h=H*z,cw=S.clientWidth,ch=S.clientHeight,m=Math.min
  im.style.transform=`translate(${x}px,${y}px) scale(${z})`;P.style.transform=`translate(${x}px,${y}px)`;
  if(drawn!=z)pins()};
 const unknown=k=>items.filter(i=>secOf[i.id]==k&&!MAP.pin[i.id]&&inSet(i));
-function pins(){drawn=z;const tiny=z<.12,gap=tiny?17:20;P.classList.toggle('tiny',tiny);groups=[];asks=[];
+// drawn once per frame, however many times it is asked for
+let due=0;const pins=()=>{drawn=z;if(!due)due=requestAnimationFrame(()=>{due=0;if(D.open)drawPins()})};
+function drawPins(){const tiny=z<.12,gap=tiny?17:20;P.classList.toggle('tiny',tiny);groups=[];asks=[];
  if(!off.has(ASK))for(const k in MAP.ask){const l=unknown(k);if(!l.length)continue;const[ax,ay]=MAP.ask[k],sx=ax*z,sy=ay*z,g=asks.find(g=>Math.hypot(g.sx-sx,g.sy-sy)<30);g?(g.k.push(k),g.n+=l.length):asks.push({sx,sy,x:ax,y:ay,k:[k],n:l.length})}
- for(const s of spots()){const sx=s.x*z,sy=s.y*z,g=groups.find(g=>Math.abs(g.sx-sx)<gap&&Math.abs(g.sy-sy)<gap);g?g.l.push(s):groups.push({sx,sy,l:[s]})}
+ // the check on the card keeps its own marker, on top of any count
+ const solo=open.length==1?open[0]:null,front=[];
+ for(const s of spots()){const sx=s.x*z,sy=s.y*z;if(s.i==solo){front.push({sx,sy,l:[s]});continue}const g=groups.find(g=>Math.abs(g.sx-sx)<gap&&Math.abs(g.sy-sy)<gap);g?g.l.push(s):groups.push({sx,sy,l:[s]})}
+ groups.push(...front);
  const line=RT.ids.filter(id=>MAP.pin[id]&&live(byId[id])).map(id=>MAP.pin[id].slice(0,2).map(v=>Math.round(v*z)).join(' '));
  P.innerHTML=(line.length>1?`<svg class="trail" aria-hidden="true"><path d="M${line.join('L')}"/></svg>`:'')+asks.map((g,n)=>`<button class="ask ${g.k.some(k=>unknown(k).some(i=>open.includes(i)))?'sel':''}" data-a="${n}" style="left:${g.sx}px;top:${g.sy}px" aria-label="${g.n} checks without an exact spot${g.k.length>1?'':' in '+esc(areas.find(a=>slug(a)==g.k[0]))}">?<i>${g.n}</i></button>`).join('')+groups.map((g,n)=>{const l=[...new Set(g.l.map(s=>s.i))],d=l.filter(i=>has(i.id)).length,i=l[0],c=CAT[i.cat];
-  return`<button class="pin ${d==l.length?'done':''} ${l.length>1?'many':i.dlc?'s':c[2]} ${l.some(i=>open.includes(i))?'sel':''}" data-g="${n}" style="left:${g.sx}px;top:${g.sy}px" aria-label="${esc(l.length>1?l.length+' checks here, '+d+' done':i.name+(d?', done':''))}">${l.length>1?`<b>${l.length}</b>`:iconOf(i)}</button>`}).join('')}
+  return`<button class="pin ${d==l.length?'done':''} ${l.length>1?'many':i.dlc?'s':c[2]} ${l.some(i=>open.includes(i))?'sel':''} ${l.length==1&&ROUGH.has(i.id)?'rough':''} ${RT.on&&l.some(i=>i.id==RT.id)?'now':''}" data-g="${n}" style="left:${g.sx}px;top:${g.sy}px" aria-label="${esc(l.length>1?l.length+' checks here, '+d+' done':i.name+(d?', done':''))}">${l.length>1?`<b>${l.length}</b>`:iconOf(i)}</button>`}).join('')}
 const zoom=(k,cx=S.clientWidth/2,cy=S.clientHeight/2)=>{const n=Math.min(MAX,Math.max(min,z*k));x=cx-(cx-x)*n/z;y=cy-(cy-y)*n/z;z=n;paint();sharp()};
 // swap in the full size image once zoomed far enough, where the device can take it
 let big=false;const sharp=()=>{if(big||!ready||z*devicePixelRatio<.8||ios||(navigator.deviceMemory||8)<4)return;big=true;const b=new Image();b.referrerPolicy='no-referrer';b.onload=()=>{im.src=b.src};b.src=IMG_BASE+MAP.big};
@@ -188,21 +195,32 @@ const LEG=[['Collectibles',['Red tools','Blue tools','Yellow tools','Mask Shards
 const count=()=>{const n=TYPES.filter(t=>off.has(t[0])).length;$('mlb').querySelector('span').textContent=n?`Legend (${n} hidden)`:'Legend';$('mlb').setAttribute('aria-expanded',!L.hidden)};
 const redraw=()=>{store.set('mapOff',[...off]);store.set('mapHide',hide);extra='';legend();count();sheet([])};
 const wide=()=>innerWidth>=900,legOpen=o=>{L.hidden=!o;D.classList.toggle('leg',o);if(o)legend();count()};
-const sheet=(l,title='')=>{open=l;$('msheet').hidden=!l.length;$('mlist').innerHTML=(title?`<p>${title}</p>`:'')+l.map(i=>`<div class="mrow ${i.dlc?'s':CAT[i.cat][2]}"><label><input type="checkbox" data-m="${i.id}" ${has(i.id)?'checked':''}>${iconOf(i)}<span class="t"><b>${esc(i.name)}</b><span>${esc(i.how)}</span></span></label><button data-info="${i.id}" aria-label="Details for ${esc(i.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 .01 0M15.500 15.500 20.500 20.500"/></svg></button></div>`).join('');$('mlist').scrollTop=0;pins()};
+// one check: its directions, and the way down to its screenshot. Several checks in one spot: a plain list
+const sheet=(l,title='')=>{open=l;const one=l.length==1&&!title?l[0]:null,q=$('msheet');q.hidden=!l.length;q.classList.toggle('one',!!one);q.style.transform='';
+ $('msd').hidden=!one;if(one)$('msd').querySelector('span').textContent=(matchMedia('(hover:hover)').matches?'Show ':'Swipe down for ')+(IMG[one.id]?'the screenshot':'the notes');
+ $('mlist').innerHTML=(title?`<p>${title}</p>`:'')+l.map(i=>`<div class="mrow ${i.dlc?'s':CAT[i.cat][2]}"><label><input type="checkbox" data-m="${i.id}" ${has(i.id)?'checked':''}>${iconOf(i)}<span class="t"><b>${esc(i.name)}</b><span>${esc(one&&RT.on&&RT.id==i.id?goText(i):i.how)}${ROUGH.has(i.id)?' <span class="rough">The pin is approximate.</span>':''}</span></span></label>${one?'':`<button data-info="${i.id}" aria-label="Details for ${esc(i.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 .01 0M15.500 15.500 20.500 20.500"/></svg></button>`}</div>`).join('');$('mlist').scrollTop=0;pins()};
+const drop=()=>{const i=open[0];if(open.length==1&&$('msheet').classList.contains('one'))openItem(i.id,$('msd'));else if(open.length){extra='';sheet([])}};
+$('msd').onclick=drop;
+// swipe down on the title bar or the sheet. Dragging the map itself still moves the map
+for(const el of [$('msheet'),D.querySelector('.vb')]){let t=null;const q=$('msheet');
+ el.addEventListener('touchstart',e=>{t=e.touches.length==1&&!$('mlist').scrollTop?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
+ el.addEventListener('touchmove',e=>{if(!t)return;const d=e.touches[0].clientY-t.y;if(el==q&&!q.hidden)q.style.transform=d>0?`translateY(${d*.6}px)`:''},{passive:true});
+ el.addEventListener('touchend',e=>{if(!t)return;const c=e.changedTouches[0],d=c.clientY-t.y,h=Math.abs(c.clientX-t.x);t=null;q.style.transform='';if(d>60&&d>h*1.3)drop()});
+ el.addEventListener('touchcancel',()=>{t=null;q.style.transform=''})}
 mapSync=()=>{if(!D.open)return;if(!L.hidden)legend();for(const c of $('mlist').querySelectorAll('input'))c.checked=has(c.dataset.m);pins()};
 const load=()=>{if(im.getAttribute('src'))return;$('mm').textContent='Loading map';im.src=IMG_BASE+MAP.img};
 im.onload=()=>{ready=true;$('mm').textContent='';im.style.visibility='';sharp()};
 im.onerror=()=>{im.removeAttribute('src');im.style.visibility='hidden';$('mm').textContent=navigator.onLine?'The map image could not load here.':'You are offline and have not opened the map before.'};
-const show=k=>{reg=k||'';extra='';D.showModal();load();legOpen(wide()&&store.get('mapLeg',true));sheet([]);focus()};
+const show=k=>{reg=k||'';extra='';D.append($('rbar'));D.showModal();load();legOpen(wide()&&store.get('mapLeg',true));sheet([]);focus()};
 // the region being read right now: the last one whose header is above the upper part of the screen
 const here=()=>{if(view!='route')return'';let k='';for(const s of document.querySelectorAll('#list section')){if(s.hidden)continue;const t=s.getBoundingClientRect().top;if(!k||t<innerHeight*.45)k=s.id.slice(4);if(t>innerHeight*.45)break}return k};
 const launch=(k,b)=>{fromB=b;try{history.pushState({map:1},'')}catch{}show(k)};
-const shutMap=()=>{if(D.open)D.close();sheet([]);fromB?.focus({preventScroll:true})};
+const shutMap=()=>{if(D.open)D.close();document.body.append($('rbar'));sheet([]);fromB?.focus({preventScroll:true});if(RT.walked){RT.walked=false;setTimeout(RT.home,80)}};
 const back=()=>history.state?.map?history.back():shutMap();
 $('fmap').onclick=e=>{const r=RT.on&&view=='route';launch(r?secOf[RT.id]:here(),e.currentTarget);if(r)locate(RT.id)};
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(b)launch(b.dataset.map,b)});
 addEventListener('popstate',e=>{if(!e.state?.map)D.open&&shutMap()});
-$('mx').onclick=back;D.addEventListener('cancel',e=>{e.preventDefault();if(open.length)sheet([]);else back()});D.addEventListener('close',()=>{if(history.state?.map&&!history.state.item)history.back()});
+$('mx').onclick=back;D.addEventListener('cancel',e=>{e.preventDefault();if(open.length)sheet([]);else back()});D.addEventListener('close',()=>{document.body.append($('rbar'));if(history.state?.map&&!history.state.item)history.back()});
 $('mlb').onclick=()=>{const o=L.hidden;if(wide())store.set('mapLeg',o);sheet([]);legOpen(o);if(wide())paint()};
 L.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,all=[...TYPES.map(t=>t[0]),ASK];
  if(b.id=='mlx'){if(wide())store.set('mapLeg',false);legOpen(false);paint();$('mlb').focus()}
@@ -213,8 +231,12 @@ L.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c
  else if('hide'in d){hide=!hide;redraw()}
  else if(d.go)locate(d.go)});
 // bring one check to the middle of the map, or the "?" of its region
-const locate=id=>{const i=byId[id],p=MAP.pin[id],k=secOf[id],q=p||MAP.ask[k];if(!wide())legOpen(false);extra=id;if(!p)off.delete(ASK);if(!q)return;
- z=Math.max(.42,min);const cw=S.clientWidth,ch=S.clientHeight;sheet(p?[i]:unknown(k),p?'':askText([k]));x=cw/2-q[0]*z;y=(ch-$('msheet').offsetHeight)/2-q[1]*z;drawn=0;paint();sharp();if(!p)$('mlist').querySelector(`[data-m="${id}"]`)?.closest('.mrow').scrollIntoView({block:'nearest'})};
+let fly=0;const glide=(tx,ty)=>{cancelAnimationFrame(fly);if(matchMedia('(prefers-reduced-motion:reduce)').matches){x=tx;y=ty;return paint()}const x0=x,y0=y,t0=performance.now(),f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/280)),e=1-(1-k)**3;x=x0+(tx-x0)*e;y=y0+(ty-y0)*e;paint();if(k<1)fly=requestAnimationFrame(f)};fly=requestAnimationFrame(f)};
+const locate=(id,walk)=>{const i=byId[id],p=MAP.pin[id],k=secOf[id],q=p||MAP.ask[k];if(!wide())legOpen(false);extra=id;if(!p)off.delete(ASK);if(!q)return;
+ const cw=S.clientWidth,ch=S.clientHeight,keep=walk&&z>=.25;if(!keep){z=Math.max(.42,min);x=cw/2-q[0]*z;y=ch/2-q[1]*z}
+ sheet(p?[i]:unknown(k),p?'':askText([k]));const tx=cw/2-q[0]*z,ty=(ch-$('msheet').offsetHeight)/2-q[1]*z;drawn=0;if(keep)glide(tx,ty);else{cancelAnimationFrame(fly);x=tx;y=ty;paint()}sharp();if(!p)$('mlist').querySelector(`[data-m="${id}"]`)?.closest('.mrow').scrollIntoView({block:'nearest'})};
+RT.show=id=>{if(D.open){RT.walked=true;locate(id,true)}};RT.fit=()=>{if(D.open){paint();pins()}};
+mapFirst=(id,b)=>{if(!MAP.pin[id])return false;launch(secOf[id],b);locate(id);return true};
 const askText=k=>`<b>${k.map(k=>esc(areas.find(a=>slug(a)==k))).join(', ')}</b>: no map marks the exact spot of these. Their text says where to look.`;
 showOnMap=(id,close)=>{if(D.open){if(history.state?.item)addEventListener('popstate',()=>setTimeout(()=>locate(id)),{once:true}),history.back();else{close();locate(id)}return}
  close();try{history.replaceState({map:1},'')}catch{}fromB=null;show(secOf[id]);locate(id)};
@@ -226,11 +248,11 @@ const tapPin=g=>{const l=[...new Set(g.l.map(s=>s.i))],xs=g.l.map(s=>s.x),ys=g.l
  else{sheet(l);const p=g.l[0],top=S.clientHeight-$('msheet').offsetHeight,py=y+p.y*z;if(py>top-40){y-=py-top*.6;paint()}}};
 P.addEventListener('click',e=>{const a=e.target.closest('.ask');if(a&&(moved<8||!e.detail)){const g=asks[a.dataset.a];if(g.k.length>1&&z<.3){const cw=S.clientWidth,ch=S.clientHeight;z=.3;x=cw/2-g.x*z;y=ch/2-g.y*z;paint();sharp()}else{sheet(g.k.flatMap(unknown),askText(g.k));const top=S.clientHeight-$('msheet').offsetHeight,py=y+g.y*z;if(py>top-40){y-=py-top*.6;paint()}}return}
  const b=e.target.closest('.pin');if(b&&(moved<8||!e.detail))tapPin(groups[b.dataset.g])});
-$('mp').onclick=()=>zoom(1.6);$('mz').onclick=()=>zoom(1/1.6);$('mf').onclick=()=>{sheet([]);fit(ALL)};addEventListener('resize',()=>D.open&&focus());
+$('mp').onclick=()=>zoom(1.6);$('mz').onclick=()=>zoom(1/1.6);$('mf').onclick=()=>{sheet([]);fit(ALL)};addEventListener('resize',()=>{if(!D.open)return;open.length==1&&$('msheet').classList.contains('one')?locate(open[0].id):focus()});
 const at=e=>{const b=S.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}};
 S.addEventListener('wheel',e=>{e.preventDefault();const p=at(e);zoom(Math.exp(-e.deltaY*.0018),p.x,p.y)},{passive:false});
 const mid=()=>{const p=[...pts.values()];return p.length<2?{x:p[0].x,y:p[0].y,d:0}:{x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2,d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}};
-S.addEventListener('pointerdown',e=>{if(e.button)return;pts.set(e.pointerId,at(e));last=mid();moved=pts.size==1?0:99});
+S.addEventListener('pointerdown',e=>{if(e.button)return;cancelAnimationFrame(fly);pts.set(e.pointerId,at(e));last=mid();moved=pts.size==1?0:99});
 S.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,at(e));const m=mid();x+=m.x-last.x;y+=m.y-last.y;moved+=Math.abs(m.x-last.x)+Math.abs(m.y-last.y);if(moved>=8&&!S.hasPointerCapture(e.pointerId))try{S.setPointerCapture(e.pointerId)}catch{}if(m.d&&last.d)zoom(m.d/last.d,m.x,m.y);else paint();last=m});
 let tap=0;const up=e=>{if(!pts.delete(e.pointerId))return;if(pts.size){last=mid();return}if(e.type=='pointerup'&&moved<8&&!e.target.closest('.pin')){if(open.length)sheet([]);const n=Date.now(),p=at(e);if(n-tap<320){zoom(2.2,p.x,p.y);tap=0}else tap=n}};
 S.addEventListener('pointerup',up);S.addEventListener('pointercancel',up);
@@ -238,21 +260,24 @@ S.addEventListener('keydown',e=>{if(e.target!=S)return;const s={ArrowLeft:[80,0]
 }
 // ---- progression route: the same list, walked in the order the checks can be done. The place is saved per slot
 {const STEPS=VISITS.flatMap(v=>v.ids.map(id=>({i:byId[id],v,why:v.why})));
-let on=store.get('rtOn',false);const A=$('rbar'),[why,name,pos]=$('rt').children;
+let on=store.get('rtOn',false),routePlace;const A=$('rbar'),[why,name,pos]=$('rt').children;
 const steps=()=>STEPS.filter(s=>live(s.i)),next=(l,n)=>{for(n++;n<l.length;n++)if(!has(l[n].i.id))return n;return-1};
 // saved check, or the first one after it that still shows; a new route starts at the first unticked check
 const at=l=>{const id=current(store.get('rt'+slot,'')||''),k=STEPS.findIndex(s=>s.i.id==id);if(k<0)return Math.max(0,next(l,-1));const n=l.findIndex(s=>STEPS.indexOf(s)>=k);return n<0?l.length-1:n};
 const put=(l,n)=>{store.set('rt'+slot,l[n].i.id);sync();goTo()};
-const goTo=()=>{if(view!='route'){history.replaceState(null,'','#route');go()}const k=slug(byId[here].area);if(shut[k]){delete shut[k];store.set('shut',shut);sync()}const v=byId[here].v;if(v.ids.find(id=>live(byId[id]))==here&&!$('v-'+v.n).hidden)toVisit(v);else document.querySelector('#list li.here')?.scrollIntoView({block:'center',behavior:'instant'})};
+const goTo=()=>{if($('map').open)return RT.show(here);if(view!='route'){history.replaceState(history.state,'','#route');go()}const k=slug(byId[here].area);if(shut[k]){delete shut[k];store.set('shut',shut);sync()}const v=byId[here].v;if(v.ids.find(id=>live(byId[id]))==here&&!$('v-'+v.n).hidden)toVisit(v);else document.querySelector('#list li.here')?.scrollIntoView({block:'center',behavior:'instant'})};
 // "Next" at the end of a visit also moves the route along
+RT.home=()=>on&&goTo(); // the browser puts the old scroll position back when the map closes
 RT.go=v=>{if(!on)return false;const l=steps(),a=l.findIndex(s=>s.v==v&&!has(s.i.id)),n=a<0?l.findIndex(s=>s.v==v):a;put(l,n);return true};
-routeSync=()=>{document.body.classList.toggle('rt',on);A.hidden=!on;const l=on?steps():[],n=on?at(l):0,id=on?l[n].i.id:'';RT.on=on;RT.id=id;RT.ids=on?l[n].v.ids:[];if(id!=here){here=id;return sync()}
+// the current check, worked out before the list is filtered so that it always shows
+routePlace=null;routeAt=()=>{const l=on?steps():[],n=on?at(l):0;routePlace={l,n};here=on?l[n].i.id:'';RT.on=on;RT.id=here;RT.ids=on?l[n].v.ids:[]};
+routeSync=()=>{document.body.classList.toggle('rt',on);$('mgo').setAttribute('aria-pressed',on);A.hidden=!on;const{l,n}=routePlace,id=here;
  for(const e of document.querySelectorAll('#list li[data-id]'))e.classList.toggle('here',view=='route'&&e.dataset.id==id);if(!on)return;
  why.textContent=l[n].why;name.textContent=l[n].i.name;pos.textContent=`${has(id)?'Done · ':''}${n+1} of ${l.length}`;A.style.setProperty('--p',n/(l.length-1)*100+'%');$('rp').disabled=n==0;$('rn').disabled=next(l,n)<0};
-const set=o=>{on=o;if(o){const l=steps();store.set('rt'+slot,l[at(l)].i.id)}store.set('rtOn',o);sync();if(o)goTo()};
+const set=o=>{on=o;if(o){const l=steps();store.set('rt'+slot,l[at(l)].i.id)}store.set('rtOn',o);sync();if(o)goTo();else RT.fit()};
 const step=d=>{const l=steps(),n=at(l),m=d>0?next(l,n):n-1;if(m>=0)put(l,m)};
-$('rgo').onclick=()=>{set(true);$('rn').focus({preventScroll:true})};$('rx').onclick=()=>{set(false);$('rgo').focus({preventScroll:true})};$('rp').onclick=()=>step(-1);$('rn').onclick=()=>step(1);$('rt').onclick=goTo;
-addEventListener('keydown',e=>{if(!on||e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]')||e.target.matches?.('input:not([type=checkbox]),select,textarea'))return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();step(d)}});
+$('rgo').onclick=()=>{set(true);$('rn').focus({preventScroll:true})};$('rx').onclick=()=>{set(false);$($('map').open?'mgo':'rgo').focus({preventScroll:true})};$('mgo').onclick=()=>{set(true);$('rn').focus({preventScroll:true})};$('rp').onclick=()=>step(-1);$('rn').onclick=()=>step(1);$('rt').onclick=goTo;
+addEventListener('keydown',e=>{if(!on||e.altKey||e.ctrlKey||e.metaKey||$('view').open||$('map').open&&e.target.id=='mstage'||e.target.matches?.('input:not([type=checkbox]),select,textarea'))return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();step(d)}});
 if(on&&(!location.hash||location.hash=='#route'))addEventListener('load',()=>setTimeout(goTo,60))}
 const top=$('top');addEventListener('scroll',()=>{top.hidden=scrollY<innerHeight*1.5},{passive:true});
 top.onclick=()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('theme').focus({preventScroll:true})};

@@ -214,7 +214,7 @@ bellway-bellhart|1|stop|Bellway: Bellhart|80 rosaries.
 secret-bellhart-hermit|1|secret|Crumbling block to the Bell Hermit|Above the path in the tunnels beside the Bellway.
 do-bell-hermit|1|todo|Talk to the Bell Hermit|Up in the tunnels beside the Bellway.
 my-missing-courier|1|wish|My Missing Courier|Frey in Bellhart: rescue Tipp. Unlocks more shop stock.
-do-tipp|1|todo|Find Tipp in lower Shellwood|The missing courier. Talk to him, then go back to Bellhart.
+do-tipp|1|todo|Find Tipp above Bone Bottom|On a ledge in the tall mossy shaft below Shellwood. Beat the bugs around him.
 spool-fragment-5-first-courier|1|spool|Spool Fragment 5: First Courier|Frey's shop, once My Missing Courier is done.
 multibinder|1|tool-b|Multibinder|Frey's shop after My Missing Courier, 880 rosaries.
 silver-bells|1|wish|Silver Bells|Bellhart board, after Widow: collect 8 Silver Bells. Counts toward Silk and Soul.
@@ -224,7 +224,7 @@ bellharts-glory|2|wish|Bellhart's Glory|Bellhart board, after the Restoration: 4
 do-bellhome|2|todo|Claim your Bellhome|Talk to Pavo after Bellhart's Glory.
 @ Come back later
 my-missing-brother|2|wish|My Missing Brother|Tipp in Bellhart, after My Missing Courier and once you have met the Caretaker in the Citadel.
-do-pill|2|todo|Find Pill in lower Greymoor|The other courier.
+do-pill|2|todo|Find Pill in Sinner's Road|The room with the hanging cages. Beat the guards around him.
 pilgrims-rest-supplies|2|wish|Pilgrim's Rest Supplies|Courier delivery. Half a Silk and Soul point.||m:Gone in Act 3.
 bone-bottom-supplies|2|wish|Bone Bottom Supplies|Tipp and Pill: deliver to Flick in Bone Bottom.||m:Replaced by the Survivor's Camp delivery in Act 3.
 queens-egg|2|wish|Queen's Egg|Tipp and Pill: deliver to Styx in Sinner's Road.
