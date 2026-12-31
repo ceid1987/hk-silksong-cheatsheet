@@ -131,7 +131,7 @@ memory-locket-5-mort|1|locket|Memory Locket 5: Mort|Pilgrim's Rest, 150 rosaries
 @ Come back later
 flea-7-far-fields-bellway|1|flea|Flea 7: Far Fields Bellway|Hidden path under the left platform at the Bellway. Wall grip and grapple help.|DC,CG
 silkspeed-anklets|1|tool-y|Silkspeed Anklets|Weavenest Cindril, behind a Needolin door.|ND,SS
-secret-cindril-under|1|secret|Beneath Weavenest Cindril|Under the machine in the panel room.|ND,SS
+secret-cindril-under|1|secret|Beneath Weavenest Cindril|Run the light-up floor again with Silkspeed Anklets and Flea Brew to open a trapdoor.|ND,SS
 mask-shard-4-skull-cavern|2|mask|Mask Shard 4: Skull Cavern|The cavern has no ground to stand on in its arena.|CL,DC
 @ Small pickups (spots are on the map)
 small-r01|1|pick|Rosary String|Spot marked on the map.

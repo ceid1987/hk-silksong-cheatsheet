@@ -122,7 +122,7 @@ footer{color:var(--soft);padding:24px 0 40px;border-top:1px solid var(--line);ma
 <li>Build the Farsight in your Bellhome. Only then does the game show your percentage.</li>
 <li>Sea of Sorrow opens midway through Act 2. Its 7 points add to the same counter, so you can cover for missing base items.</li>
 <li>Finish the game once you are at 100% or more. The Completion achievement needs both.</li></ol></div>
-<div><h2>Using the list</h2><p>Tap an item to tick it. Tap the magnifying glass to see it on the map. Swipe down on the title bar or the card, or tap the arrow, for its screenshot and notes. The X or your back gesture takes you back a step. A dashed pin is approximate: right room, not the exact spot.</p></div>
+<div><h2>Using the list</h2><p>Tap an item to tick it. Tap the magnifying glass to see it on the map. Swipe down on the title bar or the card, or tap the arrow, for its screenshot and notes. The X or your back gesture takes you back a step. A dashed pin is approximate: right room, not the exact spot. Notes are numbered steps where a spot has a trick to it, and "Bring" lists tools, keys and rosaries you need on you.</p></div>
 <div><h2>Progression route</h2><p>The dotted path button beside the map button walks you through the list in play order: everything you can do in a region, then the next region, then back to earlier ones once you have the ability for what is left. It works on the map too: the same bar takes you from marker to marker, and a dashed line joins the checks of this visit. Right goes to the next check you have not ticked, left goes back one. Tap the text between them to return to the current check. The X leaves the route and keeps your place.</p></div>
 <div><h2>Directions</h2><p>Each visit to a region starts with how to get there and ends with where to go next. Every step says how to reach it from the one before. The small arrow points straight there on the map, so walls may force a detour. "You need" lists the abilities for a visit, with a check mark once you have ticked them.</p></div>
 <div><h2>Secret areas</h2><p>Breakable walls, fake floors and hidden rooms are listed under each region. They give no %, and some hold only rosaries, lore or a shortcut. The Secret areas filter shows them alone. The list is not complete: these are the ones guides describe clearly enough to find.</p></div>
@@ -232,7 +232,7 @@ html:has(#view[open]){overflow:hidden}
 #vinfo{grid-area:i;overflow-y:auto;padding:16px;overscroll-behavior:contain}#vinfo>*{max-width:68ch}
 #vinfo h3{font-size:19px;margin:18px 0 4px}#vinfo p{margin:0}#vinfo .m{color:var(--red)}
 li.sub{display:block;column-span:all;border-bottom:1px solid var(--line);padding:24px 0 8px}li.sub h3{font-size:19px;color:var(--red)}
-#vinfo ul{columns:auto;list-style:disc;padding-left:20px;margin:0}#vinfo li{display:list-item;border:0;padding:3px 0}
+#vinfo ul{columns:auto;list-style:disc;padding-left:20px;margin:0}#vinfo ol{list-style:decimal;padding-left:24px;margin:0}#vinfo ol li::marker{color:var(--red);font-weight:700}#vinfo li{display:list-item;border:0;padding:3px 0}
 .vh{display:flex;gap:14px;align-items:center;--c:var(--soft)}.vh b{font-size:19px;line-height:1.25;display:block}.vh p{color:var(--soft)}
 .vh .ic{width:76px;height:76px;border-radius:14px}.vh .g{width:44px;height:44px}
 .rel{display:flex;flex-wrap:wrap;gap:8px}.rel button{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 4px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-align:left}.rel .ic{width:36px;height:36px}
@@ -247,5 +247,5 @@ li.sub{display:block;column-span:all;border-bottom:1px solid var(--line);padding
 <div class="zb"><button id="vo" aria-label="Zoom out">−</button><button id="vf">Fit</button><button id="vp" aria-label="Zoom in">+</button><button id="ve">Bigger</button></div></div>
 <div id="vinfo"></div>
 <div class="vf"><p id="vn" hidden></p><div><button id="vd"></button><button id="vg"><svg class="g" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>Show on map</button><a id="vw" target="_blank" rel="noopener" aria-label="Wiki page">Wiki</a></div></div></dialog>
-<script src="data.js?v=20"></script><script src="images.js?v=20"></script><script src="map.js?v=20"></script><script src="route.js?v=20"></script><script src="icons.js?v=20"></script><script src="info.js?v=20"></script><script src="app.js?v=20"></script>
+<script src="data.js?v=21"></script><script src="images.js?v=21"></script><script src="map.js?v=21"></script><script src="route.js?v=21"></script><script src="icons.js?v=21"></script><script src="info.js?v=21"></script><script src="app.js?v=21"></script>
 </body></html>
