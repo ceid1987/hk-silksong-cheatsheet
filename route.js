@@ -444,7 +444,7 @@ window.GO={
 "silver-bells":"Take it at the Bellhart board after Widow. The 8 bells are in the tunnels above and below town. Silk and Soul point.",
 "wanderer-crest":"Go left out of town and past the hole to Bonegrave. At its west end, clear the ambush in the Chapel of the Wanderer.",
 "silkspeed-anklets":"Go right past the Seamstress and over the molten rocks. Play the Needolin at the door, then follow the long hall right to its end.",
-"secret-cindril-under":"On the way back, look for a floor hatch under the machine. It takes speed to get through.",
+"secret-cindril-under":"Equip the Silkspeed Anklets, drink Flea Brew and run the light-up floor again without stopping. A trapdoor opens: drop in and go left.",
 "flea-9-kratt":"From the inn, ride the lift and take the first doorway.",
 "spool-fragment-4-greymoor":"Go right along the upper path toward the Sinner's Road shortcut.",
 "pimpillo":"Go to the far left of Greymoor and up Yarnaby's tower. Craft it at the bench above. 1 Craftmetal.",
